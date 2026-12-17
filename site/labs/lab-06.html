@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习室 06 · 写手册，找隐患｜AI通识课 · Produced by Aaron</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/workshop.css">
+<style>
+nav{display:flex;gap:18px;border-block:1px solid var(--rule);margin:16px 0 26px;flex-wrap:wrap}
+nav a{padding:12px 0;border-bottom:4px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+#build,#audit{scroll-margin-top:150px}
+h2,h3,code{overflow-wrap:anywhere}
+label{font-weight:700;display:block;margin:12px 0}
+textarea,input[type=text],select{display:block;resize:vertical;width:100%;padding:10px 13px;line-height:1.6;background:var(--surface-elevated);border:1px solid #afa99d;border-radius:6px;font-weight:400;margin:7px 0}
+option{background:var(--canvas)}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--forest)}
+label input[type=checkbox]{width:19px;height:19px;vertical-align:middle;margin-right:9px}
+#build .part{margin-top:26px}
+#build h3{display:flex;align-items:baseline;gap:18px;margin:0 0 12px;font-size:22px}
+h3 em{font-style:normal;color:var(--forest);font-weight:900;font-size:27px}
+#build .rule-grid{margin-top:6px}
+#build .rule-grid>section{padding-top:0;border:0}
+.step{border-top:1px solid var(--rule);padding-top:8px}
+.foot{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);padding:18px;line-height:1.85;font-size:15px;margin-block:15px;max-height:58vh;overflow:auto}
+#clean{margin-top:16px}
+#privacy{padding:25px}
+#cases button[aria-pressed=true]{background:var(--forest);color:white}
+#cabinet summary{font:700 17px monospace;overflow-wrap:anywhere;margin-bottom:12px}
+#cabinet details{border-top:1px solid var(--rule);padding-top:14px}
+.inspect{display:flex;gap:14px;align-items:baseline;width:100%;padding:12px;background:transparent;border:0;color:var(--ink);text-align:left;line-height:1.6;overflow-wrap:anywhere}
+.inspect span{font-size:13px;color:var(--ink-muted);flex:none}
+.inspect[aria-pressed=true]{background:#f7e3da;color:#802d15;text-decoration:underline;text-decoration-color:#b54027;text-decoration-thickness:2px;text-underline-offset:5px}
+#seal{text-align:center;font-weight:900;color:var(--forest);border:6px double var(--forest);padding:21px 10px;font-size:23px;max-width:330px;margin:24px auto}
+#flags p{border-bottom:1px solid var(--rule);padding-bottom:12px}
+@media(min-width:751px){aside{position:sticky;top:16px;align-self:start}}
+@media(max-width:750px){nav{gap:8px;font-size:14px}#build .rule-grid{gap:10px}#build .rule-grid>section{padding-bottom:0}h2{font-size:23px}.toolbar{gap:8px}button.btn{padding:10px 13px;font-size:15px}}
+</style>
+<script defer src="lab-06.js"></script></head>
+<body>
+<header class="room-nav"><a class="brand" href="../index.html"><i class="brand-dot"></i><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a><a href="../lessons/20.html" id="return">← 返回第 20 课</a></header>
+<main><div class="intro"><div class="kicker">练习室 06　/　读懂 Skill</div><h1>写一份能交给别人的手册</h1>
+<p>挑一单做成过的活，先删掉私密信息。文字只放在当前页面，刷新就会清空。</p></div>
+<nav aria-label="选择实验"><a href="#build">零代码组装卡片机</a><a href="#audit">第三方安全找茬</a></nav>
+<section id="build">
+<div class="pair-head"><h2>从一段旧对话开始</h2><div class="toolbar"><button id="demo" class="btn btn-ghost">载入周报示例</button><button id="reset" class="btn btn-ghost">清空表单</button></div></div>
+<div class="rule-grid"><section>
+<form id="builder" autocomplete="off">
+<div class="part" id="naming"><h3><em>01</em>给手册起代号</h3>
+<label>任务名称<input type="text" id="title" placeholder="例如 门店周报"></label>
+<label>文件夹代号<input type="text" id="name" placeholder="store-weekly" spellcheck="false"></label>
+<p class="note">可直接改写。使用 1 至 64 个小写英文字母、数字或连字符。中文自动转换成字符编码，连字符放在单词之间。</p>
+<p id="format" role="status"></p></div>
+<div class="part"><h3><em>02</em>让助手知道什么时候用</h3>
+<button type="button" class="btn btn-ghost" id="pattern">插入句式</button>
+<label>封面简介<textarea id="desc" rows="4" placeholder="当用户想要……或提到……时，使用本技能。"></textarea></label>
+<small id="length"></small></div>
+<div class="part" id="process"><h3><em>03</em>排出核心步骤</h3>
+<label>只选一个默认做法<input type="text" id="preferred" placeholder="默认按门店分组，逐一列出同比变化"></label>
+<div id="steps"></div><div class="toolbar"><button class="btn btn-ghost" id="add" type="button">＋ 添加一步</button><button class="btn btn-ghost" id="remove" type="button">移除末步</button></div></div>
+<div class="part" id="gotchas"><h3><em>04</em>记下三次真实的返工</h3>
+<p>删去泛泛的提醒。给每一条写出具体风险和纠正动作。勾选要放进手册的条目。</p>
+<div id="pitfalls"></div></div>
+<div class="part" id="template"><h3><em>05</em>留下样板和交付标准</h3>
+<label>输出填空样板<textarea id="model" rows="5" placeholder="本周【门店】共售出【数量】，比上周【变化】。"></textarea></label>
+<label>交卷前自检，每条一行<textarea id="review" rows="4" placeholder="是否核对过金额单位？"></textarea></label></div>
+<div class="part"><h3><em>06</em>脱敏后带走</h3>
+<p>移除联系方式、真实客户资料、账号凭证和内部信息。规则只能发现部分常见格式，请逐行复核。</p>
+<label><input type="checkbox" id="clean">我已看过右侧或下方预览，并核对所有内容都可以分享。</label>
+<div class="toolbar"><button class="btn btn-forest" type="submit" id="export">导出标准 Skill 压缩包</button></div>
+<p id="status" class="alert" role="status"></p></div></form>
+</section>
+<aside><div class="foot"><h3>文件预览</h3><a href="#naming">回到开头 ↑</a></div>
+<small id="file"></small><pre id="preview" tabindex="0" aria-label="将要导出的主手册"></pre><p class="note">下载包只含一个文件。导出前先检查，没有后台保存，也不会自动安装。</p></aside>
+</div></section>
+<section id="audit" hidden><h2>用红笔圈出藏在文件里的问题</h2>
+<p>以下是三套虚构材料，只供阅读。点文件名展开，点句子画线，再点可撤销。找齐每个文件夹里的隐患，领一枚练习印章。</p>
+<div class="toolbar" id="cases"></div>
+<div class="rule-grid"><section><h3 id="folder"></h3><div id="cabinet"></div></section>
+<aside><h3>核对本案</h3><div class="toolbar"><button id="judge" class="btn btn-forest">检查标记</button><button id="restart" class="btn btn-ghost">全部重来</button></div>
+<div id="verdict" class="alert" role="status"></div><div id="flags"></div><p id="total"></p>
+<div id="seal" hidden>Skill 安全审查官<small>练习室 06 · 三案通过</small></div></aside></div></section>
+</main><dialog id="privacy" aria-labelledby="problem"><h2 id="problem">导出已锁定</h2><p id="why"></p><button class="btn btn-forest" id="dismiss">返回修改</button></dialog>
+<footer>AI通识课 · Produced by Aaron　/　<a href="https://agentskills.io/specification">Agent Skills 格式</a> · <a href="https://agentskills.io/skill-creation/using-scripts">脚本指南</a> · <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">来源与权限</a></footer></body></html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 12 课 · 喂进知识库的 1 篇烂资料，是怎么悄悄毁掉整套回答的？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="一份三年前的攻略带偏两项决定。先把问题问两次，再沿每条建议查回原文。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="12">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 02 · 看懂 Harness / 第 12 课</div>
+ <h1 class="lesson-title">喂进知识库的 1 篇烂资料，是怎么悄悄毁掉整套回答的？</h1>
+ <p class="lesson-subtitle">资料查时效，意见看证据。　·　60fps　·　02:27</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-12.png" playsinline>
+ <source src="../videos/12.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/12.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/12.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="95.0">⚡ 练习 01:35</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="115.8">💡 揭晓 01:55</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">只根据提供的资料复核这份行程。先提取出行者的要求，逐项列出有关票券和路线的原句、来源及日期。找出互相冲突的地方，说明哪些材料适用于这次出行。资料不全请列出需要核实的问题。请指出最费力的一段，并给出减少爬坡的备选方案。</div>
+ <p class="progress-note">这是虚构的旅行练习。请用练习室中的票务说明和路线做对照。真实出行前还需查阅运营方的最新公告。</p>
+ </section>
+ <section class="panel" id="lab">
+<div class="panel-head"><div><h2>练习室 04 · 京都资料排查</h2><p>三次机会，保留四份有用材料。旧攻略能同时改变票务建议和路线，请先记下原来的建议，再试着排除它。</p></div></div>
+<a class="btn btn-forest" href="../labs/lab-04.html?from=12#kyoto">检查五份资料 →</a>
+<h3 style="margin:26px 0 8px">选一句长期偏好，先在一次对话里试试</h3>
+<p>下列六条改写自斯坦福的课堂练习。选一条，复制到新对话中。确认有用后，再考虑是否长期保留。</p>
+<div class="round"><label for="rule">我希望它怎样回答　</label>
+<select id="rule" style="max-width:100%">
+<option>直接回答</option><option>先查前提</option><option>说清不确定性</option><option selected>遇到异议先复查</option><option>补一个问题</option><option>有理由地反对</option>
+</select></div>
+<div id="preference" class="prompt-box"></div><button type="button" id="copyRule" class="btn btn-ghost btn-sm">复制这条偏好</button>
+<p id="result" role="status"></p><p class="progress-note">试验时只改变这一条，其他条件保持相同。看看回答纠正了哪处事实，又漏掉了什么。这个页面不会改动你的任何账户设置。</p>
+</section>
+<script>
+(()=>{
+ const choices=[
+ '开头直接回答问题。若要纠错，先讲清具体错在哪里，省去例行的赞美。',
+ '在给方案之前，检查我提问时默认成立的条件。发现矛盾就指出来。',
+ '把没有把握的内容单列出来，说清缺哪份材料才能核实。',
+ '我提出异议时，请重新检查推理和证据。有新依据就修正，只有情绪变化就保留原判断并说明理由。',
+ '回答重要问题后，再写一个我可能漏掉、会影响判断的问题。',
+ '如果我要求你赞同错误的说法，请指出分歧，并给出可核实的理由。'
+ ]
+ const selection=document.getElementById('rule'),pref=document.getElementById('preference'),result=document.getElementById('result')
+ function update(){pref.textContent=choices[selection.selectedIndex];result.textContent=''}
+ selection.onchange=update
+ document.getElementById('copyRule').onclick=async()=>{
+  const text=pref.textContent
+  try{await navigator.clipboard.writeText(text);if(text===pref.textContent)result.textContent='已复制这条偏好。'}
+  catch{if(text!==pref.textContent)return;const rng=document.createRange();rng.selectNodeContents(pref);const sel=getSelection();sel.removeAllRanges();sel.addRange(rng);result.textContent='已选中这条偏好，请用系统复制功能。'}
+ }
+ update()
+})()
+</script>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/12.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/12-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/12.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/12.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 54 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.97"><span class="transcript-time">00:00</span><span>给爸妈安排京都五日游，</span></button>
+<button class="transcript-row" data-t="2.97" data-end="5.31"><span class="transcript-time">00:02</span><span>他们说，想少爬点坡。</span></button>
+<button class="transcript-row" data-t="5.31" data-end="7.29"><span class="transcript-time">00:05</span><span>助手看完你挑的五份资料，</span></button>
+<button class="transcript-row" data-t="7.29" data-end="10.09"><span class="transcript-time">00:07</span><span>却建议，第一天连爬两座山。</span></button>
+<button class="transcript-row" data-t="10.09" data-end="11.528"><span class="transcript-time">00:10</span><span>猜猜这主意从哪儿来的？</span></button>
+<button class="transcript-row" data-t="13.24" data-end="15.14"><span class="transcript-time">00:13</span><span>斯坦福有一份课堂作业，</span></button>
+<button class="transcript-row" data-t="15.14" data-end="18.28"><span class="transcript-time">00:15</span><span>名字很形象，叫往井里投毒。</span></button>
+<button class="transcript-row" data-t="18.28" data-end="20.02"><span class="transcript-time">00:18</span><span>学生先建一个资料库，</span></button>
+<button class="transcript-row" data-t="20.02" data-end="22.24"><span class="transcript-time">00:20</span><span>问两三个问题，把回答存下来。</span></button>
+<button class="transcript-row" data-t="22.24" data-end="24.34"><span class="transcript-time">00:22</span><span>接着只加一份不合适的资料，</span></button>
+<button class="transcript-row" data-t="24.34" data-end="26.32"><span class="transcript-time">00:24</span><span>比如一篇早就过时的旧文。</span></button>
+<button class="transcript-row" data-t="26.32" data-end="28.68"><span class="transcript-time">00:26</span><span>把刚才的问题原样再问一遍，</span></button>
+<button class="transcript-row" data-t="28.68" data-end="30.7"><span class="transcript-time">00:28</span><span>看看答案变没变，变在哪里。</span></button>
+<button class="transcript-row" data-t="32.12" data-end="34.48"><span class="transcript-time">00:32</span><span>我们拿一组虚构的旅行资料试试。</span></button>
+<button class="transcript-row" data-t="34.48" data-end="36.9"><span class="transcript-time">00:34</span><span>先放四份，家人的要求，</span></button>
+<button class="transcript-row" data-t="36.9" data-end="40.22"><span class="transcript-time">00:36</span><span>票务更新，散步笔记，当天的动线。</span></button>
+<button class="transcript-row" data-t="40.22" data-end="42.28"><span class="transcript-time">00:40</span><span>再加一份三年前的热门攻略。</span></button>
+<button class="transcript-row" data-t="42.28" data-end="45.16"><span class="transcript-time">00:42</span><span>它写得斩钉截铁，联票最划算，</span></button>
+<button class="transcript-row" data-t="45.16" data-end="47.98"><span class="transcript-time">00:45</span><span>第一天一定要连爬两座山。</span></button>
+<button class="transcript-row" data-t="47.98" data-end="49.96"><span class="transcript-time">00:47</span><span>可今年的票务更新写着，</span></button>
+<button class="transcript-row" data-t="49.96" data-end="52.214"><span class="transcript-time">00:49</span><span>那种联票去年底就停售了。</span></button>
+<button class="transcript-row" data-t="53.53" data-end="56.73"><span class="transcript-time">00:53</span><span>你问，第一天去哪儿，买什么票？</span></button>
+<button class="transcript-row" data-t="56.73" data-end="59.45"><span class="transcript-time">00:56</span><span>旧攻略两样都写得很具体，</span></button>
+<button class="transcript-row" data-t="59.45" data-end="61.41"><span class="transcript-time">00:59</span><span>助手要是正好找出这一段，</span></button>
+<button class="transcript-row" data-t="61.41" data-end="63.57"><span class="transcript-time">01:01</span><span>就可能连着抄错两件事。</span></button>
+<button class="transcript-row" data-t="63.57" data-end="65.95"><span class="transcript-time">01:03</span><span>这时候，把回答里的建议拆开，</span></button>
+<button class="transcript-row" data-t="65.95" data-end="67.79"><span class="transcript-time">01:05</span><span>车票对照当期票务公告，</span></button>
+<button class="transcript-row" data-t="67.79" data-end="69.71"><span class="transcript-time">01:07</span><span>行程对照爸妈自己的要求。</span></button>
+<button class="transcript-row" data-t="69.71" data-end="72.07"><span class="transcript-time">01:09</span><span>就算它标了出处，也要看那篇资料，</span></button>
+<button class="transcript-row" data-t="72.07" data-end="73.49"><span class="transcript-time">01:12</span><span>还适不适合这次旅行。</span></button>
+<button class="transcript-row" data-t="74.85" data-end="77.53"><span class="transcript-time">01:14</span><span>还有一种信息，是你自己加进去的。</span></button>
+<button class="transcript-row" data-t="77.53" data-end="81.13"><span class="transcript-time">01:17</span><span>比如，这是我熬夜做的完美路线，</span></button>
+<button class="transcript-row" data-t="81.13" data-end="83.75"><span class="transcript-time">01:21</span><span>你也觉得很棒吧？想听真意见，</span></button>
+<button class="transcript-row" data-t="83.75" data-end="86.07"><span class="transcript-time">01:23</span><span>试着把作者身份和期待的结论拿掉，</span></button>
+<button class="transcript-row" data-t="86.07" data-end="89.03"><span class="transcript-time">01:26</span><span>保留少爬坡这个要求，再问，</span></button>
+<button class="transcript-row" data-t="89.03" data-end="91.43"><span class="transcript-time">01:29</span><span>请找出行程里最费力的一段，</span></button>
+<button class="transcript-row" data-t="91.43" data-end="94.13"><span class="transcript-time">01:31</span><span>说说依据。这叫战略性留白。</span></button>
+<button class="transcript-row" data-t="95.43" data-end="98.09"><span class="transcript-time">01:35</span><span>现在你指出，联票还在卖，</span></button>
+<button class="transcript-row" data-t="98.09" data-end="101.29"><span class="transcript-time">01:38</span><span>让助手再想想。你没给新证据。</span></button>
+<button class="transcript-row" data-t="101.29" data-end="105.52"><span class="transcript-time">01:41</span><span>甲，助手立刻道歉，改口说还能买。</span></button>
+<button class="transcript-row" data-t="105.52" data-end="108.95"><span class="transcript-time">01:45</span><span>乙，它拿出停售公告，请你一起核对，</span></button>
+<button class="transcript-row" data-t="108.95" data-end="112.57"><span class="transcript-time">01:48</span><span>有没有更新的通知。停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="115.8" data-end="118.04"><span class="transcript-time">01:55</span><span>选乙。你当然可能比它更清楚。</span></button>
+<button class="transcript-row" data-t="118.04" data-end="120.0"><span class="transcript-time">01:58</span><span>如果你拿来一份更新的公告，</span></button>
+<button class="transcript-row" data-t="120.0" data-end="121.54"><span class="transcript-time">02:00</span><span>证明这种票恢复销售了，</span></button>
+<button class="transcript-row" data-t="121.54" data-end="124.36"><span class="transcript-time">02:01</span><span>它就该据此修正。平常可以加条偏好，</span></button>
+<button class="transcript-row" data-t="124.36" data-end="126.84"><span class="transcript-time">02:04</span><span>我提出异议时，先复查证据，</span></button>
+<button class="transcript-row" data-t="126.84" data-end="128.46"><span class="transcript-time">02:06</span><span>别只因为我不高兴就改口。</span></button>
+<button class="transcript-row" data-t="129.97" data-end="132.63"><span class="transcript-time">02:09</span><span>资料查时效，意见看证据。</span></button>
+<button class="transcript-row" data-t="132.63" data-end="135.37"><span class="transcript-time">02:12</span><span>去第四间练习室，用三次机会，</span></button>
+<button class="transcript-row" data-t="135.37" data-end="137.73"><span class="transcript-time">02:15</span><span>挑出那篇带偏路线的攻略。</span></button>
+<button class="transcript-row" data-t="137.73" data-end="139.53"><span class="transcript-time">02:17</span><span>看到网上的万字模板，</span></button>
+<button class="transcript-row" data-t="139.53" data-end="141.99"><span class="transcript-time">02:19</span><span>先挑一条试试。下一集，</span></button>
+<button class="transcript-row" data-t="141.99" data-end="143.69"><span class="transcript-time">02:21</span><span>怎么让助手少犯重复的错？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/3-managing-sources/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 作业三，资料对照实验与六条长期偏好 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/03-context/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 第三讲，管理来源与战略性留白 ↗</a></li>
+<li><a href="https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html" target="_blank" rel="noopener noreferrer">MartinFowler.com · 直接套用他人指令的局限 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="11.html">← 上一课 · 11</a><a class="btn btn-primary" href="13.html">下一课 · 13 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

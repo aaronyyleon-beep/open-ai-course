@@ -1,0 +1,72 @@
+# AI通识课 · Produced by Aaron
+
+> 用中文学习大模型、Harness、Skill 和 AI 工具搭建。每课提供视频、练习、逐句讲稿和一手资料。
+
+## AI通识课 Produced by Aaron 在哪看？
+
+- [课程首页](https://aaronyyleon-beep.github.io/open-ai-course/index.html)
+- [第 01 课试看](https://aaronyyleon-beep.github.io/open-ai-course/lessons/01.html)
+- [练习室目录](https://aaronyyleon-beep.github.io/open-ai-course/index.html#labs)
+
+
+## 阶段 01 · 看懂大模型
+
+- [第 01 课 · ChatGPT 真的在“思考”吗？用大白话看懂大模型到底是什么](https://aaronyyleon-beep.github.io/open-ai-course/lessons/01.html) · 2:58 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/01-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/01.vtt)
+- [第 02 课 · 为什么 AI 说话这么像真人，还总爱夸你“问得好”？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/02.html) · 2:28 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/02-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/02.vtt)
+- [第 03 课 · 为什么同一个问题问两次答案不同，改个引号直接翻脸？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/03.html) · 2:28 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/03-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/03.vtt)
+- [第 04 课 · AI 展示“我正在思考”还能向我认错，是真的会反思吗？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/04.html) · 2:30 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/04-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/04.vtt)
+- [第 05 课 · 为什么说 AI 瞎编不是“生病出幻觉”，而是天生“胡扯机”？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/05.html) · 2:30 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/05-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/05.vtt)
+- [第 06 课 · 到底什么事敢交给 AI，什么事交给它可能要命？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/06.html) · 2:31 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/06-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/06.vtt)
+- [第 07 课 · AI 搜索一步吐总结多省事，为什么“蓝色链接”绝不能丢？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/07.html) · 2:35 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/07-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/07.vtt)
+- [第 08 课 · 为什么我问 AI 总出车轱辘废话？还该凡事都开深度思考吗？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/08.html) · 2:30 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/08-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/08.vtt)
+
+## 阶段 02 · 看懂 Harness
+
+- [第 09 课 · 同样用最贵的模型，为什么别人像请了神队友，你却在抽盲盒？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/09.html) · 2:39 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/09-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/09.vtt)
+- [第 10 课 · 为什么给 AI 喂的资料越多、聊得越久，它反而越“变傻”？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/10.html) · 2:32 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/10-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/10.vtt)
+- [第 11 课 · 写 2,000 字“保姆级神词”，为什么输给了 1 页“寻路地图”？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/11.html) · 2:35 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/11-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/11.vtt)
+- [第 12 课 · 喂进知识库的 1 篇烂资料，是怎么悄悄毁掉整套回答的？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/12.html) · 2:27 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/12-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/12.vtt)
+- [第 13 课 · AI 反复犯同一个低级错误，怎么给它搭一个“防呆工作台”？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/13.html) · 2:32 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/13-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/13.vtt)
+- [第 14 课 · 做大项目聊到一半就失忆烂尾、提前开香槟怎么办？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/14.html) · 2:31 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/14-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/14.vtt)
+- [第 15 课 · 告别玄学调提示词！普通人怎么用 5 道题给 AI 建“体检卡”？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/15.html) · 2:27 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/15-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/15.vtt)
+- [第 16 课 · 规矩配满就万无一失了吗？警惕“掌控幻觉”与“AI 垃圾熵增”](https://aaronyyleon-beep.github.io/open-ai-course/lessons/16.html) · 2:30 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/16-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/16.vtt)
+
+## 阶段 03 · 读懂 Skill
+
+- [第 17 课 · 每次新对话都要把规矩重说一遍？一集看懂 Skill 到底是什么](https://aaronyyleon-beep.github.io/open-ai-course/lessons/17.html) · 2:37 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/17-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/17.vtt)
+- [第 18 课 · 给 AI 装 30 套技能包会不会撑爆脑子？揭秘“三段加载”秘密](https://aaronyyleon-beep.github.io/open-ai-course/lessons/18.html) · 2:33 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/18-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/18.vtt)
+- [第 19 课 · 辛辛苦苦写好的 Skill，AI 为什么死活不调用或乱抢活？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/19.html) · 2:33 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/19-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/19.vtt)
+- [第 20 课 · 不用写一行代码！怎么把“刚聊顺手的一单活”变成第 1 个 Skill？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/20.html) · 2:28 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/20-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/20.vtt)
+- [第 21 课 · 不想让 AI 产出千篇一律的塑料味？封进“避坑账本 + 样板间”](https://aaronyyleon-beep.github.io/open-ai-course/lessons/21.html) · 2:26 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/21-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/21.vtt)
+- [第 22 课 · 规矩写太死呆板、写太松乱飘，怎么拿捏指令“松紧度”？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/22.html) · 2:31 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/22-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/22.vtt)
+- [第 23 课 · 你的 Skill 到底是神器还是安慰剂？3 道真实考题做盲测体检](https://aaronyyleon-beep.github.io/open-ai-course/lessons/23.html) · 2:32 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/23-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/23.vtt)
+- [第 24 课 · 满大街免费开源 Skill 能直接装吗？脚本边界与 6 项安检红线](https://aaronyyleon-beep.github.io/open-ai-course/lessons/24.html) · 2:28 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/24-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/24.vtt)
+
+## 阶段 04 · 工具搭建与 MCP
+
+- [第 25 课 · 新 AI 工具每周冒出十几个，普通人怎么才不用追着焦虑？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/25.html) · 2:24 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/25-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/25.vtt)
+- [第 26 课 · 为什么有些插件一接就好用，有些一接 AI 就犯傻？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/26.html) · 2:27 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/26-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/26.vtt)
+- [第 27 课 · 刷屏全网的 MCP 到底是个啥？不懂代码也能看懂并用上吗？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/27.html) · 2:25 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/27-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/27.vtt)
+- [第 28 课 · AI 连上我的软件后，怎么防止它乱按按钮、乱花钱？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/28.html) · 2:28 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/28-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/28.vtt)
+- [第 29 课 · 本地 MCP 和远程 MCP 差在哪？查日历要给哪些权限？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/29.html) · 2:21 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/29-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/29.vtt)
+- [第 30 课 · 什么时候用固定工作流，什么时候才真需要“自主智能体”？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/30.html) · 2:26 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/30-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/30.vtt)
+- [第 31 课 · 怎么把 AI 拼成靠谱的办公流水线与专家协作团？（6 大模式）](https://aaronyyleon-beep.github.io/open-ai-course/lessons/31.html) · 2:30 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/31-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/31.vtt)
+- [第 32 课 · Deep Research、桌面协同、浏览器与电脑级代理怎么用稳？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/32.html) · 2:31 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/32-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/32.vtt)
+- [第 33 课 · 给 AI 装上手脚后，普通人必须死守的 5 道安全防盗门是什么？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/33.html) · 2:33 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/33-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/33.vtt)
+
+## 阶段 05 · 人机边界与结业
+
+- [第 34 课 · 天天用 AI 写稿总结，怎么防止大脑生锈、欠下“认知债务”？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/34.html) · 2:29 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/34-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/34.vtt)
+- [第 35 课 · 拿 AI 替写道歉信、代回一切消息，会悄悄失去什么？](https://aaronyyleon-beep.github.io/open-ai-course/lessons/35.html) · 2:26 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/35-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/35.vtt)
+- [第 36 课 · 结业实战：零代码设计一套属于你的个人 AI 工作台蓝图](https://aaronyyleon-beep.github.io/open-ai-course/lessons/36.html) · 2:33 · [逐字稿](https://aaronyyleon-beep.github.io/open-ai-course/assets/36-script.md) · [字幕](https://aaronyyleon-beep.github.io/open-ai-course/assets/36.vtt)
+
+## 离线练习室
+
+- [练习室 01 · 概率抽卡机 × 毒蘑菇红绿灯](https://aaronyyleon-beep.github.io/open-ai-course/lessons/01.html#lab)
+- [练习室 02 · 引号变脸 × 思考预算 × 15 秒排雷 × 松鼠盲测](https://aaronyyleon-beep.github.io/open-ai-course/labs/lab-02.html)
+- [练习室 03 · 裸奔 AI vs 套上 Harness 双屏沙盒](https://aaronyyleon-beep.github.io/open-ai-course/labs/lab-03.html)
+- [练习室 04 · 注意力体检仪 × 京都投毒排雷 × 5 题 Evals 卡](https://aaronyyleon-beep.github.io/open-ai-course/labs/lab-04.html)
+- [练习室 05 · 封面触发词调教台 × 四抽屉上下文显微镜](https://aaronyyleon-beep.github.io/open-ai-course/labs/lab-05.html)
+- [练习室 06 · 零代码 Skill 组装卡片机 × 第三方安全大家来找茬](https://aaronyyleon-beep.github.io/open-ai-course/labs/lab-06.html)
+- [练习室 07 · AI 搭积木选型台 × MCP USB-C 接线演练室](https://aaronyyleon-beep.github.io/open-ai-course/labs/lab-07.html)
+- [练习室 08 · “抓内鬼”安全拆弹 5 关 × 不可委托区与工作台蓝图生成器](https://aaronyyleon-beep.github.io/open-ai-course/labs/lab-08.html)

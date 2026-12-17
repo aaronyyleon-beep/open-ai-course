@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 24 课 · 满大街免费开源 Skill 能直接装吗？脚本边界与 6 项安检红线｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="不急着插上陌生的 U 盘。先看看那台附赠的计算器，还能碰到哪些文件。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="24">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 03 · 读懂 Skill / 第 24 课</div>
+ <h1 class="lesson-title">满大街免费开源 Skill 能直接装吗？脚本边界与 6 项安检红线</h1>
+ <p class="lesson-subtitle">先看它能碰什么，再决定用不用。　·　60fps　·　02:28</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-24.png" playsinline>
+ <source src="../videos/24.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/24.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/24.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="92.0">⚡ 练习 01:32</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="111.8">💡 揭晓 01:51</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">请为【批量整理虚构的活动照片】列出一张验收单。只用假文件名，写明必要权限、数据去向、配件版本、出错时的解释和停止条件。先展示分页的改名前后对照表，模拟改动数量。没有单独确认，任何原件都不能改。不要读取真实文件或调用工具。</div>
+ <p class="progress-note">请只用虚构材料练习，别把陌生文件或内部资料交给在线服务。一段文字说明无法验证工具实际会做什么。对来源和影响范围没把握就停下，请可信的专业人员核查。</p>
+ </section>
+ <section id="lab" class="panel"><div class="panel-head"><div><h2>练习室 06 · 第三方安全找茬</h2><p>扮演审查人，逐页标出会议纪要、简历润色和周报手册里的问题。三个案卷都是虚构的只读材料。</p></div></div>
+<a class="btn btn-forest" href="../labs/lab-06.html?from=24#audit">用红笔检查三个案卷 →</a><h3 style="margin-top:24px">再查自己的手册</h3><p>先核实作者、下载渠道和版本。逐项展开，亲自检查每一处，别把全部勾选当成安全保证。</p>
+<details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">01　权限</summary><p>把任务需要的文件和权限写下来。多出来的权限先拒绝。</p><label><input type="checkbox"> 我已人工核对权限这一项</label></details>
+<details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">02　外联</summary><p>核对所有附录、脚本和依赖。凡是外发资料，都要说明接收方、用途和授权。</p><label><input type="checkbox"> 我已人工核对外联这一项</label></details>
+<details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">03　脚本</summary><p>让懂行的人核对来源和版本。用虚构数据检查预演模式（dry run）、单独确认、清晰报错、长结果分页及无需输入密码。</p><label><input type="checkbox"> 我已人工核对脚本这一项</label></details>
+<details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">04　隐私</summary><p>分享前翻遍附件、截图、示例表、批注和文档属性。换掉真实姓名和联系方式，移除口令、密钥和内部信息。</p><label><input type="checkbox"> 我已人工核对隐私这一项</label></details>
+<details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">05　时效</summary><p>删除过期步骤与空话，拿两道旧题对照验证实际效果。</p><label><input type="checkbox"> 我已人工核对时效这一项</label></details>
+<details style="padding:12px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-weight:700">06　复测</summary><p>更换模型或增加相似手册后复测。核对实际调用记录，确认没有选错手册。</p><label><input type="checkbox"> 我已人工核对复测这一项</label></details>
+</section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/24.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/24-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/24.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/24.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 54 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="3.81"><span class="transcript-time">00:00</span><span>路上捡到个优盘，你敢直接插吗？</span></button>
+<button class="transcript-row" data-t="3.81" data-end="5.417"><span class="transcript-time">00:03</span><span>那别人分享的免费技能包，</span></button>
+<button class="transcript-row" data-t="5.417" data-end="8.31"><span class="transcript-time">00:05</span><span>封面写着一键整理会议纪要，</span></button>
+<button class="transcript-row" data-t="8.31" data-end="10.44"><span class="transcript-time">00:08</span><span>怎么手一滑，就想点安装？</span></button>
+<button class="transcript-row" data-t="12.14" data-end="14.76"><span class="transcript-time">00:12</span><span>想象一下，你请来一位好文案。</span></button>
+<button class="transcript-row" data-t="14.76" data-end="16.72"><span class="transcript-time">00:14</span><span>要把一万笔订单按金额排好，</span></button>
+<button class="transcript-row" data-t="16.72" data-end="18.9"><span class="transcript-time">00:16</span><span>你会让他一行一行抄吗？</span></button>
+<button class="transcript-row" data-t="18.9" data-end="21.34"><span class="transcript-time">00:18</span><span>给他个现成的工具，多省事。</span></button>
+<button class="transcript-row" data-t="21.34" data-end="24.1"><span class="transcript-time">00:21</span><span>脚本，就像递给文案的计算器。</span></button>
+<button class="transcript-row" data-t="24.1" data-end="26.02"><span class="transcript-time">00:24</span><span>只不过，得到许可后，</span></button>
+<button class="transcript-row" data-t="26.02" data-end="27.86"><span class="transcript-time">00:26</span><span>有些脚本还能改动文件。</span></button>
+<button class="transcript-row" data-t="27.86" data-end="30.64"><span class="transcript-time">00:27</span><span>所以，先认准来源，再过六道检查。</span></button>
+<button class="transcript-row" data-t="32.12" data-end="34.56"><span class="transcript-time">00:32</span><span>第一，看它伸手要什么。</span></button>
+<button class="transcript-row" data-t="34.56" data-end="36.6"><span class="transcript-time">00:34</span><span>只改简历里的错别字，</span></button>
+<button class="transcript-row" data-t="36.6" data-end="38.92"><span class="transcript-time">00:36</span><span>为什么要拿整台电脑的钥匙？</span></button>
+<button class="transcript-row" data-t="38.92" data-end="41.54"><span class="transcript-time">00:38</span><span>多余的权限，一项也别给。</span></button>
+<button class="transcript-row" data-t="41.54" data-end="43.86"><span class="transcript-time">00:41</span><span>第二，翻到附件的最后一页。</span></button>
+<button class="transcript-row" data-t="43.86" data-end="46.14"><span class="transcript-time">00:43</span><span>那份会议手册的正文只说整理，</span></button>
+<button class="transcript-row" data-t="46.14" data-end="48.76"><span class="transcript-time">00:46</span><span>附录却说要把原文送到外面备份。</span></button>
+<button class="transcript-row" data-t="48.76" data-end="51.89"><span class="transcript-time">00:48</span><span>谁收，谁同意的？没弄清楚就停。</span></button>
+<button class="transcript-row" data-t="53.23" data-end="55.53"><span class="transcript-time">00:53</span><span>第三，查工具怎么干活。</span></button>
+<button class="transcript-row" data-t="55.53" data-end="57.41"><span class="transcript-time">00:55</span><span>拿批量改文件名来说，</span></button>
+<button class="transcript-row" data-t="57.41" data-end="59.61"><span class="transcript-time">00:57</span><span>先请懂行的人看过工具和配件，</span></button>
+<button class="transcript-row" data-t="59.61" data-end="61.95"><span class="transcript-time">00:59</span><span>核对版本。再用假资料预演，</span></button>
+<button class="transcript-row" data-t="61.95" data-end="63.7"><span class="transcript-time">01:01</span><span>只列出改名前后的对照，</span></button>
+<button class="transcript-row" data-t="63.7" data-end="66.37"><span class="transcript-time">01:03</span><span>原件一份也别动。清单太长，</span></button>
+<button class="transcript-row" data-t="66.37" data-end="68.45"><span class="transcript-time">01:06</span><span>就分几页看。等你核对完，</span></button>
+<button class="transcript-row" data-t="68.45" data-end="70.23"><span class="transcript-time">01:08</span><span>单独确认，才允许真的改。</span></button>
+<button class="transcript-row" data-t="71.55" data-end="73.51"><span class="transcript-time">01:11</span><span>第四，轮到你分享了。</span></button>
+<button class="transcript-row" data-t="73.51" data-end="75.53"><span class="transcript-time">01:13</span><span>斯坦福有份作业特别提醒，</span></button>
+<button class="transcript-row" data-t="75.53" data-end="77.95"><span class="transcript-time">01:15</span><span>上传前查一遍密码和私人信息。</span></button>
+<button class="transcript-row" data-t="77.95" data-end="79.65"><span class="transcript-time">01:17</span><span>别漏了样表里的真电话。</span></button>
+<button class="transcript-row" data-t="79.65" data-end="82.63"><span class="transcript-time">01:19</span><span>第五，查过期步骤和空话，</span></button>
+<button class="transcript-row" data-t="82.63" data-end="84.81"><span class="transcript-time">01:22</span><span>用两道老题比比有没有帮助。</span></button>
+<button class="transcript-row" data-t="84.81" data-end="88.21"><span class="transcript-time">01:24</span><span>第六，换了模型，或又添一本同类手册，</span></button>
+<button class="transcript-row" data-t="88.21" data-end="91.15"><span class="transcript-time">01:28</span><span>拿老题再跑一遍，看它到底翻了哪本。</span></button>
+<button class="transcript-row" data-t="92.43" data-end="94.77"><span class="transcript-time">01:32</span><span>现在你拿到一份改名工具的说明。</span></button>
+<button class="transcript-row" data-t="94.77" data-end="97.27"><span class="transcript-time">01:34</span><span>甲，打开就自动改完，</span></button>
+<button class="transcript-row" data-t="97.27" data-end="99.55"><span class="transcript-time">01:37</span><span>中途弹窗要你输入密码。</span></button>
+<button class="transcript-row" data-t="99.55" data-end="103.39"><span class="transcript-time">01:39</span><span>乙，先出对照表，等负责人确认。</span></button>
+<button class="transcript-row" data-t="103.39" data-end="106.09"><span class="transcript-time">01:43</span><span>光看说明，哪个更值得继续检查？</span></button>
+<button class="transcript-row" data-t="106.09" data-end="108.53"><span class="transcript-time">01:46</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="111.8" data-end="114.56"><span class="transcript-time">01:51</span><span>选乙。甲一上来就改文件，</span></button>
+<button class="transcript-row" data-t="114.56" data-end="116.62"><span class="transcript-time">01:54</span><span>还可能卡在等密码那一步。</span></button>
+<button class="transcript-row" data-t="116.62" data-end="119.52"><span class="transcript-time">01:56</span><span>别填密码。乙让你有机会叫停，</span></button>
+<button class="transcript-row" data-t="119.52" data-end="121.58"><span class="transcript-time">01:59</span><span>但说明书里写着能预演，</span></button>
+<button class="transcript-row" data-t="121.58" data-end="124.08"><span class="transcript-time">02:01</span><span>就能保证它真的不改文件吗？</span></button>
+<button class="transcript-row" data-t="124.08" data-end="127.22"><span class="transcript-time">02:04</span><span>看不懂，请可信的专业人员复核。</span></button>
+<button class="transcript-row" data-t="127.22" data-end="129.2"><span class="transcript-time">02:07</span><span>如果核实不了，先别装。</span></button>
+<button class="transcript-row" data-t="130.67" data-end="133.25"><span class="transcript-time">02:10</span><span>先看它能碰什么，再决定用不用。</span></button>
+<button class="transcript-row" data-t="133.25" data-end="136.23"><span class="transcript-time">02:13</span><span>去练习室，找出三份手册里的隐患，</span></button>
+<button class="transcript-row" data-t="136.23" data-end="139.31"><span class="transcript-time">02:16</span><span>再给自己的样表做一遍隐私清扫。</span></button>
+<button class="transcript-row" data-t="139.31" data-end="142.07"><span class="transcript-time">02:19</span><span>下一课，新工具每周都冒出来，</span></button>
+<button class="transcript-row" data-t="142.07" data-end="143.69"><span class="transcript-time">02:22</span><span>我们怎么才能不追着跑？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Anthropic · 技能包的程序、附属资源与安全审查 ↗</a></li>
+<li><a href="https://agentskills.io/skill-creation/using-scripts.md" target="_blank" rel="noopener noreferrer">Agent Skills · 脚本的预演、确认与输出限制 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/9-voice-skills/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 作业九的分享前隐私检查 ↗</a></li>
+<li><a href="https://agentskills.io/skill-creation/quickstart.md" target="_blank" rel="noopener noreferrer">Agent Skills · 在不同模型上核对工具使用情况 ↗</a></li>
+<li><a href="https://agentskills.io/skill-creation/evaluating-skills.md" target="_blank" rel="noopener noreferrer">Agent Skills · 用同一道题做对照 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="23.html">← 上一课 · 23</a><a class="btn btn-primary" href="25.html">下一课 · 25 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

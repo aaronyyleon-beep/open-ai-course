@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 11 课 · 写 2,000 字“保姆级神词”，为什么输给了 1 页“寻路地图”？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="热气球飞多高，才能同时看见方向和路标？用两份相反的市集样稿，分开事实和写法。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="11">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 02 · 看懂 Harness / 第 11 课</div>
+ <h1 class="lesson-title">写 2,000 字“保姆级神词”，为什么输给了 1 页“寻路地图”？</h1>
+ <p class="lesson-subtitle">给一张地图，写清到哪儿找什么。　·　60fps　·　02:35</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-11.png" playsinline>
+ <source src="../videos/11.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/11.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/11.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="97.1">⚡ 练习 01:37</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="120.2">💡 揭晓 02:00</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">请给摊主写一则市集通知。① 第一行说明明天要不要出摊。② 查今天盖章的公告确定事实。③ 新日期未定就写「待确认」。④ 第二行写具体下一步。⑤ 材料打不开就先问我。
+两份旧样稿只供学习结构。
+样稿一　明天照常出摊。请走东门。
+样稿二　明天暂停出摊。新日期等主办方通知。
+本次公告原文　原定周六的市集延期。今天是周五。</div>
+ <p class="progress-note">先看助手有没有擅自补上日期。再换成一则明确写出新日期的公告，看看它能不能随证据改变答案。</p>
+ </section>
+ <section class="panel" id="lab">
+<div class="panel-head"><div><h2>试着把一段指令改短一半</h2><p>原稿和改稿只在当前页面计数。两个框都可以改。统计不含空白，含标点，样稿与公告另外附上。</p></div></div>
+<form id="shorten" autocomplete="off">
+<label for="long">原稿</label>
+<textarea id="long" rows="5" maxlength="12000" style="display:block;width:100%;min-width:0;font:inherit;padding:12px;margin:8px 0 16px;resize:vertical">请你务必特别认真地写一份非常热情又亲切的周六市集通知，语气要客气，问候一定要周到，每句话都尽量一样长。摊主们最想知道明天到底要不要来，第二行最好还写一下接下来该做什么。所有安排以今天的盖章公告为准，如果没写清新日期请务必标注待确认，假如看不到这份公告也一定要记得问我。一定要再三注意亲切、礼貌和专业。</textarea>
+<label for="short">我的改稿</label>
+<textarea id="short" rows="4" maxlength="12000" style="display:block;width:100%;min-width:0;font:inherit;padding:12px;margin:8px 0;resize:vertical" placeholder="目标、事实来源、边界、下一步、缺资料怎么办……"></textarea>
+<div class="tools"><button type="button" class="btn btn-forest btn-sm" id="demo">看一份改稿</button><button type="reset" class="btn btn-ghost btn-sm">恢复原题</button></div>
+<output id="result" for="long short" aria-live="polite"></output></form>
+<p>长度只用来对照这一轮练习。逐条检查任务、事实出处、边界、下一步和缺资料时的处理方式，都还在吗？</p>
+<a class="btn btn-ghost lab-link" href="../labs/lab-04.html?from=11#desk">练习室 04 · 试试只给目录和三条规则 →</a>
+</section>
+<script>
+(()=>{
+ const f=document.getElementById('shorten'),original=document.getElementById('long'),edit=document.getElementById('short')
+ const count=el=>[...el.value.replace(/\s/g,'')].length
+ function update(){
+   const a=count(original),b=count(edit)
+   const note=!a?'请先填写原稿。':!b?'试着保留 '+Math.floor(a/2)+' 字以内。':b*2<=a?'长度已减半。请再检查关键信息。':'距离减半还需精简 '+(b-Math.floor(a/2))+' 字。'
+   document.getElementById('result').textContent='原稿 '+a+' 字，改稿 '+b+' 字。'+note
+ }
+ f.oninput=update
+ f.onreset=()=>queueMicrotask(update)
+ document.getElementById('demo').onclick=()=>{
+  edit.value='通知摊主明天是否出摊。以今日盖章公告为准。新日期未定写待确认。第二行给出下一步。看不到公告先问我。'
+  update()
+ }
+ update()
+})()
+</script>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/11.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/11-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/11.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/11.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 53 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="3.41"><span class="transcript-time">00:00</span><span>今天周五，周六的市集要改期。</span></button>
+<button class="transcript-row" data-t="3.41" data-end="5.81"><span class="transcript-time">00:03</span><span>你花一晚上写了两千字要求，</span></button>
+<button class="transcript-row" data-t="5.81" data-end="7.85"><span class="transcript-time">00:05</span><span>助手写出的通知倒是热情，</span></button>
+<button class="transcript-row" data-t="7.85" data-end="9.79"><span class="transcript-time">00:07</span><span>可摊主读了三遍，还在问，</span></button>
+<button class="transcript-row" data-t="9.79" data-end="11.702"><span class="transcript-time">00:09</span><span>我明天到底要不要出摊？</span></button>
+<button class="transcript-row" data-t="13.34" data-end="15.14"><span class="transcript-time">00:13</span><span>想象你在图书馆问路。</span></button>
+<button class="transcript-row" data-t="15.14" data-end="17.5"><span class="transcript-time">00:15</span><span>有人把每本书的简介都念了一遍。</span></button>
+<button class="transcript-row" data-t="17.5" data-end="20.48"><span class="transcript-time">00:17</span><span>你只想知道，市集的新安排在哪儿。</span></button>
+<button class="transcript-row" data-t="20.48" data-end="23.48"><span class="transcript-time">00:20</span><span>换个人来指路，先看公告栏，</span></button>
+<button class="transcript-row" data-t="23.48" data-end="26.1"><span class="transcript-time">00:23</span><span>找今天盖章的通知。要查摊位费，</span></button>
+<button class="transcript-row" data-t="26.1" data-end="28.04"><span class="transcript-time">00:26</span><span>再去翻那本收费登记簿。</span></button>
+<button class="transcript-row" data-t="28.04" data-end="30.06"><span class="transcript-time">00:28</span><span>短短几句话，就把两种问题，</span></button>
+<button class="transcript-row" data-t="30.06" data-end="32.066"><span class="transcript-time">00:30</span><span>分别领到了该去的地方。</span></button>
+<button class="transcript-row" data-t="33.52" data-end="34.84"><span class="transcript-time">00:33</span><span>有一家人工智能公司，</span></button>
+<button class="transcript-row" data-t="34.84" data-end="38.28"><span class="transcript-time">00:34</span><span>团队试过把所有规矩写进一份大文件。</span></button>
+<button class="transcript-row" data-t="38.28" data-end="41.14"><span class="transcript-time">00:38</span><span>麻烦很快就来了。每句话都很重要，</span></button>
+<button class="transcript-row" data-t="41.14" data-end="44.18"><span class="transcript-time">00:41</span><span>助手反倒容易漏掉关键限制。</span></button>
+<button class="transcript-row" data-t="44.18" data-end="47.1"><span class="transcript-time">00:44</span><span>一条规矩过期了，还很难查出来。</span></button>
+<button class="transcript-row" data-t="47.1" data-end="49.58"><span class="transcript-time">00:47</span><span>后来，他们只在入口留了大约一百行，</span></button>
+<button class="transcript-row" data-t="49.58" data-end="52.38"><span class="transcript-time">00:49</span><span>当作目录，详细资料另外归类，</span></button>
+<button class="transcript-row" data-t="52.38" data-end="54.154"><span class="transcript-time">00:52</span><span>需要的时候再往下翻。</span></button>
+<button class="transcript-row" data-t="55.53" data-end="58.63"><span class="transcript-time">00:55</span><span>目录有了，指令写多细才合适？</span></button>
+<button class="transcript-row" data-t="58.63" data-end="60.89"><span class="transcript-time">00:58</span><span>这就像坐着热气球看地图。</span></button>
+<button class="transcript-row" data-t="60.89" data-end="62.8"><span class="transcript-time">01:00</span><span>飞得太高，只看见一句，</span></button>
+<button class="transcript-row" data-t="62.8" data-end="65.03"><span class="transcript-time">01:02</span><span>请写得亲切又专业一点。</span></button>
+<button class="transcript-row" data-t="65.03" data-end="67.61"><span class="transcript-time">01:05</span><span>飞得太低，又规定每句十二个字，</span></button>
+<button class="transcript-row" data-t="67.61" data-end="70.45"><span class="transcript-time">01:07</span><span>第一句必须问好。往中间调一调，</span></button>
+<button class="transcript-row" data-t="70.45" data-end="73.13"><span class="transcript-time">01:10</span><span>告诉助手，先让摊主知道明天来不来，</span></button>
+<button class="transcript-row" data-t="73.13" data-end="75.35"><span class="transcript-time">01:13</span><span>没确定的日期别擅自填。</span></button>
+<button class="transcript-row" data-t="76.65" data-end="79.41"><span class="transcript-time">01:16</span><span>再放两份样稿，看看差别。</span></button>
+<button class="transcript-row" data-t="79.41" data-end="81.59"><span class="transcript-time">01:19</span><span>第一份，明天照常出摊，</span></button>
+<button class="transcript-row" data-t="81.59" data-end="85.28"><span class="transcript-time">01:21</span><span>请走东门。第二份，明天暂停出摊，</span></button>
+<button class="transcript-row" data-t="85.28" data-end="87.31"><span class="transcript-time">01:25</span><span>新日期等主办方通知。</span></button>
+<button class="transcript-row" data-t="87.31" data-end="90.11"><span class="transcript-time">01:27</span><span>两份都先说行动，再说下一步。</span></button>
+<button class="transcript-row" data-t="90.11" data-end="93.43"><span class="transcript-time">01:30</span><span>请助手学这个顺序，至于明天开不开，</span></button>
+<button class="transcript-row" data-t="93.43" data-end="96.17"><span class="transcript-time">01:33</span><span>查今天的公告，别照抄样稿里的结论。</span></button>
+<button class="transcript-row" data-t="97.53" data-end="100.17"><span class="transcript-time">01:37</span><span>现在，最新公告只写了，</span></button>
+<button class="transcript-row" data-t="100.17" data-end="102.71"><span class="transcript-time">01:40</span><span>原定周六的市集延期。</span></button>
+<button class="transcript-row" data-t="102.71" data-end="106.27"><span class="transcript-time">01:42</span><span>助手却准备写，下周六见。</span></button>
+<button class="transcript-row" data-t="106.27" data-end="110.09"><span class="transcript-time">01:46</span><span>甲，再加一条，语气要诚恳。</span></button>
+<button class="transcript-row" data-t="110.09" data-end="113.65"><span class="transcript-time">01:50</span><span>乙，让它指出新日期写在哪儿，</span></button>
+<button class="transcript-row" data-t="113.65" data-end="116.913"><span class="transcript-time">01:53</span><span>查不到就留空。停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="120.2" data-end="123.84"><span class="transcript-time">02:00</span><span>选乙。这一问就把两件事分清了。</span></button>
+<button class="transcript-row" data-t="123.84" data-end="126.44"><span class="transcript-time">02:03</span><span>公告管事实，样稿管写法。</span></button>
+<button class="transcript-row" data-t="126.44" data-end="129.51"><span class="transcript-time">02:06</span><span>这回可以这样写，明天暂停出摊，</span></button>
+<button class="transcript-row" data-t="129.51" data-end="132.26"><span class="transcript-time">02:09</span><span>新日期待确认。助手要是打不开公告，</span></button>
+<button class="transcript-row" data-t="132.26" data-end="133.78"><span class="transcript-time">02:12</span><span>就把相关原文贴给它，</span></button>
+<button class="transcript-row" data-t="133.78" data-end="135.89"><span class="transcript-time">02:13</span><span>别让它猜目录后面写着什么。</span></button>
+<button class="transcript-row" data-t="137.47" data-end="140.49"><span class="transcript-time">02:17</span><span>给一张地图，写清到哪儿找什么。</span></button>
+<button class="transcript-row" data-t="140.49" data-end="143.09"><span class="transcript-time">02:20</span><span>挑一段长指令，试着减掉一半，</span></button>
+<button class="transcript-row" data-t="143.09" data-end="146.55"><span class="transcript-time">02:23</span><span>只留五条原则，配两份不同的样稿。</span></button>
+<button class="transcript-row" data-t="146.55" data-end="148.33"><span class="transcript-time">02:26</span><span>下一集，要是图书馆里，</span></button>
+<button class="transcript-row" data-t="148.33" data-end="150.26"><span class="transcript-time">02:28</span><span>混进一本错得很自信的书呢？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">OpenAI · 用约百行入口指向详细材料 ↗</a></li>
+<li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic · 把握指令的详略与范例的选择 ↗</a></li>
+<li><a href="https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html" target="_blank" rel="noopener noreferrer">MartinFowler.com · 让资料按需进入工作环境 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="10.html">← 上一课 · 10</a><a class="btn btn-primary" href="12.html">下一课 · 12 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

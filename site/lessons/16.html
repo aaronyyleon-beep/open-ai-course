@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 16 课 · 规矩配满就万无一失了吗？警惕“掌控幻觉”与“AI 垃圾熵增”｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="读书会时间改了，旧范文还在。让两只钟走到一起，留一份能复用的干净模板。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="16">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 02 · 看懂 Harness / 第 16 课</div>
+ <h1 class="lesson-title">规矩配满就万无一失了吗？警惕“掌控幻觉”与“AI 垃圾熵增”</h1>
+ <p class="lesson-subtitle">少留一条冲突，多做一次核对。　·　60fps　·　02:30</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-16.png" playsinline>
+ <source src="../videos/16.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/16.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/16.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="95.9">⚡ 练习 01:35</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="114.5">💡 揭晓 01:54</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">我会提供一份最新通知和一封旧邀请信。先列出两者冲突的地方。旧信只供参考语气，按最新通知填写时间、地点和主题。没有写明的项目请标注「待确认」并向我提问。输出邀请草稿，另附每项事实对应的通知原句。只生成草稿，由我复查后决定是否发送。</div>
+ <p class="progress-note">把最新通知中的具体时间删掉，再重做一次。检查助手有没有照搬旧信的上午十点。</p>
+ </section>
+ <section class="panel" id="lab">
+<div class="panel-head"><div><h2>周五留十分钟，清理常用资料</h2><p>把一件常做的事走完下面四步。旧资料先归档，遇到问题还能回查。</p></div></div>
+<form id="tidy">
+<label class="round"><span>2 分钟　找出一条过时或相互冲突的规则</span><input type="checkbox"></label>
+<label class="round"><span>3 分钟　移开旧范文，把动态信息留空</span><input type="checkbox"></label>
+<label class="round"><span>3 分钟　用上次的错题和一道缺信息的题复测</span><input type="checkbox"></label>
+<label class="round"><span>2 分钟　核对结果，记下还需本人判断的事</span><input type="checkbox"></label>
+<div class="tools"><output id="remaining" role="status"></output><button type="reset" class="btn btn-ghost btn-sm">再练一轮</button></div>
+</form>
+<style>#tidy .round{display:grid;grid-template-columns:minmax(0,1fr) 22px;cursor:pointer}#tidy input{width:20px;height:20px;accent-color:var(--forest)}#tidy label:has(:checked){color:var(--forest)}</style>
+<h3 style="margin:23px 0 7px">给下周留个提醒</h3>
+<p>按本机时间生成每周五的 10 分钟日历文件。下载后可自行导入日历。页面不会替你添加日程。</p>
+<form id="calendar">
+<div class="round"><label for="when">周五开始时间</label><input type="time" value="16:00" id="when" required style="font:inherit;min-height:40px;padding:4px"></div>
+<p id="first" aria-live="polite"></p>
+<button class="btn btn-forest" type="submit">下载每周提醒 ICS</button>
+</form>
+</section>
+<script>
+(()=>{
+ const get=id=>document.getElementById(id),jobs=Array.from(document.querySelectorAll('#tidy input')),cost=[2,3,3,2]
+ function update(){
+  const rest=jobs.reduce((r,v,i)=>r+(v.checked?0:cost[i]),0)
+  get('remaining').textContent=rest?'剩余步骤约需 '+rest+' 分钟':'本轮已完成。请保留复测记录。'
+ }
+ get('tidy').onchange=update;get('tidy').onreset=()=>setTimeout(update,0);update()
+ const two=n=>String(n).padStart(2,'0'),time=get('when')
+ function next(){
+  if(!time.value){get('first').textContent='请选择时间。';return}
+  const d=new Date(),now=d.valueOf(),[h,m]=time.value.split(':').map(Number)
+  d.setHours(h,m,0,0);d.setDate(d.getDate()+(12-d.getDay())%7)
+  if(d.valueOf()<=now)d.setDate(d.getDate()+7)
+  get('first').textContent='首次提醒　'+d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日，周五 '+time.value
+  return d
+ }
+ time.oninput=next;next()
+ get('calendar').onsubmit=e=>{
+  e.preventDefault()
+  const d=next();if(!d)return
+  const start=d.getFullYear()+two(d.getMonth()+1)+two(d.getDate())+'T'+two(d.getHours())+two(d.getMinutes())+'00'
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z')
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AI Course//Friday Review//ZH','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:review-'+start+'@ai-course.invalid','DTSTAMP:'+stamp,'DTSTART:'+start,'DURATION:PT10M','RRULE:FREQ=WEEKLY;BYDAY=FR','SUMMARY:清理常用指令和资料','DESCRIPTION:查冲突、归档旧文、复测、人工核对。','BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:周五十分钟资料整理','END:VALARM','END:VEVENT','END:VCALENDAR','']
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));a.download='周五十分钟.ics'
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+})()
+</script>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/16.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/16-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/16.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/16.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 54 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.89"><span class="transcript-time">00:00</span><span>周六的读书会改到下午两点。</span></button>
+<button class="transcript-row" data-t="2.89" data-end="5.17"><span class="transcript-time">00:02</span><span>你明明把新时间写进了规则，</span></button>
+<button class="transcript-row" data-t="5.17" data-end="8.615"><span class="transcript-time">00:05</span><span>助手发来的草稿，怎么还写着，</span></button>
+<button class="transcript-row" data-t="8.615" data-end="11.33"><span class="transcript-time">00:08</span><span>请大家上午十点准时到场？</span></button>
+<button class="transcript-row" data-t="13.04" data-end="16.18"><span class="transcript-time">00:13</span><span>打开资料夹。新通知里写着两点。</span></button>
+<button class="transcript-row" data-t="16.18" data-end="18.26"><span class="transcript-time">00:16</span><span>可你还留着去年的招募信，</span></button>
+<button class="transcript-row" data-t="18.26" data-end="20.7"><span class="transcript-time">00:18</span><span>开头就写着上午十点。</span></button>
+<button class="transcript-row" data-t="20.7" data-end="23.0"><span class="transcript-time">00:20</span><span>还有一行旧规则也在起作用。</span></button>
+<button class="transcript-row" data-t="23.0" data-end="25.74"><span class="transcript-time">00:23</span><span>你叮嘱过它，严格照着范文写。</span></button>
+<button class="transcript-row" data-t="25.74" data-end="27.66"><span class="transcript-time">00:25</span><span>这就像墙上挂着两只钟，</span></button>
+<button class="transcript-row" data-t="27.66" data-end="30.68"><span class="transcript-time">00:27</span><span>两只钟差四小时。再贴一张纸，</span></button>
+<button class="transcript-row" data-t="30.68" data-end="32.954"><span class="transcript-time">00:30</span><span>写上请务必准时，能管用吗？</span></button>
+<button class="transcript-row" data-t="34.42" data-end="36.86"><span class="transcript-time">00:34</span><span>一篇讲怎么给助手配资料的文章，</span></button>
+<button class="transcript-row" data-t="36.86" data-end="38.78"><span class="transcript-time">00:36</span><span>提醒人们当心掌控幻觉。</span></button>
+<button class="transcript-row" data-t="38.78" data-end="41.74"><span class="transcript-time">00:38</span><span>规则写得清楚，能让结果更可靠。</span></button>
+<button class="transcript-row" data-t="41.74" data-end="44.02"><span class="transcript-time">00:41</span><span>可助手怎么理解这些规则，</span></button>
+<button class="transcript-row" data-t="44.02" data-end="46.36"><span class="transcript-time">00:44</span><span>你很难保证每一次都一样。</span></button>
+<button class="transcript-row" data-t="46.36" data-end="48.8"><span class="transcript-time">00:46</span><span>给自己看的草稿，可以先试写。</span></button>
+<button class="transcript-row" data-t="48.8" data-end="51.5"><span class="transcript-time">00:48</span><span>要通知几十位读者，就得仔细核对。</span></button>
+<button class="transcript-row" data-t="52.83" data-end="55.03"><span class="transcript-time">00:52</span><span>粗糙的样稿还会越积越多。</span></button>
+<button class="transcript-row" data-t="55.03" data-end="57.57"><span class="transcript-time">00:55</span><span>今天照着旧信写，明天这封新信，</span></button>
+<button class="transcript-row" data-t="57.57" data-end="59.99"><span class="transcript-time">00:57</span><span>又被当成了下一封的范文。</span></button>
+<button class="transcript-row" data-t="59.99" data-end="61.79"><span class="transcript-time">00:59</span><span>OpenAI 有个团队发现，</span></button>
+<button class="transcript-row" data-t="61.79" data-end="64.25"><span class="transcript-time">01:01</span><span>助手会模仿已有的粗糙做法。</span></button>
+<button class="transcript-row" data-t="64.25" data-end="66.33"><span class="transcript-time">01:04</span><span>他们一度每周五都得手动清理，</span></button>
+<button class="transcript-row" data-t="66.33" data-end="68.21"><span class="transcript-time">01:06</span><span>占了一周工时的五分之一。</span></button>
+<button class="transcript-row" data-t="68.21" data-end="71.7"><span class="transcript-time">01:08</span><span>后来，把好做法写成规则，定期检查。</span></button>
+<button class="transcript-row" data-t="73.05" data-end="75.17"><span class="transcript-time">01:13</span><span>斯坦福一堂课讲到三个步骤，</span></button>
+<button class="transcript-row" data-t="75.17" data-end="78.87"><span class="transcript-time">01:15</span><span>准备材料，生成草稿，审查结果。</span></button>
+<button class="transcript-row" data-t="78.87" data-end="80.69"><span class="transcript-time">01:18</span><span>拿读书会来说，准备时，</span></button>
+<button class="transcript-row" data-t="80.69" data-end="82.89"><span class="transcript-time">01:20</span><span>把旧邀请信里的时间挖空，</span></button>
+<button class="transcript-row" data-t="82.89" data-end="85.97"><span class="transcript-time">01:22</span><span>标上一句，范文只学语气。</span></button>
+<button class="transcript-row" data-t="85.97" data-end="88.07"><span class="transcript-time">01:25</span><span>接着，让助手只写草稿，</span></button>
+<button class="transcript-row" data-t="88.07" data-end="90.43"><span class="transcript-time">01:28</span><span>把时间取自哪份通知列在后面。</span></button>
+<button class="transcript-row" data-t="90.43" data-end="93.09"><span class="transcript-time">01:30</span><span>审查时，打开原通知对一遍。</span></button>
+<button class="transcript-row" data-t="93.09" data-end="94.95"><span class="transcript-time">01:33</span><span>最后发不发，你来决定。</span></button>
+<button class="transcript-row" data-t="96.33" data-end="98.53"><span class="transcript-time">01:36</span><span>现在你有十分钟清理资料夹。</span></button>
+<button class="transcript-row" data-t="98.53" data-end="101.71"><span class="transcript-time">01:38</span><span>甲，把所有旧信继续留在范文里，</span></button>
+<button class="transcript-row" data-t="101.71" data-end="103.53"><span class="transcript-time">01:41</span><span>再加一句千万别写错。</span></button>
+<button class="transcript-row" data-t="103.53" data-end="106.11"><span class="transcript-time">01:43</span><span>乙，把旧信移到归档区，</span></button>
+<button class="transcript-row" data-t="106.11" data-end="108.65"><span class="transcript-time">01:46</span><span>在常用模板里留个空，专门填时间。</span></button>
+<button class="transcript-row" data-t="108.65" data-end="111.259"><span class="transcript-time">01:48</span><span>你选哪种？停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="114.5" data-end="117.52"><span class="transcript-time">01:54</span><span>选乙。旧信还能留着查，</span></button>
+<button class="transcript-row" data-t="117.52" data-end="118.88"><span class="transcript-time">01:57</span><span>平时给读者写邀请信，</span></button>
+<button class="transcript-row" data-t="118.88" data-end="121.44"><span class="transcript-time">01:58</span><span>让助手只参照新模板。</span></button>
+<button class="transcript-row" data-t="121.44" data-end="123.2"><span class="transcript-time">02:01</span><span>再拿上周那道错题试一次。</span></button>
+<button class="transcript-row" data-t="123.2" data-end="125.34"><span class="transcript-time">02:03</span><span>把新通知换成只有日期，</span></button>
+<button class="transcript-row" data-t="125.34" data-end="127.82"><span class="transcript-time">02:05</span><span>没写几点的版本。看看助手，</span></button>
+<button class="transcript-row" data-t="127.82" data-end="130.579"><span class="transcript-time">02:07</span><span>会不会停下来，向你确认时间。</span></button>
+<button class="transcript-row" data-t="132.17" data-end="135.25"><span class="transcript-time">02:12</span><span>少留一条冲突，多做一次核对。</span></button>
+<button class="transcript-row" data-t="135.25" data-end="138.77"><span class="transcript-time">02:15</span><span>每周五，留十分钟清理旧规则，</span></button>
+<button class="transcript-row" data-t="138.77" data-end="141.43"><span class="transcript-time">02:18</span><span>复测一道老题。下一集，</span></button>
+<button class="transcript-row" data-t="141.43" data-end="143.69"><span class="transcript-time">02:21</span><span>每次都要重新教助手的活儿，</span></button>
+<button class="transcript-row" data-t="143.69" data-end="145.567"><span class="transcript-time">02:23</span><span>能不能写成一本岗位手册？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html" target="_blank" rel="noopener noreferrer">Birgitta Böckeler · 给助手准备资料时要当心掌控幻觉 ↗</a></li>
+<li><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">OpenAI · 一个团队如何定期清理重复问题 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/06-control-ai/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 第六讲，准备、生成和审查 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="15.html">← 上一课 · 15</a><a class="btn btn-primary" href="17.html">下一课 · 17 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 31 课 · 怎么把 AI 拼成靠谱的办公流水线与专家协作团？（6 大模式）｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="同一场社区市集，邀请函要接力，留言要分流，海报让人分头查。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="31">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 04 · 工具搭建与 MCP / 第 31 课</div>
+ <h1 class="lesson-title">怎么把 AI 拼成靠谱的办公流水线与专家协作团？（6 大模式）</h1>
+ <p class="lesson-subtitle">先弄清谁等谁，谁给谁派活。　·　60fps　·　02:30</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-31.png" playsinline>
+ <source src="../videos/31.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/31.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/31.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="91.1">⚡ 练习 01:31</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="112.2">💡 揭晓 01:52</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">用【筹备市集】练习任务分工。先画出谁必须等谁，哪些可以独立做，哪些只有看到反馈后才能决定。选最少够用的步骤，写清检查标准、人工确认点和停止条件。材料有缺口就列出来。</div>
+ <p class="progress-note">六种做法按本课的归纳讲解。并行既可按不同角度分片，也可对同一问题做独立判断。多数票本身无法证明事实。</p>
+ </section>
+ <section id="lab" class="panel"><div class="panel-head"><div><h2>练习室 07 · AI 积木选型台</h2><p>完成六种任务，保存个人速查卡。回到这里，为一件自己的任务填七行。</p></div></div>
+<a class="btn btn-forest" href="../labs/lab-07.html?from=31#blocks">开一局选型练习 →</a><h3 style="margin-top:24px">我的助手七要素表</h3><p>参考斯坦福 CS193T 作业 5A。只写虚构材料或代称。填满七行可保存到本机。</p>
+<style>#seven31 label{display:block;margin:13px 0;font-weight:700}#seven31 textarea{width:100%;display:block;font:inherit;font-weight:400;background:var(--canvas);border-radius:5px;padding:9px;border:1px solid #a49b91;resize:vertical}#seven31 div{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}#seven31 button:disabled{opacity:.47}</style>
+<form id="seven31"><label>01　目标<textarea placeholder="完成市集邀请函双语草稿" maxlength="320" rows="2" required></textarea></label><label>02　背景<textarea placeholder="周六 10 点开门，集合点需核实" maxlength="320" rows="2" required></textarea></label><label>03　工具<textarea placeholder="主办方资料与文字编辑器" maxlength="320" rows="2" required></textarea></label><label>04　权限<textarea placeholder="只读资料，只写草稿，不对外发送" maxlength="320" rows="2" required></textarea></label><label>05　记忆<textarea placeholder="沿用已确认的场地译名" maxlength="320" rows="2" required></textarea></label><label>06　动作与确认<textarea placeholder="查时间地点，写稿交负责人核对，再翻译" maxlength="320" rows="2" required></textarea></label><label>07　停止条件<textarea placeholder="缺地址就停，最多审两轮" maxlength="320" rows="2" required></textarea></label><div><button type="button" class="btn btn-ghost" id="example31">示例补空栏</button><button class="btn btn-forest" id="get31" disabled>保存七要素表</button><button class="btn btn-ghost" type="reset">清空</button></div><output aria-live="polite"></output></form>
+<script>(()=>{const f=document.getElementById('seven31'),rows=[...f.querySelectorAll('textarea')],b=f.querySelector('#get31');
+function update(){const n=rows.filter(x=>x.value.trim()).length;b.disabled=n<7;f.querySelector('output').textContent='已填 '+n+' / 7　'+(n<7?'还有空栏。':'再核实权限与停止条件。')}
+f.oninput=update;f.onreset=()=>setTimeout(update,0);f.querySelector('#example31').onclick=()=>{rows.forEach(x=>{if(!x.value.trim())x.value=x.placeholder});update()};update();
+f.onsubmit=e=>{e.preventDefault();update();if(b.disabled)return;const body=rows.map(x=>x.parentElement.firstChild.textContent+'\n'+x.value).join('\n\n'),a=document.createElement('a');a.download='助手七要素表.txt';a.href=URL.createObjectURL(new Blob(['AI通识课 · Produced by Aaron\n\n'+body],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}})();</script></section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/31.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/31-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/31.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/31.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 54 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.39"><span class="transcript-time">00:00</span><span>周末的社区市集还没开张，</span></button>
+<button class="transcript-row" data-t="2.39" data-end="4.33"><span class="transcript-time">00:02</span><span>桌上已经堆了两百条留言。</span></button>
+<button class="transcript-row" data-t="4.33" data-end="7.25"><span class="transcript-time">00:04</span><span>有人问怎么坐车，有人想退摊位费。</span></button>
+<button class="transcript-row" data-t="7.25" data-end="9.84"><span class="transcript-time">00:07</span><span>再加三个助手，就能忙得过来吗？</span></button>
+<button class="transcript-row" data-t="11.54" data-end="14.58"><span class="transcript-time">00:11</span><span>先看谁得等谁。要给外国游客写邀请函，</span></button>
+<button class="transcript-row" data-t="14.58" data-end="16.96"><span class="transcript-time">00:14</span><span>先把中文稿写好，再翻译。</span></button>
+<button class="transcript-row" data-t="16.96" data-end="19.1"><span class="transcript-time">00:16</span><span>这叫串联，像接力赛。</span></button>
+<button class="transcript-row" data-t="19.1" data-end="21.08"><span class="transcript-time">00:19</span><span>两棒中间加一道检查，</span></button>
+<button class="transcript-row" data-t="21.08" data-end="24.2"><span class="transcript-time">00:21</span><span>日期、地址、开门时间，</span></button>
+<button class="transcript-row" data-t="24.2" data-end="26.52"><span class="transcript-time">00:24</span><span>少了哪一样，都把稿子退回去。</span></button>
+<button class="transcript-row" data-t="26.52" data-end="29.16"><span class="transcript-time">00:26</span><span>别把没写清楚的地址翻译成三种语言。</span></button>
+<button class="transcript-row" data-t="30.52" data-end="32.54"><span class="transcript-time">00:30</span><span>再来看桌上的两百条留言。</span></button>
+<button class="transcript-row" data-t="32.54" data-end="34.4"><span class="transcript-time">00:32</span><span>像在门口摆张问讯台。</span></button>
+<button class="transcript-row" data-t="34.4" data-end="36.74"><span class="transcript-time">00:34</span><span>问路的，交给交通组。</span></button>
+<button class="transcript-row" data-t="36.74" data-end="39.18"><span class="transcript-time">00:36</span><span>退费的，交给负责人核实。</span></button>
+<button class="transcript-row" data-t="39.18" data-end="42.8"><span class="transcript-time">00:39</span><span>这叫路由，先分清问题再派活。</span></button>
+<button class="transcript-row" data-t="42.8" data-end="44.06"><span class="transcript-time">00:42</span><span>可要是同一条留言里，</span></button>
+<button class="transcript-row" data-t="44.06" data-end="47.24"><span class="transcript-time">00:44</span><span>既说找不到地方，又说想退费，</span></button>
+<button class="transcript-row" data-t="47.24" data-end="49.822"><span class="transcript-time">00:47</span><span>就拆成两件事，别漏掉后半句。</span></button>
+<button class="transcript-row" data-t="51.13" data-end="53.77"><span class="transcript-time">00:51</span><span>海报写好了，三个人同时来查。</span></button>
+<button class="transcript-row" data-t="53.77" data-end="55.59"><span class="transcript-time">00:53</span><span>一个查时间，一个查路线，</span></button>
+<button class="transcript-row" data-t="55.59" data-end="57.19"><span class="transcript-time">00:55</span><span>一个查有没有错别字。</span></button>
+<button class="transcript-row" data-t="57.19" data-end="60.05"><span class="transcript-time">00:57</span><span>这是分片并行。还有一种并行，</span></button>
+<button class="transcript-row" data-t="60.05" data-end="61.33"><span class="transcript-time">01:00</span><span>让三个人各自读一遍，</span></button>
+<button class="transcript-row" data-t="61.33" data-end="64.75"><span class="transcript-time">01:01</span><span>都回答同一个问题，入口好找吗？</span></button>
+<button class="transcript-row" data-t="64.75" data-end="67.51"><span class="transcript-time">01:04</span><span>再把票数合起来。就算全票通过，</span></button>
+<button class="transcript-row" data-t="67.51" data-end="69.064"><span class="transcript-time">01:07</span><span>地址还得拿原图核对。</span></button>
+<button class="transcript-row" data-t="70.35" data-end="72.71"><span class="transcript-time">01:10</span><span>前三项检查是你提前分好的。</span></button>
+<button class="transcript-row" data-t="72.71" data-end="74.69"><span class="transcript-time">01:12</span><span>假如市集的场地突然换了，</span></button>
+<button class="transcript-row" data-t="74.69" data-end="76.67"><span class="transcript-time">01:14</span><span>要重做哪些东西也说不准，</span></button>
+<button class="transcript-row" data-t="76.67" data-end="79.49"><span class="transcript-time">01:16</span><span>就让总控先看变更，临时拆活，</span></button>
+<button class="transcript-row" data-t="79.49" data-end="82.61"><span class="transcript-time">01:19</span><span>分派出去再收回来。这叫总控分包。</span></button>
+<button class="transcript-row" data-t="82.61" data-end="84.563"><span class="transcript-time">01:22</span><span>第五种，写手交稿以后，</span></button>
+<button class="transcript-row" data-t="84.563" data-end="87.53"><span class="transcript-time">01:24</span><span>编辑对着标准挑错，改完再审。</span></button>
+<button class="transcript-row" data-t="87.53" data-end="90.192"><span class="transcript-time">01:27</span><span>最多两轮。这叫生成评审循环。</span></button>
+<button class="transcript-row" data-t="91.53" data-end="94.93"><span class="transcript-time">01:31</span><span>轮到你派活。要检查一张新海报，</span></button>
+<button class="transcript-row" data-t="94.93" data-end="97.61"><span class="transcript-time">01:34</span><span>事先已经定好，小李查日期，</span></button>
+<button class="transcript-row" data-t="97.61" data-end="100.49"><span class="transcript-time">01:37</span><span>小林查路线。两个人同时开工。</span></button>
+<button class="transcript-row" data-t="100.49" data-end="102.19"><span class="transcript-time">01:40</span><span>这一次属于哪种分工？</span></button>
+<button class="transcript-row" data-t="102.19" data-end="106.35"><span class="transcript-time">01:42</span><span>甲，分片并行。乙，总控分包。</span></button>
+<button class="transcript-row" data-t="106.35" data-end="108.905"><span class="transcript-time">01:46</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="112.2" data-end="116.04"><span class="transcript-time">01:52</span><span>选甲。怎么拆，早就定了。</span></button>
+<button class="transcript-row" data-t="116.04" data-end="117.92"><span class="transcript-time">01:56</span><span>如果得看完现场的变化，</span></button>
+<button class="transcript-row" data-t="117.92" data-end="120.44"><span class="transcript-time">01:57</span><span>才知道要不要另派人查公交，</span></button>
+<button class="transcript-row" data-t="120.44" data-end="123.3"><span class="transcript-time">02:00</span><span>那才像总控分包。第六种，</span></button>
+<button class="transcript-row" data-t="123.3" data-end="125.9"><span class="transcript-time">02:03</span><span>就是上节课的自主智能体，</span></button>
+<button class="transcript-row" data-t="125.9" data-end="128.26"><span class="transcript-time">02:05</span><span>看反馈，自己定下一步。</span></button>
+<button class="transcript-row" data-t="128.26" data-end="130.66"><span class="transcript-time">02:08</span><span>给它划好范围，记得装上停止键。</span></button>
+<button class="transcript-row" data-t="132.07" data-end="134.75"><span class="transcript-time">02:12</span><span>先弄清谁等谁，谁给谁派活。</span></button>
+<button class="transcript-row" data-t="134.75" data-end="137.09"><span class="transcript-time">02:14</span><span>去练习室，试跑六道题，</span></button>
+<button class="transcript-row" data-t="137.09" data-end="139.21"><span class="transcript-time">02:17</span><span>再回本课，给你自己的助手，</span></button>
+<button class="transcript-row" data-t="139.21" data-end="141.01"><span class="transcript-time">02:19</span><span>填一张完整的七要素表。</span></button>
+<button class="transcript-row" data-t="141.01" data-end="144.27"><span class="transcript-time">02:21</span><span>下一课，助手说活儿干完了，</span></button>
+<button class="transcript-row" data-t="144.27" data-end="146.663"><span class="transcript-time">02:24</span><span>你怎么查它到底干了什么？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic · 五种工作流与自主智能体 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/05-agents/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 智能体的组成 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/5a-cowork/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 作业 5A 的七要素示例与独立检查 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="30.html">← 上一课 · 30</a><a class="btn btn-primary" href="32.html">下一课 · 32 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

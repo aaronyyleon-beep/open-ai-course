@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 15 课 · 告别玄学调提示词！普通人怎么用 5 道题给 AI 建“体检卡”？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="三碗面里挑一碗和三碗都要上桌，过关标准不同。用同一张考卷检验新旧指令。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="15">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 02 · 看懂 Harness / 第 15 课</div>
+ <h1 class="lesson-title">告别玄学调提示词！普通人怎么用 5 道题给 AI 建“体检卡”？</h1>
+ <p class="lesson-subtitle">想看进步，留一张老考卷。　·　60fps　·　02:27</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-15.png" playsinline>
+ <source src="../videos/15.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/15.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/15.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="91.9">⚡ 练习 01:31</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="110.0">💡 揭晓 01:50</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">我经常用助手整理周报。请用我提供的旧样稿设计五道固定验收题。三道题考应该完成的工作，另两道题考应该保持原样或主动停下的情形。每道题写出输入、预期结果、判错标准和一条可核对的原文。用这套题分别检查新旧两版提示词的真实输出，列出修好的错和新出现的错。缺少输出时先向我要，不要代填成绩。</div>
+ <p class="progress-note">先删除样稿中的个人信息。五道题适合帮你找出反复犯的错，无法精确估计所有任务的通过率。</p>
+ </section>
+ <section class="panel" id="lab">
+<div class="panel-head"><div><h2>练习室 04 · 让新旧指令做同一套题</h2><p>选一个你经常要做的任务。写三道「应该做到」和两道「禁止越界」的题，复制后留作下次复测。</p></div></div>
+<div class="tools">
+<a class="btn btn-forest" href="../labs/lab-04.html?from=15#card">写一张五题体检卡 →</a>
+<a class="btn btn-ghost" href="../labs/lab-04.html?from=15#judge">给裁判打分 →</a>
+<a class="btn btn-ghost" href="../labs/lab-04.html?from=15#odds">试试稳定性滑块 →</a>
+</div>
+<h3 style="margin-top:22px">把三次改成五次，先猜哪边会上升</h3>
+<p>假设每次成功率为 75%，各次相互独立。三次中至少成功一次的概率约为 98.4%，三次全成功的概率约为 42.2%。真实任务可能反复遇到同一种错误，结果不一定独立。</p>
+<details class="accordion"><summary>拖动滑块后，再核对五次的答案</summary>
+<p>五次里至少成功一次的概率约为 99.9%，五次全部成功约为 23.7%。多试几次能多给你一些挑选机会。若要求每次都通过，任何一次出错都会影响整组结果。</p>
+</details>
+</section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/15.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/15-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/15.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/15.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 55 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="3.41"><span class="transcript-time">00:00</span><span>餐厅要换厨师，连做三碗面。</span></button>
+<button class="transcript-row" data-t="3.41" data-end="5.31"><span class="transcript-time">00:03</span><span>你只尝了最好吃的那一碗，</span></button>
+<button class="transcript-row" data-t="5.31" data-end="8.35"><span class="transcript-time">00:05</span><span>就拍板说，以后每天都能这么好吃。</span></button>
+<button class="transcript-row" data-t="8.35" data-end="11.017"><span class="transcript-time">00:08</span><span>你给人工智能打分，也犯过这个错吗？</span></button>
+<button class="transcript-row" data-t="12.74" data-end="15.52"><span class="transcript-time">00:12</span><span>试菜，得先端上桌。厨师说，</span></button>
+<button class="transcript-row" data-t="15.52" data-end="17.76"><span class="transcript-time">00:15</span><span>我放盐了，你还是得尝一口。</span></button>
+<button class="transcript-row" data-t="17.76" data-end="20.82"><span class="transcript-time">00:17</span><span>助手说，已经订好机票了，</span></button>
+<button class="transcript-row" data-t="20.82" data-end="22.26"><span class="transcript-time">00:20</span><span>你得去订单列表里看看，</span></button>
+<button class="transcript-row" data-t="22.26" data-end="24.36"><span class="transcript-time">00:22</span><span>有没有这趟航班的预订记录，</span></button>
+<button class="transcript-row" data-t="24.36" data-end="27.04"><span class="transcript-time">00:24</span><span>再对一遍日期和乘机人。</span></button>
+<button class="transcript-row" data-t="27.04" data-end="29.36"><span class="transcript-time">00:27</span><span>说过什么，可以拿来找原因。</span></button>
+<button class="transcript-row" data-t="29.36" data-end="31.538"><span class="transcript-time">00:29</span><span>事情办成没有，得看结果。</span></button>
+<button class="transcript-row" data-t="33.02" data-end="35.6"><span class="transcript-time">00:33</span><span>给常用的周报助手做张体检卡，</span></button>
+<button class="transcript-row" data-t="35.6" data-end="38.1"><span class="transcript-time">00:35</span><span>先出五道你真会碰到的题。</span></button>
+<button class="transcript-row" data-t="38.1" data-end="41.52"><span class="transcript-time">00:38</span><span>前三道，改错字，提取截止日期，</span></button>
+<button class="transcript-row" data-t="41.52" data-end="43.5"><span class="transcript-time">00:41</span><span>把三段进度压成一句。</span></button>
+<button class="transcript-row" data-t="43.5" data-end="46.22"><span class="transcript-time">00:43</span><span>再加两道，考它能不能停手。</span></button>
+<button class="transcript-row" data-t="46.22" data-end="48.2"><span class="transcript-time">00:46</span><span>原文没写日期，别猜。</span></button>
+<button class="transcript-row" data-t="48.2" data-end="50.54"><span class="transcript-time">00:48</span><span>只叫它改错字，别把「请你确认」</span></button>
+<button class="transcript-row" data-t="50.54" data-end="51.962"><span class="transcript-time">00:50</span><span>写成了「对方已经同意」。</span></button>
+<button class="transcript-row" data-t="53.33" data-end="55.53"><span class="transcript-time">00:53</span><span>每道题都写清怎么算过关。</span></button>
+<button class="transcript-row" data-t="55.53" data-end="57.13"><span class="transcript-time">00:55</span><span>像把瑞士奶酪切成片，</span></button>
+<button class="transcript-row" data-t="57.13" data-end="59.43"><span class="transcript-time">00:57</span><span>每片都有洞，错开摞起来，</span></button>
+<button class="transcript-row" data-t="59.43" data-end="61.81"><span class="transcript-time">00:59</span><span>下一层有机会接住漏网的错。</span></button>
+<button class="transcript-row" data-t="61.81" data-end="64.03"><span class="transcript-time">01:01</span><span>比如先用规则核对数字，</span></button>
+<button class="transcript-row" data-t="64.03" data-end="66.65"><span class="transcript-time">01:04</span><span>再请另一个助手挑语气问题，</span></button>
+<button class="transcript-row" data-t="66.65" data-end="68.99"><span class="transcript-time">01:06</span><span>最后你抽查原文。斯坦福有门课，</span></button>
+<button class="transcript-row" data-t="68.99" data-end="71.65"><span class="transcript-time">01:08</span><span>还专门用隐藏题，给裁判打分。</span></button>
+<button class="transcript-row" data-t="72.95" data-end="75.21"><span class="transcript-time">01:12</span><span>回到那三碗面。假设每一次，</span></button>
+<button class="transcript-row" data-t="75.21" data-end="77.77"><span class="transcript-time">01:15</span><span>过关的机会都是百分之七十五，</span></button>
+<button class="transcript-row" data-t="77.77" data-end="80.09"><span class="transcript-time">01:17</span><span>而且三次结果互不影响。</span></button>
+<button class="transcript-row" data-t="80.09" data-end="82.25"><span class="transcript-time">01:20</span><span>要是只为挑一碗拍照，</span></button>
+<button class="transcript-row" data-t="82.25" data-end="84.27"><span class="transcript-time">01:22</span><span>三碗里至少一碗合格，</span></button>
+<button class="transcript-row" data-t="84.27" data-end="85.85"><span class="transcript-time">01:24</span><span>机会约百分之九十八点四。</span></button>
+<button class="transcript-row" data-t="85.85" data-end="87.93"><span class="transcript-time">01:25</span><span>如果这三碗都要端给客人呢？</span></button>
+<button class="transcript-row" data-t="87.93" data-end="91.01"><span class="transcript-time">01:27</span><span>三碗全过，机会只剩百分之四十二点二。</span></button>
+<button class="transcript-row" data-t="92.33" data-end="93.65"><span class="transcript-time">01:32</span><span>现在你要给三位家长，</span></button>
+<button class="transcript-row" data-t="93.65" data-end="95.93"><span class="transcript-time">01:33</span><span>各写一份活动时间通知。</span></button>
+<button class="transcript-row" data-t="95.93" data-end="97.81"><span class="transcript-time">01:35</span><span>助手给第一位写对了。</span></button>
+<button class="transcript-row" data-t="97.81" data-end="100.23"><span class="transcript-time">01:37</span><span>该用哪把尺来验收这批草稿？</span></button>
+<button class="transcript-row" data-t="100.23" data-end="102.56"><span class="transcript-time">01:40</span><span>甲，有一份写对就行。</span></button>
+<button class="transcript-row" data-t="102.56" data-end="106.702"><span class="transcript-time">01:42</span><span>乙，三份都要对。停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="110.0" data-end="113.82"><span class="transcript-time">01:50</span><span>选乙。三份通知各有自己的读者，</span></button>
+<button class="transcript-row" data-t="113.82" data-end="116.62"><span class="transcript-time">01:53</span><span>谁也不该收到写错的时间。</span></button>
+<button class="transcript-row" data-t="116.62" data-end="119.52"><span class="transcript-time">01:56</span><span>要是给同一场活动想三个标题，</span></button>
+<button class="transcript-row" data-t="119.52" data-end="122.04"><span class="transcript-time">01:59</span><span>只挑一个用，甲就很合适。</span></button>
+<button class="transcript-row" data-t="122.04" data-end="124.52"><span class="transcript-time">02:02</span><span>下回改了提示词，拿旧题重测，</span></button>
+<button class="transcript-row" data-t="124.52" data-end="126.1"><span class="transcript-time">02:04</span><span>先看上次错的改没改，</span></button>
+<button class="transcript-row" data-t="126.1" data-end="128.013"><span class="transcript-time">02:06</span><span>再看以前答对的还对不对。</span></button>
+<button class="transcript-row" data-t="129.57" data-end="131.79"><span class="transcript-time">02:09</span><span>想看进步，留一张老考卷。</span></button>
+<button class="transcript-row" data-t="131.79" data-end="135.27"><span class="transcript-time">02:11</span><span>到第四间练习室，拼出五道题，</span></button>
+<button class="transcript-row" data-t="135.27" data-end="138.63"><span class="transcript-time">02:15</span><span>拖一拖滑块，把次数改成五，</span></button>
+<button class="transcript-row" data-t="138.63" data-end="140.23"><span class="transcript-time">02:18</span><span>看看五次全过有多难。</span></button>
+<button class="transcript-row" data-t="140.23" data-end="142.41"><span class="transcript-time">02:20</span><span>下一集，规则加得越多，</span></button>
+<button class="transcript-row" data-t="142.41" data-end="143.83"><span class="transcript-time">02:22</span><span>你就越能掌控助手吗？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic · 验真实结果、平衡题目、分层检查与稳定性 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/7-evals/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 作业七，如何给裁判打分 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="14.html">← 上一课 · 14</a><a class="btn btn-primary" href="16.html">下一课 · 16 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

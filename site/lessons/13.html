@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 13 课 · AI 反复犯同一个低级错误，怎么给它搭一个“防呆工作台”？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="三盒彩笔，数量填 3 还是 36？换一组表头，再用缺了规格的订单试试。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="13">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 02 · 看懂 Harness / 第 13 课</div>
+ <h1 class="lesson-title">AI 反复犯同一个低级错误，怎么给它搭一个“防呆工作台”？</h1>
+ <p class="lesson-subtitle">老犯同一个错，就改改工作台。　·　60fps　·　02:32</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-13.png" playsinline>
+ <source src="../videos/13.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/13.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/13.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="96.3">⚡ 练习 01:36</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="115.8">💡 揭晓 01:55</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">请分别整理两张订单。订单甲写着彩笔 3 盒，每盒 12 支。订单乙只写了水彩笔 2 盒。按「整盒数 [ ] ｜ 每盒支数 [ ] ｜ 总支数 [ ]」逐单填空。已知两项才计算总支数，缺少依据的格子填「待核实」。把结果和原文逐项对照，指出还得找什么材料。</div>
+ <p class="progress-note">先让助手按「数量 [ ]」填一次，再开一段新对话试上面的要求。对比两次的单位和空缺项。</p>
+ </section>
+ <section class="panel" id="lab">
+<div class="panel-head"><div><h2>修一张入库单</h2><p>订单甲写着「彩笔 3 盒，每盒 12 支」。订单乙只写了「水彩笔 2 盒」。先改表头，再对照原单，缺少依据就填「待核实」。</p></div></div>
+<form id="stock">
+<label class="round">表头 <select id="cols"><option value="one">数量</option><option value="three">整盒数、每盒支数、总支数</option></select></label>
+<div id="stock-lines"></div>
+<div class="tools"><button class="btn btn-forest btn-sm">核对两张单</button><button class="btn btn-ghost btn-sm" type="reset">重填</button></div>
+<p id="result" role="status"></p>
+</form>
+<a class="btn btn-ghost lab-link" href="../labs/lab-04.html?from=13#card">练习室 04 · 把常犯的错写成验收题 →</a>
+</section>
+<script>
+(()=>{
+ const form=document.getElementById('stock'),out=document.getElementById('result'),head=document.getElementById('cols'),lines=document.getElementById('stock-lines')
+ const fields=['整盒数','每盒支数','总支数']
+ function build(){
+  lines.replaceChildren();out.textContent=''
+  for(const order of ['甲 · 彩笔','乙 · 水彩笔']){
+   const title=document.createElement('h3')
+   title.textContent=order;title.style.margin='10px 0';lines.append(title)
+   for(const name of head.value==='one'?['数量']:fields){
+    const label=document.createElement('label'),input=document.createElement('input')
+    input.maxLength=8;input.style.cssText='width:9em;max-width:100%;padding:8px;font:inherit;border:1px solid #5E5B55;border-radius:6px;'
+    input.setAttribute('aria-label',order+' '+name);label.className='round';label.append(name,input);lines.append(label)
+   }
+  }
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(head.value==='one'){out.textContent='「数量」没指定单位，甲单的 3 盒和 36 支都有道理。试试上面的三列表头。';return}
+  const answers=['3','12','36','2','待核实','待核实'],units=['盒','支','支']
+  const issues=['甲单有 3 盒。','甲单每盒 12 支。','每盒 12 支，一共 3 盒。','乙单写明有 2 盒。','乙单没给每盒规格，填「待核实」。','缺少每盒规格，无法计算总数。']
+  const inputs=Array.from(lines.querySelectorAll('input'))
+  const i=inputs.findIndex((x,j)=>{
+    let v=x.value.normalize('NFKC').replace(/\s/g,'')
+    if(v.endsWith(units[j%3])&&answers[j]!=='待核实')v=v.slice(0,-1)
+    return v!==answers[j]
+  })
+  out.textContent=i<0?'两单都通过。甲单有 36 支，乙单要再看包装规格。':(i<3?'甲单':'乙单')+'的「'+fields[i%3]+'」请再看一眼。'+issues[i]
+  if(i>=0)inputs[i].focus()
+ }
+ head.onchange=build;form.onreset=()=>{head.value='one';build()};build()
+})()
+</script>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/13.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/13-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/13.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/13.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 55 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.53"><span class="transcript-time">00:00</span><span>给美术课买了三盒彩笔，</span></button>
+<button class="transcript-row" data-t="2.53" data-end="4.43"><span class="transcript-time">00:02</span><span>每盒十二支。入库表上，</span></button>
+<button class="transcript-row" data-t="4.43" data-end="7.33"><span class="transcript-time">00:04</span><span>有一栏叫数量。你填几？</span></button>
+<button class="transcript-row" data-t="7.33" data-end="10.25"><span class="transcript-time">00:07</span><span>助手上周填三，这周填三十六。</span></button>
+<button class="transcript-row" data-t="10.25" data-end="11.95"><span class="transcript-time">00:10</span><span>你猜，哪一次填错了？</span></button>
+<button class="transcript-row" data-t="13.64" data-end="15.44"><span class="transcript-time">00:13</span><span>先看看你手边的充电线。</span></button>
+<button class="transcript-row" data-t="15.44" data-end="17.66"><span class="transcript-time">00:15</span><span>找找那种扁扁的椭圆插头。</span></button>
+<button class="transcript-row" data-t="17.66" data-end="19.4"><span class="transcript-time">00:17</span><span>拿 USB-C 来说，</span></button>
+<button class="transcript-row" data-t="19.4" data-end="21.7"><span class="transcript-time">00:19</span><span>翻个面，照样插得进去。</span></button>
+<button class="transcript-row" data-t="21.7" data-end="23.66"><span class="transcript-time">00:21</span><span>就算半夜摸黑给手机充电，</span></button>
+<button class="transcript-row" data-t="23.66" data-end="25.44"><span class="transcript-time">00:23</span><span>你也不用先找哪一面朝上。</span></button>
+<button class="transcript-row" data-t="25.44" data-end="27.24"><span class="transcript-time">00:25</span><span>这种思路叫防呆设计。</span></button>
+<button class="transcript-row" data-t="27.24" data-end="29.26"><span class="transcript-time">00:27</span><span>想办法让人少犯一种错，</span></button>
+<button class="transcript-row" data-t="29.26" data-end="30.76"><span class="transcript-time">00:29</span><span>连提醒都可以省下来。</span></button>
+<button class="transcript-row" data-t="32.12" data-end="34.3"><span class="transcript-time">00:32</span><span>Anthropic 团队做工具时，</span></button>
+<button class="transcript-row" data-t="34.3" data-end="35.52"><span class="transcript-time">00:34</span><span>发现助手一换文件夹，</span></button>
+<button class="transcript-row" data-t="35.52" data-end="37.88"><span class="transcript-time">00:35</span><span>就容易把文件地址弄错。</span></button>
+<button class="transcript-row" data-t="37.88" data-end="39.82"><span class="transcript-time">00:37</span><span>好比你站在一号楼前说，</span></button>
+<button class="transcript-row" data-t="39.82" data-end="42.52"><span class="transcript-time">00:39</span><span>送到楼上二零一。可你走到二号楼，</span></button>
+<button class="transcript-row" data-t="42.52" data-end="44.46"><span class="transcript-time">00:42</span><span>楼上二零一就换了地方。</span></button>
+<button class="transcript-row" data-t="44.46" data-end="47.08"><span class="transcript-time">00:44</span><span>他们改了工具，只接受完整地址。</span></button>
+<button class="transcript-row" data-t="47.08" data-end="50.2"><span class="transcript-time">00:47</span><span>哪栋楼，哪间房，都得写清。</span></button>
+<button class="transcript-row" data-t="50.2" data-end="52.52"><span class="transcript-time">00:50</span><span>在他们那次测试里，这类错消失了。</span></button>
+<button class="transcript-row" data-t="53.83" data-end="55.91"><span class="transcript-time">00:53</span><span>再看彩笔。老师想知道，</span></button>
+<button class="transcript-row" data-t="55.91" data-end="58.67"><span class="transcript-time">00:55</span><span>全班每人发一支够不够。</span></button>
+<button class="transcript-row" data-t="58.67" data-end="61.31"><span class="transcript-time">00:58</span><span>仓库呢，关心架上有几盒。</span></button>
+<button class="transcript-row" data-t="61.31" data-end="63.15"><span class="transcript-time">01:01</span><span>那就把数量拆成三栏，</span></button>
+<button class="transcript-row" data-t="63.15" data-end="66.19"><span class="transcript-time">01:03</span><span>整盒数，每盒支数，总支数。</span></button>
+<button class="transcript-row" data-t="66.19" data-end="68.57"><span class="transcript-time">01:06</span><span>把订单交给助手，照着填空。</span></button>
+<button class="transcript-row" data-t="68.57" data-end="71.77"><span class="transcript-time">01:08</span><span>三盒，每盒十二支，一共三十六支。</span></button>
+<button class="transcript-row" data-t="71.77" data-end="74.248"><span class="transcript-time">01:11</span><span>再加一条，没写清的就填待核实。</span></button>
+<button class="transcript-row" data-t="75.55" data-end="78.61"><span class="transcript-time">01:15</span><span>表格改完，得让助手看见结果。</span></button>
+<button class="transcript-row" data-t="78.61" data-end="80.81"><span class="transcript-time">01:18</span><span>OpenAI 的工程师做过一个实验，</span></button>
+<button class="transcript-row" data-t="80.81" data-end="82.89"><span class="transcript-time">01:20</span><span>他们给助手接上了浏览器，</span></button>
+<button class="transcript-row" data-t="82.89" data-end="85.07"><span class="transcript-time">01:22</span><span>让它能看到实际页面的截图，</span></button>
+<button class="transcript-row" data-t="85.07" data-end="87.27"><span class="transcript-time">01:25</span><span>检查自己刚修的问题还在不在。</span></button>
+<button class="transcript-row" data-t="87.27" data-end="90.11"><span class="transcript-time">01:27</span><span>咱们也能试，截出刚填的那一行，</span></button>
+<button class="transcript-row" data-t="90.11" data-end="93.37"><span class="transcript-time">01:30</span><span>遮好个人信息，连原订单一起给它，</span></button>
+<button class="transcript-row" data-t="93.37" data-end="95.37"><span class="transcript-time">01:33</span><span>请它指出哪格和原文对不上。</span></button>
+<button class="transcript-row" data-t="96.73" data-end="98.845"><span class="transcript-time">01:36</span><span>现在换一张订单，上面写着，</span></button>
+<button class="transcript-row" data-t="98.845" data-end="102.37"><span class="transcript-time">01:38</span><span>水彩笔两盒，每盒支数没写。</span></button>
+<button class="transcript-row" data-t="102.37" data-end="106.09"><span class="transcript-time">01:42</span><span>甲，沿用上次的规格，填二十四支。</span></button>
+<button class="transcript-row" data-t="106.09" data-end="110.05"><span class="transcript-time">01:46</span><span>乙，记下两盒，另外两格待核实。</span></button>
+<button class="transcript-row" data-t="110.05" data-end="112.553"><span class="transcript-time">01:50</span><span>轮到你了。停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="115.8" data-end="118.76"><span class="transcript-time">01:55</span><span>选乙。两盒是这张单子写明的。</span></button>
+<button class="transcript-row" data-t="118.76" data-end="121.3"><span class="transcript-time">01:58</span><span>每盒有几支，得找包装规格。</span></button>
+<button class="transcript-row" data-t="121.3" data-end="123.54"><span class="transcript-time">02:01</span><span>旧订单能告诉你往哪一栏填，</span></button>
+<button class="transcript-row" data-t="123.54" data-end="126.16"><span class="transcript-time">02:03</span><span>却证明不了新来的笔有几支。</span></button>
+<button class="transcript-row" data-t="126.16" data-end="129.14"><span class="transcript-time">02:06</span><span>补齐规格，再算总数。最后，</span></button>
+<button class="transcript-row" data-t="129.14" data-end="132.92"><span class="transcript-time">02:09</span><span>把两张订单都跑一遍，看它还乱猜吗？</span></button>
+<button class="transcript-row" data-t="134.47" data-end="137.77"><span class="transcript-time">02:14</span><span>老犯同一个错，就改改工作台。</span></button>
+<button class="transcript-row" data-t="137.77" data-end="140.75"><span class="transcript-time">02:17</span><span>在本课下方，换掉一个含糊的表头，</span></button>
+<button class="transcript-row" data-t="140.75" data-end="142.59"><span class="transcript-time">02:20</span><span>用两张订单再试一次。</span></button>
+<button class="transcript-row" data-t="142.59" data-end="145.45"><span class="transcript-time">02:22</span><span>下一集，碰上一个月才做得完的项目，</span></button>
+<button class="transcript-row" data-t="145.45" data-end="147.85"><span class="transcript-time">02:25</span><span>怎么让助手明天接得上今天的活儿？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic · 如何设计更难用错的工具，附录二 ↗</a></li>
+<li><a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener noreferrer">OpenAI · 如何让助手看见页面和检查结果 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="12.html">← 上一课 · 12</a><a class="btn btn-primary" href="14.html">下一课 · 14 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 32 课 · Deep Research、桌面协同、浏览器与电脑级代理怎么用稳？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="读书会订场地，从空草稿箱查回两份公告，再用重复报名测计数器。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="32">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 04 · 工具搭建与 MCP / 第 32 课</div>
+ <h1 class="lesson-title">Deep Research、桌面协同、浏览器与电脑级代理怎么用稳？</h1>
+ <p class="lesson-subtitle">先定标准，再亲手验收。　·　60fps　·　02:31</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-32.png" playsinline>
+ <source src="../videos/32.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/32.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/32.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="96.6">⚡ 练习 01:36</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="115.6">💡 揭晓 01:55</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">目标｜为【活动】选择场地。
+问题｜逐一核实目标时段的费用和可预约房间的座位数。
+背景｜周六下午，20 人参加，靠近地铁优先，城市与日期为【填写】。
+来源｜查场馆官网当年生效的公告与预约规则。标出不同说法和发布日期。
+交付｜用一张表对比两个场地，附上仍需电话确认的问题。
+规则｜每个事实附原文位置和链接，推测单列，缺项留空。只查公开资料，不预约、不提交。</div>
+ <p class="progress-note">替换括号中的信息，做一次深度调研。离开对话，打开两条关键来源，各自找出原句和适用范围。</p>
+ </section>
+ <section id="lab" class="panel"><h2>证据核对单</h2>
+<p>报告说「周六免费，三十人坐得下」。打开两份模拟公告，看看漏了哪些条件。再用自己的两条来源练一次。内容仅留在当前页，刷新前请下载。</p>
+<style>#proof32{overflow-wrap:anywhere}#proof32 label,#proof32 details{display:block;margin:14px 0}#proof32 summary{color:var(--forest);font-weight:700;cursor:pointer}#proof32 textarea{display:block;width:100%;min-height:5em;border:1px solid #918e85;border-radius:6px;padding:10px;font:inherit;background:var(--canvas)}#proof32 output{display:block;margin:16px 0;font-weight:700;color:var(--forest)}</style>
+<form id="proof32"><details><summary>模拟公告一 · 场地费用</summary>周一至周五免费。周六按时段收费，费用以当期预约页为准。</details>
+<details><summary>模拟公告二 · 房间说明</summary>公共大厅设三十个座位，不开放预订。可预约的小房间限十二人。</details>
+<label>第一条 · 出处、原话和遗漏的条件<textarea maxlength="800" placeholder="在哪读到的？免费适用于哪几天？"></textarea></label>
+<label>第二条 · 出处、原话和遗漏的条件<textarea maxlength="800" placeholder="能预订哪间屋子？能坐几个人？"></textarea></label>
+<label>据此，哪些能确定，哪些还要查？<textarea maxlength="800" placeholder="写下你的判断和待查项"></textarea></label>
+<output aria-live="polite"></output><button class="btn btn-forest" type="submit">下载核对单</button> <button type="reset" class="btn btn-ghost">重填</button></form>
+<script>(()=>{let f=document.querySelector('#proof32'),fields=[...f.querySelectorAll('textarea')],out=f.querySelector('output');
+function check(){let n=fields.filter(x=>x.value.trim()).length;out.textContent='已填写 '+n+' / 3'+(n===3?' · 请自己再核对原文':'');return n===3}
+f.oninput=check;f.onreset=()=>setTimeout(check,0);check();
+f.onsubmit=e=>{e.preventDefault();if(!check()){fields.find(x=>!x.value.trim()).focus();return}
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fields.map(t=>t.parentNode.firstChild.textContent+'\n'+t.value.trim()).join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='核对单-32.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+})();</script></section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/32.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/32-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/32.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/32.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 55 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.85"><span class="transcript-time">00:00</span><span>你帮读书会找了个周末场地。</span></button>
+<button class="transcript-row" data-t="2.85" data-end="6.73"><span class="transcript-time">00:02</span><span>助手说，场地免费，申请也存好了。</span></button>
+<button class="transcript-row" data-t="6.73" data-end="9.53"><span class="transcript-time">00:06</span><span>你打开草稿箱，里面空空的。</span></button>
+<button class="transcript-row" data-t="9.53" data-end="11.84"><span class="transcript-time">00:09</span><span>那免费这句话，还能信吗？</span></button>
+<button class="transcript-row" data-t="13.54" data-end="15.76"><span class="transcript-time">00:13</span><span>请深度研究助手查资料，</span></button>
+<button class="transcript-row" data-t="15.76" data-end="17.52"><span class="transcript-time">00:15</span><span>先把六件事交代清楚。</span></button>
+<button class="transcript-row" data-t="17.52" data-end="20.4"><span class="transcript-time">00:17</span><span>目标是选场地，问题是收不收费，</span></button>
+<button class="transcript-row" data-t="20.4" data-end="23.28"><span class="transcript-time">00:20</span><span>能坐多少人。再说背景，</span></button>
+<button class="transcript-row" data-t="23.28" data-end="25.62"><span class="transcript-time">00:23</span><span>我们有二十个人，只有周六有空。</span></button>
+<button class="transcript-row" data-t="25.62" data-end="27.64"><span class="transcript-time">00:25</span><span>来源要看今年的场馆公告。</span></button>
+<button class="transcript-row" data-t="27.64" data-end="29.935"><span class="transcript-time">00:27</span><span>交付一张对比表。最后定规矩，</span></button>
+<button class="transcript-row" data-t="29.935" data-end="33.85"><span class="transcript-time">00:29</span><span>事实附原文，推测单列，查不到就留空。</span></button>
+<button class="transcript-row" data-t="35.32" data-end="37.3"><span class="transcript-time">00:35</span><span>挑两条影响决定的结论，</span></button>
+<button class="transcript-row" data-t="37.3" data-end="39.2"><span class="transcript-time">00:37</span><span>亲手点开两个原始链接。</span></button>
+<button class="transcript-row" data-t="39.2" data-end="42.26"><span class="transcript-time">00:39</span><span>第一处免费，限工作日。</span></button>
+<button class="transcript-row" data-t="42.26" data-end="44.72"><span class="transcript-time">00:42</span><span>再看第二处，得分清房间。</span></button>
+<button class="transcript-row" data-t="44.72" data-end="46.8"><span class="transcript-time">00:44</span><span>大厅有三十个座位，能预约的</span></button>
+<button class="transcript-row" data-t="46.8" data-end="48.82"><span class="transcript-time">00:46</span><span>小房间却只有十二个。</span></button>
+<button class="transcript-row" data-t="48.82" data-end="51.46"><span class="transcript-time">00:48</span><span>周六要花多少钱，可以查证。</span></button>
+<button class="transcript-row" data-t="51.46" data-end="54.18"><span class="transcript-time">00:51</span><span>为了离地铁近，值不值得多花钱，</span></button>
+<button class="transcript-row" data-t="54.18" data-end="55.522"><span class="transcript-time">00:54</span><span>得看大家更在意什么。</span></button>
+<button class="transcript-row" data-t="56.83" data-end="58.91"><span class="transcript-time">00:56</span><span>轮到浏览器助手了。先让它</span></button>
+<button class="transcript-row" data-t="58.91" data-end="61.01"><span class="transcript-time">00:58</span><span>在公开网页上找申请条件。</span></button>
+<button class="transcript-row" data-t="61.01" data-end="64.79"><span class="transcript-time">01:01</span><span>要填表，就约好只存草稿，别提交。</span></button>
+<button class="transcript-row" data-t="64.79" data-end="67.37"><span class="transcript-time">01:04</span><span>它说存好了，你去看操作记录，</span></button>
+<button class="transcript-row" data-t="67.37" data-end="69.71"><span class="transcript-time">01:07</span><span>最后一步只写着填入人数。</span></button>
+<button class="transcript-row" data-t="69.71" data-end="72.41"><span class="transcript-time">01:09</span><span>重新打开草稿箱，没找到这份申请。</span></button>
+<button class="transcript-row" data-t="72.41" data-end="75.33"><span class="transcript-time">01:12</span><span>现在你能确认的，是没看见草稿。</span></button>
+<button class="transcript-row" data-t="75.33" data-end="77.5"><span class="transcript-time">01:15</span><span>哪里出了错，还得再查。</span></button>
+<button class="transcript-row" data-t="78.85" data-end="80.97"><span class="transcript-time">01:18</span><span>桌面助手要整理报名表，</span></button>
+<button class="transcript-row" data-t="80.97" data-end="82.87"><span class="transcript-time">01:20</span><span>只给它几份样本的副本，</span></button>
+<button class="transcript-row" data-t="82.87" data-end="85.83"><span class="transcript-time">01:22</span><span>放进单独的文件夹，做完查漏。</span></button>
+<button class="transcript-row" data-t="85.83" data-end="88.47"><span class="transcript-time">01:25</span><span>请电脑上的助手做个计数工具，</span></button>
+<button class="transcript-row" data-t="88.47" data-end="90.61"><span class="transcript-time">01:28</span><span>先写下怎么算合格。比如同一个人</span></button>
+<button class="transcript-row" data-t="90.61" data-end="92.67"><span class="transcript-time">01:30</span><span>重复报名，只能算一次。</span></button>
+<button class="transcript-row" data-t="92.67" data-end="95.73"><span class="transcript-time">01:32</span><span>自己填两次，把预期和实际并排记下。</span></button>
+<button class="transcript-row" data-t="97.03" data-end="99.83"><span class="transcript-time">01:37</span><span>现在，工具显示有二十人报名。</span></button>
+<button class="transcript-row" data-t="99.83" data-end="102.03"><span class="transcript-time">01:39</span><span>可你记得，有人填了两次。</span></button>
+<button class="transcript-row" data-t="102.03" data-end="104.325"><span class="transcript-time">01:42</span><span>怎么查有没有重复计数？</span></button>
+<button class="transcript-row" data-t="104.325" data-end="106.875"><span class="transcript-time">01:44</span><span>甲，让助手再保证一次。</span></button>
+<button class="transcript-row" data-t="106.875" data-end="109.91"><span class="transcript-time">01:46</span><span>乙，回原表核对编号和人数。</span></button>
+<button class="transcript-row" data-t="109.91" data-end="112.308"><span class="transcript-time">01:49</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="115.6" data-end="117.8"><span class="transcript-time">01:55</span><span>选乙，可还要再问一句，</span></button>
+<button class="transcript-row" data-t="117.8" data-end="120.6"><span class="transcript-time">01:57</span><span>这个编号，到底是分给谁的？</span></button>
+<button class="transcript-row" data-t="120.6" data-end="123.14"><span class="transcript-time">02:00</span><span>要是每提交一次就发一个新号，</span></button>
+<button class="transcript-row" data-t="123.14" data-end="125.26"><span class="transcript-time">02:03</span><span>同一个人就能拿到两个号。</span></button>
+<button class="transcript-row" data-t="125.26" data-end="128.2"><span class="transcript-time">02:05</span><span>按编号统计，只能得到提交次数。</span></button>
+<button class="transcript-row" data-t="128.2" data-end="130.52"><span class="transcript-time">02:08</span><span>得先确认一人对应一个固定编号，</span></button>
+<button class="transcript-row" data-t="130.52" data-end="131.72"><span class="transcript-time">02:10</span><span>才能用它来核对人数。</span></button>
+<button class="transcript-row" data-t="133.17" data-end="137.09"><span class="transcript-time">02:13</span><span>当好指挥，先定标准，再亲手验收。</span></button>
+<button class="transcript-row" data-t="137.09" data-end="139.95"><span class="transcript-time">02:17</span><span>用六项提纲，做一次小调研，</span></button>
+<button class="transcript-row" data-t="139.95" data-end="142.65"><span class="transcript-time">02:19</span><span>打开两份原文，各查一句话，</span></button>
+<button class="transcript-row" data-t="142.65" data-end="145.25"><span class="transcript-time">02:22</span><span>写下漏了什么条件。下一课，</span></button>
+<button class="transcript-row" data-t="145.25" data-end="147.63"><span class="transcript-time">02:25</span><span>网页里要是藏着给助手的命令，</span></button>
+<button class="transcript-row" data-t="147.63" data-end="149.168"><span class="transcript-time">02:27</span><span>你怎么守住自己的文件？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/4a-deep-research/" target="_blank" rel="noopener noreferrer">深度调研与来源 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/4b-claude-science/" target="_blank" rel="noopener noreferrer">分析结果与复核 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/5a-cowork/" target="_blank" rel="noopener noreferrer">桌面任务与操作记录 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/5b-browser-agents/" target="_blank" rel="noopener noreferrer">浏览器与公开页面 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/6-coding-agents/" target="_blank" rel="noopener noreferrer">电脑助手与验收标准 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="31.html">← 上一课 · 31</a><a class="btn btn-primary" href="33.html">下一课 · 33 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

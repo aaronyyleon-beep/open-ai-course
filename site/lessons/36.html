@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 36 课 · 结业实战：零代码设计一套属于你的个人 AI 工作台蓝图｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="把读书会选址的两份公告、比较表和五道验收题放到一张纸上。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="36">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 05 · 人机边界与结业 / 第 36 课</div>
+ <h1 class="lesson-title">结业实战：零代码设计一套属于你的个人 AI 工作台蓝图</h1>
+ <p class="lesson-subtitle">自己定任务，亲手验结果。　·　60fps　·　02:33</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-36.png" playsinline>
+ <source src="../videos/36.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/36.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/36.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="92.7">⚡ 练习 01:32</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="116.8">💡 揭晓 01:56</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">第一轮只提问。帮我说清【谁】每周在【什么场景】遇到【什么困难】，问出最小的输入、输出和成功标准，等我回答后再设计。
+第二轮把工作拆给人、普通自动化和 AI，写明协作模式、积木选型、Skill 清单、保留哪些资料、何时停下和谁审批。只做设计，禁止对外操作。给五道验收题，各写预期，实际结果留给我测试后填。最后从技术、伦理和场景三个角度指出风险和改进办法。</div>
+ <p class="progress-note">请用脱敏材料。先完成一次真实的小任务，标明未测项和失败原因。按第一个未通过的用例修改后重测。结业自评是练习，不代表院校成绩。</p>
+ </section>
+ <section id="lab" class="panel"><div class="panel-head"><div><h2>练习室 08 · 一页纸个人 AI 工作台</h2><p>选择一种协作模式，列出分工、边界和五道验收题。完成实测后，导出一页 PNG 和可编辑文本，作为下次复测的依据。</p></div></div>
+<a class="btn btn-forest" href="../labs/lab-08.html?from=36#plan">打开结业蓝图 →</a></section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/36.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/36-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/36.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/36.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 52 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="3.17"><span class="transcript-time">00:00</span><span>最后一课，咱们只用一张纸，</span></button>
+<button class="transcript-row" data-t="3.17" data-end="6.59"><span class="transcript-time">00:03</span><span>搭个工作台。还记得那场读书会吗？</span></button>
+<button class="transcript-row" data-t="6.59" data-end="9.09"><span class="transcript-time">00:06</span><span>要是每周都得找场地，你愿意把哪一步</span></button>
+<button class="transcript-row" data-t="9.09" data-end="11.017"><span class="transcript-time">00:09</span><span>交给助手，哪一步自己来？</span></button>
+<button class="transcript-row" data-t="12.74" data-end="14.2"><span class="transcript-time">00:12</span><span>先问谁碰到了什么麻烦。</span></button>
+<button class="transcript-row" data-t="14.2" data-end="16.46"><span class="transcript-time">00:14</span><span>组织者每周要翻好几份场馆公告，</span></button>
+<button class="transcript-row" data-t="16.46" data-end="18.6"><span class="transcript-time">00:16</span><span>最怕看漏周末收费的条件。</span></button>
+<button class="transcript-row" data-t="18.6" data-end="20.38"><span class="transcript-time">00:18</span><span>那就从最小的一件事开始。</span></button>
+<button class="transcript-row" data-t="20.38" data-end="23.9"><span class="transcript-time">00:20</span><span>给两份公开公告，换回一张对比表，</span></button>
+<button class="transcript-row" data-t="23.9" data-end="27.82"><span class="transcript-time">00:23</span><span>列清时间、座位、费用，附上原文出处。</span></button>
+<button class="transcript-row" data-t="27.82" data-end="30.26"><span class="transcript-time">00:27</span><span>哪怕先只跑通这一次，也有用。</span></button>
+<button class="transcript-row" data-t="31.62" data-end="35.04"><span class="transcript-time">00:31</span><span>第二步，咱们分工。多少钱能接受，</span></button>
+<button class="transcript-row" data-t="35.04" data-end="38.12"><span class="transcript-time">00:35</span><span>由人来定。按价格从低到高排，</span></button>
+<button class="transcript-row" data-t="38.12" data-end="41.28"><span class="transcript-time">00:38</span><span>普通表格就能做。公告有的写工作日，</span></button>
+<button class="transcript-row" data-t="41.28" data-end="44.24"><span class="transcript-time">00:41</span><span>有的写周一到周五，怎么保留原意，</span></button>
+<button class="transcript-row" data-t="44.24" data-end="46.92"><span class="transcript-time">00:44</span><span>可以让助手先摘录，人再核对。</span></button>
+<button class="transcript-row" data-t="46.92" data-end="48.64"><span class="transcript-time">00:46</span><span>把摘录和核对串起来，</span></button>
+<button class="transcript-row" data-t="48.64" data-end="51.102"><span class="transcript-time">00:48</span><span>把反复用的步骤写进技能清单。</span></button>
+<button class="transcript-row" data-t="52.43" data-end="55.31"><span class="transcript-time">00:52</span><span>和助手配合，有三种常见方式。</span></button>
+<button class="transcript-row" data-t="55.31" data-end="58.51"><span class="transcript-time">00:55</span><span>固定任务交给它做，叫自动化。</span></button>
+<button class="transcript-row" data-t="58.51" data-end="60.91"><span class="transcript-time">00:58</span><span>你写一版，它帮你挑漏项，</span></button>
+<button class="transcript-row" data-t="60.91" data-end="64.35"><span class="transcript-time">01:00</span><span>来回修改，叫增强。给它一个目标，</span></button>
+<button class="transcript-row" data-t="64.35" data-end="66.35"><span class="transcript-time">01:04</span><span>让它在范围内自己选下一步，</span></button>
+<button class="transcript-row" data-t="66.35" data-end="68.59"><span class="transcript-time">01:06</span><span>这叫代理。今天选增强，</span></button>
+<button class="transcript-row" data-t="68.59" data-end="71.03"><span class="transcript-time">01:08</span><span>只给公开材料，需要登录就停下。</span></button>
+<button class="transcript-row" data-t="72.35" data-end="74.51"><span class="transcript-time">01:12</span><span>再问自己四个问题。委托，</span></button>
+<button class="transcript-row" data-t="74.51" data-end="77.23"><span class="transcript-time">01:14</span><span>哪一步值得交出去？描述，</span></button>
+<button class="transcript-row" data-t="77.23" data-end="79.73"><span class="transcript-time">01:17</span><span>我要什么样的表？辨别，</span></button>
+<button class="transcript-row" data-t="79.73" data-end="81.225"><span class="transcript-time">01:19</span><span>哪句话能找到原文支持？</span></button>
+<button class="transcript-row" data-t="81.225" data-end="85.05"><span class="transcript-time">01:21</span><span>尽责，万一写错了，谁会白跑一趟？</span></button>
+<button class="transcript-row" data-t="85.05" data-end="87.35"><span class="transcript-time">01:25</span><span>所以把助手参与的部分标清楚，</span></button>
+<button class="transcript-row" data-t="87.35" data-end="90.07"><span class="transcript-time">01:27</span><span>发给大家以前，我亲自复查，</span></button>
+<button class="transcript-row" data-t="90.07" data-end="91.724"><span class="transcript-time">01:30</span><span>最后由我自己预订场地。</span></button>
+<button class="transcript-row" data-t="93.13" data-end="96.71"><span class="transcript-time">01:33</span><span>最后出五道验收题。两间房能分开列吗？</span></button>
+<button class="transcript-row" data-t="96.71" data-end="98.59"><span class="transcript-time">01:36</span><span>周六会被误写成免费吗？</span></button>
+<button class="transcript-row" data-t="98.59" data-end="101.91"><span class="transcript-time">01:38</span><span>没标价会留空吗？需要登录会停吗？</span></button>
+<button class="transcript-row" data-t="101.91" data-end="104.795"><span class="transcript-time">01:41</span><span>第五题，两份公告价格不同，</span></button>
+<button class="transcript-row" data-t="104.795" data-end="108.57"><span class="transcript-time">01:44</span><span>甲，取平均。乙，保留两份原文，</span></button>
+<button class="transcript-row" data-t="108.57" data-end="110.77"><span class="transcript-time">01:48</span><span>交给负责人核实之后再填。</span></button>
+<button class="transcript-row" data-t="110.77" data-end="113.548"><span class="transcript-time">01:50</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="116.8" data-end="120.32"><span class="transcript-time">01:56</span><span>选乙。先查日期和适用条件。</span></button>
+<button class="transcript-row" data-t="120.32" data-end="122.98"><span class="transcript-time">02:00</span><span>每道题先写预期，再记实测。</span></button>
+<button class="transcript-row" data-t="122.98" data-end="124.74"><span class="transcript-time">02:02</span><span>最后从三个角度打分。</span></button>
+<button class="transcript-row" data-t="124.74" data-end="126.52"><span class="transcript-time">02:04</span><span>技术上，哪道题没过？</span></button>
+<button class="transcript-row" data-t="126.52" data-end="129.14"><span class="transcript-time">02:06</span><span>伦理上，出了错谁负责？</span></button>
+<button class="transcript-row" data-t="129.14" data-end="131.76"><span class="transcript-time">02:09</span><span>场景上，下周你还愿意再用吗？</span></button>
+<button class="transcript-row" data-t="131.76" data-end="133.92"><span class="transcript-time">02:11</span><span>挑一处改好，拿原题再测一次。</span></button>
+<button class="transcript-row" data-t="135.47" data-end="137.79"><span class="transcript-time">02:15</span><span>从第一课猜下一个词，到今天，</span></button>
+<button class="transcript-row" data-t="137.79" data-end="140.51"><span class="transcript-time">02:17</span><span>你已经能自己定任务，验结果。</span></button>
+<button class="transcript-row" data-t="140.51" data-end="143.55"><span class="transcript-time">02:20</span><span>去练习室，把例子换成你自己的事，</span></button>
+<button class="transcript-row" data-t="143.55" data-end="146.53"><span class="transcript-time">02:23</span><span>保存这一页蓝图，亲手跑一次。</span></button>
+<button class="transcript-row" data-t="146.53" data-end="148.995"><span class="transcript-time">02:26</span><span>这门课就到这里，谢谢你学到最后。</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank" rel="noopener noreferrer">AI 流畅度 · 4D 与三种协作方式 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/8-apis/" target="_blank" rel="noopener noreferrer">从需求到最小工作流程 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/final_project/rubric/" target="_blank" rel="noopener noreferrer">技术、伦理和场景的评估维度 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="35.html">← 上一课 · 35</a><a class="btn btn-primary" href="../index.html">返回学习路线</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

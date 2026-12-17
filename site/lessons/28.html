@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 28 课 · AI 连上我的软件后，怎么防止它乱按按钮、乱花钱？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="跑腿的人到了柜台，打电话问你要不要加一百五十美元的保险。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="28">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 04 · 工具搭建与 MCP / 第 28 课</div>
+ <h1 class="lesson-title">AI 连上我的软件后，怎么防止它乱按按钮、乱花钱？</h1>
+ <p class="lesson-subtitle">查价和付款，分开授权。　·　60fps　·　02:28</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-28.png" playsinline>
+ <source src="../videos/28.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/28.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/28.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="93.5">⚡ 练习 01:33</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="113.3">💡 揭晓 01:53</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">帮我做一份虚构的两人七晚旅行比价表，预算 3000 美元。只使用以下模拟数值，机票 1800 美元、酒店 1200 美元、可选保险 150 美元。分别展示含保险和不含保险的总价与预算差额。只做比较，不查账户，不预订、不付款。</div>
+ <p class="progress-note">Prompts 由用户选择。Resources 由应用提供。Tools 由模型在允许范围内选择调用。若双方支持 Elicitation，普通偏好可用 Form 模式征询，敏感步骤应与对话隔离。URL 模式不保证目的地可信，实际操作前请独立核对网站、对象和金额。</p>
+ </section>
+ <section id="lab" class="panel"><div class="panel-head"><div><h2>练习室 07 · 巴塞罗那旅行演练</h2><p>选模板、附上日历和偏好，再请助手查价。加保险超出预算后先取消。重新尝试时取消勾选，练习如何把银行登录留在官方页面。全程模拟。</p></div></div>
+<a class="btn btn-forest" href="../labs/lab-07.html?from=28#trip">开始旅行演练 →</a></section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/28.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/28-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/28.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/28.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 52 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="3.63"><span class="transcript-time">00:00</span><span>你说，帮我看看巴塞罗那的机票。</span></button>
+<button class="transcript-row" data-t="3.63" data-end="6.53"><span class="transcript-time">00:03</span><span>助手回你，机票和酒店都订好了。</span></button>
+<button class="transcript-row" data-t="6.53" data-end="9.03"><span class="transcript-time">00:06</span><span>等等，我只想比个价。</span></button>
+<button class="transcript-row" data-t="9.03" data-end="11.31"><span class="transcript-time">00:09</span><span>这三千美元，谁让你花的？</span></button>
+<button class="transcript-row" data-t="12.94" data-end="15.62"><span class="transcript-time">00:12</span><span>借用通用接口文档里的旅行例子，</span></button>
+<button class="transcript-row" data-t="15.62" data-end="19.62"><span class="transcript-time">00:15</span><span>咱们把时间倒回去，看看谁在按按钮。</span></button>
+<button class="transcript-row" data-t="19.62" data-end="22.28"><span class="transcript-time">00:19</span><span>第一步，你从菜单点了旅行计划。</span></button>
+<button class="transcript-row" data-t="22.28" data-end="24.48"><span class="transcript-time">00:22</span><span>一张现成的提问单弹出来。</span></button>
+<button class="transcript-row" data-t="24.48" data-end="27.08"><span class="transcript-time">00:24</span><span>纽约出发，两个人，去七晚。</span></button>
+<button class="transcript-row" data-t="27.08" data-end="29.76"><span class="transcript-time">00:27</span><span>你填上两个人的预算，三千美元。</span></button>
+<button class="transcript-row" data-t="29.76" data-end="31.486"><span class="transcript-time">00:29</span><span>这是你主动挑的提示词模板。</span></button>
+<button class="transcript-row" data-t="32.92" data-end="35.6"><span class="transcript-time">00:32</span><span>第二步，应用给助手递资料。</span></button>
+<button class="transcript-row" data-t="35.6" data-end="38.62"><span class="transcript-time">00:35</span><span>点开日历，六月十五号到二十二号有空。</span></button>
+<button class="transcript-row" data-t="38.62" data-end="42.26"><span class="transcript-time">00:38</span><span>再附一页出行偏好，喜欢海边和建筑。</span></button>
+<button class="transcript-row" data-t="42.26" data-end="45.26"><span class="transcript-time">00:42</span><span>这些叫资源，由应用安排怎么提供。</span></button>
+<button class="transcript-row" data-t="45.26" data-end="47.38"><span class="transcript-time">00:45</span><span>就像递给同事两张复印件，</span></button>
+<button class="transcript-row" data-t="47.38" data-end="49.4"><span class="transcript-time">00:47</span><span>他能看，原件还在你这儿，</span></button>
+<button class="transcript-row" data-t="49.4" data-end="51.322"><span class="transcript-time">00:49</span><span>看完也不能靠它改日程。</span></button>
+<button class="transcript-row" data-t="52.63" data-end="55.27"><span class="transcript-time">00:52</span><span>第三步，轮到模型挑工具。</span></button>
+<button class="transcript-row" data-t="55.27" data-end="58.07"><span class="transcript-time">00:55</span><span>它可以先问航班，再问酒店，</span></button>
+<button class="transcript-row" data-t="58.07" data-end="60.03"><span class="transcript-time">00:58</span><span>还可以查查当地天气。</span></button>
+<button class="transcript-row" data-t="60.03" data-end="63.07"><span class="transcript-time">01:00</span><span>假设机票一千八百，酒店一千二百，</span></button>
+<button class="transcript-row" data-t="63.07" data-end="65.13"><span class="transcript-time">01:03</span><span>刚好用完预算。注意，</span></button>
+<button class="transcript-row" data-t="65.13" data-end="67.75"><span class="transcript-time">01:05</span><span>查报价和下订单，是两个动作。</span></button>
+<button class="transcript-row" data-t="67.75" data-end="70.17"><span class="transcript-time">01:07</span><span>只想比价，就只开放查询，</span></button>
+<button class="transcript-row" data-t="70.17" data-end="71.824"><span class="transcript-time">01:10</span><span>别把预订的权限也给出去。</span></button>
+<button class="transcript-row" data-t="73.15" data-end="75.67"><span class="transcript-time">01:13</span><span>后来你决定订了。好比跑腿的小哥，</span></button>
+<button class="transcript-row" data-t="75.67" data-end="77.91"><span class="transcript-time">01:15</span><span>到柜台又给你打了个电话，</span></button>
+<button class="transcript-row" data-t="77.91" data-end="81.43"><span class="transcript-time">01:17</span><span>座位要不要靠窗？保险再加一百五十，</span></button>
+<button class="transcript-row" data-t="81.43" data-end="84.41"><span class="transcript-time">01:21</span><span>还买吗？这种中途回来问你，</span></button>
+<button class="transcript-row" data-t="84.41" data-end="87.59"><span class="transcript-time">01:24</span><span>叫作征询。普通偏好可以填表。</span></button>
+<button class="transcript-row" data-t="87.59" data-end="90.63"><span class="transcript-time">01:27</span><span>勾上保险，合计三千一百五十美元。</span></button>
+<button class="transcript-row" data-t="90.63" data-end="92.65"><span class="transcript-time">01:30</span><span>超了预算，你可以选择取消。</span></button>
+<button class="transcript-row" data-t="93.93" data-end="96.71"><span class="transcript-time">01:33</span><span>再来一道。普通偏好填完了，</span></button>
+<button class="transcript-row" data-t="96.71" data-end="98.82"><span class="transcript-time">01:36</span><span>现在轮到银行登录这一步了。</span></button>
+<button class="transcript-row" data-t="98.82" data-end="101.89"><span class="transcript-time">01:38</span><span>甲，把密码也填进刚才的偏好表。</span></button>
+<button class="transcript-row" data-t="101.89" data-end="105.55"><span class="transcript-time">01:41</span><span>乙，离开对话，独立核实银行官网，</span></button>
+<button class="transcript-row" data-t="105.55" data-end="107.73"><span class="transcript-time">01:45</span><span>再到官网办。你选哪条路？</span></button>
+<button class="transcript-row" data-t="107.73" data-end="110.15"><span class="transcript-time">01:47</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="113.3" data-end="116.4"><span class="transcript-time">01:53</span><span>选乙。密码不能交给聊天助手，</span></button>
+<button class="transcript-row" data-t="116.4" data-end="118.48"><span class="transcript-time">01:56</span><span>也不能塞进刚才的表单。</span></button>
+<button class="transcript-row" data-t="118.48" data-end="120.72"><span class="transcript-time">01:58</span><span>还有一种网址模式，敏感步骤</span></button>
+<button class="transcript-row" data-t="120.72" data-end="122.64"><span class="transcript-time">02:00</span><span>放在外面的页面单独完成。</span></button>
+<button class="transcript-row" data-t="122.64" data-end="124.8"><span class="transcript-time">02:02</span><span>但看见链接，别急着点。</span></button>
+<button class="transcript-row" data-t="124.8" data-end="127.48"><span class="transcript-time">02:04</span><span>先核对网址、收款方和金额。</span></button>
+<button class="transcript-row" data-t="127.48" data-end="129.32"><span class="transcript-time">02:07</span><span>有一项对不上，就停下来。</span></button>
+<button class="transcript-row" data-t="130.87" data-end="133.21"><span class="transcript-time">02:10</span><span>查价和付款，分开授权。</span></button>
+<button class="transcript-row" data-t="133.21" data-end="135.47"><span class="transcript-time">02:13</span><span>去练习室，试着加上保险，</span></button>
+<button class="transcript-row" data-t="135.47" data-end="138.33"><span class="transcript-time">02:15</span><span>看看总价，再亲手取消一次。</span></button>
+<button class="transcript-row" data-t="138.33" data-end="140.57"><span class="transcript-time">02:18</span><span>下一集，同样接个日历，</span></button>
+<button class="transcript-row" data-t="140.57" data-end="142.73"><span class="transcript-time">02:20</span><span>跑在你的电脑上，和跑在远端，</span></button>
+<button class="transcript-row" data-t="142.73" data-end="144.63"><span class="transcript-time">02:22</span><span>两者到底有什么不一样？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://modelcontextprotocol.io/docs/learn/server-concepts" target="_blank" rel="noopener noreferrer">MCP · 巴塞罗那旅行与三类能力 ↗</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/learn/client-concepts" target="_blank" rel="noopener noreferrer">MCP · 征询流程与客户端支持范围 ↗</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation" target="_blank" rel="noopener noreferrer">MCP · Form 模式的敏感数据禁令与 URL 模式 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="27.html">← 上一课 · 27</a><a class="btn btn-primary" href="29.html">下一课 · 29 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

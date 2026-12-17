@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aaronyyleon-beep.github.io/open-ai-course/sitemap.xml

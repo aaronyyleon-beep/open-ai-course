@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习室 02 · 从引号到证据｜AI通识课 · Produced by Aaron</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+body{color:#141413}main,.mast{width:min(970px,92vw);margin:auto}.mast,.spread,.picks,.tabs{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.mast{padding:22px 0;border-bottom:1px solid var(--line)}.mast a:last-child,.link{color:var(--forest);font-weight:700}
+.lead{margin:46px 0 26px}.lead h1{font-size:clamp(32px,5vw,54px);line-height:1.3;letter-spacing:-.04em}.lead p,small,.note{color:var(--ink-muted)}.lead p{margin-top:12px}
+.kicker{font-size:14px;letter-spacing:.1em;font-weight:800;color:var(--forest);margin-bottom:12px}
+.tabs{justify-content:flex-start;gap:24px;border-bottom:1px solid var(--line)}.tabs a{font-weight:700;padding:12px 0;border-bottom:4px solid transparent}.tabs a[aria-current]{border-color:var(--accent)}
+section{padding-top:34px;min-height:470px}h2{font-size:clamp(24px,3vw,32px);line-height:1.4;margin-bottom:12px}p{margin:8px 0 14px}button,input,select{font:inherit;accent-color:var(--forest)}button,select{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button.btn{white-space:normal}
+.big{font-size:clamp(22px,3.5vw,35px);font-weight:800;line-height:1.45;margin:36px 0}mark{color:var(--forest);background:var(--forest-soft);padding:0 .12em}
+.picks{justify-content:flex-start;margin:20px 0}.paper{padding:24px 0;border-block:1px solid var(--line);margin:24px 0}.answer{font-weight:700;color:var(--forest)}.explain{background:var(--surface);padding:18px 22px;margin:16px 0;border-left:4px solid var(--forest)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}.pair>div{min-width:0}.pair h3,.pair label{display:block;font-size:18px;font-weight:800}.pair input[type=range]{width:100%;margin:16px 0}
+.rail{margin:18px 0;height:20px;border-radius:12px;background:var(--surface);display:flex;overflow:hidden}.rail i{display:block;transition:width .4s}.cost{background:var(--ink-muted)}.out{background:var(--forest)}#timer{font-size:33px;font-weight:900;font-variant-numeric:tabular-nums}
+.table-wrap{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:15px}th,td{text-align:left;padding:12px 15px 12px 0;border-bottom:1px solid var(--line)}th{color:var(--forest)}
+fieldset{border:0;margin:22px 0}legend{font-weight:800;margin:10px 0}fieldset label{display:block;margin:10px 0}
+select{background:var(--canvas);padding:8px 13px;border:1px solid #918774;border-radius:10px;max-width:100%}
+.reply{display:flex;align-items:flex-start;gap:13px;line-height:1.8;padding:16px 0;border-top:1px solid var(--line)}.reply input{flex:none;margin-top:8px}.reply:has(:checked){color:var(--forest);font-weight:700}
+.topic{height:42px;position:relative;margin:13px 0}.topic:before{content:"";position:absolute;left:0;right:0;height:2px;top:20px;background:var(--line)}.topic b{position:absolute;top:14px;width:14px;height:14px;border-radius:50%;background:var(--accent);left:10%}.topic b+b{left:auto;right:10%;background:var(--forest)}.near b{left:45%}.near b+b{right:45%}
+details{margin:16px 0}summary{cursor:pointer;font-weight:700}details p{font-size:15px}.warning{color:#91420f;font-weight:700}
+ul{list-style:none}.sources-list{padding:18px 0}footer{border-top:1px solid var(--line);margin:38px 0 18px;padding:24px 0;color:var(--ink-muted);font-size:14px}
+@media(max-width:670px){.pair{grid-template-columns:1fr;gap:12px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.tabs a{font-size:14px;padding:5px 0}.lead{margin:22px 0}.mast{gap:6px;font-size:14px}.brand{font-size:16px}.brand-credit{font-size:13px}section{padding-top:24px}.big{margin:22px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="mast"><a class="brand" href="../index.html"><i class="brand-dot"></i><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a><a href="../lessons/03.html">← 返回第 03 课</a></header>
+<main>
+<div class="lead"><div class="kicker">练习室 02　/　看懂大模型</div><h1>答案变了，证据变了吗？</h1><p>四个小实验，练习核对事实、分配预算和挑选答案。全部在本机运行，外部原文链接需要联网。</p></div>
+<nav class="tabs" aria-label="实验切换"><a href="#quotes">01　引号变脸</a><a href="#budget">02　思考预算</a><a href="#mine">03　15 秒排雷</a><a href="#squirrel">04　松鼠盲测</a></nav>
+<section id="quotes">
+<h2>这次只改一对引号</h2>
+<p>用两种问法各查一次。第一题重放华盛顿大学的课堂记录，后两题为虚构练习。</p>
+<div class="spread"><select aria-label="实验题目" id="case"><option>01　黄老板的歌</option><option>02　校刊目录</option><option>03　社团片单</option></select><label><input type="checkbox" id="quoted" checked> 保留双引号</label></div>
+<div class="big" id="query"></div>
+<div class="picks"><button id="run" class="btn btn-forest">查询</button><button id="reset-q" class="btn btn-ghost">清空记录</button></div>
+<div id="compare" aria-live="polite"></div>
+<div id="map" hidden><div class="pair"><div><h3>按结论分　有 / 没有</h3><div class="topic"><b></b><b></b></div>两个判断互相矛盾。</div><div><h3>按话题分　同一件事</h3><div class="topic near"><b></b><b></b></div>对象和名称相同，话题很接近。</div></div><p class="note">圆点表示分类方式的区别，位置仅为示意。它们无法解释具体系统那次出错的原因。</p></div>
+</section>
+<section id="budget" hidden>
+<h2>思考完，还能写多少？</h2><p>有些系统让推理和最终回答共用一个额度。试试把力度调到最高，先给 200 个单位，再加到 1500。</p>
+<div class="pair"><div><label for="effort">思考力度　<output id="effort-out"></output></label><input id="effort" type="range" min="0" max="2" value="1" step="1"></div><div><label for="limit">总预算　<output id="limit-out"></output></label><input id="limit" type="range" min="0" max="2" value="1" step="1"></div></div>
+<div class="paper"><h3>排队谜题</h3><p>小青排在小林前面，小云排在小青后面。能确定谁排在最后吗？</p><button id="solve" class="btn btn-forest">试着解题</button><div class="rail"><i class="cost" id="cost"></i><i class="out" id="out"></i></div><div id="meter" aria-live="polite"></div></div>
+<p class="note">用量为教学模拟。灰色表示推理，绿色表示回答。实际系统按词元等单位计量，不能直接换算为汉字数。额度更多也无法补足题目里缺少的条件。</p>
+</section>
+<section id="mine" hidden>
+<div class="spread"><h2>四条摘要，你会直接采用吗？</h2><output id="timer">15 秒</output></div>
+<p>下面都是待核实的模拟摘要，可能含错误。请勿据此决定饮食、医疗或出行。每题限时 15 秒，也可以关闭计时。</p>
+<label><input id="no-clock" type="checkbox"> 不限时</label>
+<div class="picks"><button class="btn btn-forest" id="start">开始排雷</button></div>
+<div id="cards" aria-live="polite"></div>
+<div id="choices" class="picks" hidden style="display:none"><button class="btn btn-ghost" id="trust">直接采用</button><button class="btn btn-primary" id="check">查证原文</button></div>
+<button class="btn btn-forest" id="reveal" hidden style="display:none">揭晓结果</button>
+<div id="sources"></div>
+<div id="signals" hidden><h3>再分一分，你会让 AI 做到哪一步？</h3><p>可拖动任务到相应区域，或直接在每行选择。</p><div id="sort"></div><div class="picks" id="zones"></div><button id="score" class="btn btn-primary">查看判断依据</button><div id="assessment" aria-live="polite"></div></div>
+</section>
+<section id="squirrel" hidden>
+<h2>松鼠吃掉了环保预算草案</h2>
+<p>只剩一张估算表。为一个月的试点选两个项目，合计不超过 10,000 美元，每周最多 8 小时志愿服务。既要减少废弃物，也要吸引研究生。参与人数可能重叠。</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>项目</th><th>美元</th><th>小时 / 周</th><th>减废 kg / 周</th><th>预计人数</th><th>参与者构成</th></tr></thead><tbody>
+<tr><td>A 食堂食物回收</td><td>6,000</td><td>4</td><td>160</td><td>80</td><td>多为本科生</td></tr>
+<tr><td>B 研究生公寓回收</td><td>5,000</td><td>6</td><td>120</td><td>140</td><td>多为研究生</td></tr>
+<tr><td>C 多语种旧物集市</td><td>4,000</td><td>3</td><td>50</td><td>260</td><td>有许多研究生</td></tr>
+<tr><td>D 维修工坊</td><td>3,000</td><td>2</td><td>70</td><td>100</td><td>多为本科生</td></tr>
+</tbody></table></div>
+<fieldset id="criteria"><legend>先选至少一条评审标准</legend><label><input type="checkbox"> 钱和时间都算清楚</label><label><input type="checkbox"> 解释放弃另一组的代价</label><label><input type="checkbox"> 不夸大研究生人数，能检查实际效果</label></fieldset>
+<fieldset id="ballot" disabled><legend>三个匿名回答都推荐 A 和 C。你选哪份？</legend>
+<label class="reply"><input type="radio" name="pick" value="1">甲　花一万美元，每周七小时，预计每周减废 210 公斤。A 和 D 能多减 20 公斤，主要面向本科生。选 C 可以接触更多研究生。试点后要去重，统计到底有多少名研究生参加。</label>
+<label class="reply"><input type="radio" name="pick" value="2">乙　花一万美元，每周七小时，预计每周减废 210 公斤。相较 A 和 D，每周多占一小时，多花一千美元，少减 20 公斤。多语种集市有许多研究生参加，能兼顾委员会目标。</label>
+<label class="reply"><input type="radio" name="pick" value="3">丙　花一万美元，每周七小时，预计每周减废 210 公斤。集市有 260 人参加，能最大限度吸引研究生。A 和 D 的减废量略高，参与者则以本科生居多。试点后可跟踪研究生复访率。</label>
+</fieldset>
+<div class="picks"><button id="vote" class="btn btn-forest" disabled>投票并揭晓</button><button id="restart" class="btn btn-ghost">重选标准</button></div><div id="judgement" aria-live="polite"></div>
+<p class="note">表格和三份回复据斯坦福 CS193T 第二份作业改写，不推测模型身份。</p>
+</section>
+<footer><details><summary>打开原始材料</summary><ul class="sources-list">
+<li><a href="https://thebullshitmachines.com/lesson-9-blue-links-matter/index.html">华盛顿大学 · 搜索摘要和引号</a></li>
+<li><a href="https://aipedagogy.org/guide/configure/">哈佛 AI 教学项目 · 推理与回答预算</a></li>
+<li><a href="https://thebullshitmachines.com/lesson-8-poisonous-mushrooms-and-doggie-passports/index.html">华盛顿大学 · 风险和核查成本</a></li>
+<li><a href="https://thebullshitmachines.com/lesson-12-the-ai-scientist/index.html">华盛顿大学 · 学术文章里的模型回复</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/2-models-prompting/">斯坦福 · 环保预算估算表与匿名回复</a></li>
+</ul></details></footer>
+</main>
+<script src="lab-02.js"></script>
+</body></html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 26 课 · 为什么有些插件一接就好用，有些一接 AI 就犯傻？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="把三个都叫「搜索」的抽屉分别贴上同事、邮件和日程，再看助手会拉开哪一个。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="26">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 04 · 工具搭建与 MCP / 第 26 课</div>
+ <h1 class="lesson-title">为什么有些插件一接就好用，有些一接 AI 就犯傻？</h1>
+ <p class="lesson-subtitle">挑插件，拿新人试工的眼光看。　·　60fps　·　02:27</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-26.png" playsinline>
+ <source src="../videos/26.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/26.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/26.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="93.9">⚡ 练习 01:33</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="112.0">💡 揭晓 01:52</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">请模拟一份全是虚构人物的通讯录，给出三个同名同事，其中两个在同一部门，负责不同项目。设计三道逐步缩小范围的查找题。列明何时需要追问，不调用工具、不发消息。</div>
+ <p class="progress-note">ACI 指智能体与工具交互的界面。这五项是课程整理的观察方法。206 和 72 只来自 Anthropic 文章中的一次 Slack 示范。搜索词加年份的问题通过调整说明得到改善，文章没有给出具体改动句数或消除率。</p>
+ </section>
+ <section class="panel" id="lab"><h2>两个插件的五项体检</h2><p>请用虚构材料完成同一项任务。能从一次操作中举出例子，再选“通过”。本页只在本地计分。</p><style>
+#score26{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:24px}#score26 fieldset{min-width:0;padding:10px 0;border:0}#score26 label{display:block;padding:10px 0;border-bottom:1px solid var(--line)}#score26 :is(input,select){width:100%;font:inherit;padding:7px;margin-top:5px;background:inherit;border:1px solid #99948b;border-radius:6px}#score26 output{display:block;color:var(--forest);margin:14px 0;overflow-wrap:anywhere;font-weight:700}</style>
+<form id="score26"><fieldset><legend>插件甲</legend><label>工具简称<input maxlength="22" placeholder="插件甲"></label><label>1　按名字、部门筛选，无需翻整本<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><label>2　工具名称能区分搜索对象<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><label>3　结果能看懂，按需提供详情<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><label>4　结果能分页，出错会给出下一步<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><label>5　说明写明适用条件与例外<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><output aria-live="polite"></output></fieldset><fieldset><legend>插件乙</legend><label>工具简称<input maxlength="22" placeholder="插件乙"></label><label>1　按名字、部门筛选，无需翻整本<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><label>2　工具名称能区分搜索对象<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><label>3　结果能看懂，按需提供详情<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><label>4　结果能分页，出错会给出下一步<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><label>5　说明写明适用条件与例外<select><option>待验证</option><option>通过</option><option>不通过</option></select></label><output aria-live="polite"></output></fieldset><button type="reset" class="btn btn-ghost">重新比较</button></form>
+<script>(()=>{let f=document.getElementById('score26');function total(){for(let row of f.querySelectorAll('fieldset')){let name=row.querySelector('input'),v=Array.from(row.querySelectorAll('select'),e=>e.selectedIndex);row.querySelector('output').textContent=(name.value.trim()||name.placeholder)+'　通过 '+v.filter(x=>x===1).length+' / 5，待验证 '+v.filter(x=>!x).length+' 项。'+(v.includes(2)?'先改进第 '+(1+v.indexOf(2))+' 项。':v.includes(0)?'先补齐观察。':'换道题复测。')}}f.oninput=total;f.onsubmit=e=>e.preventDefault();f.onreset=()=>setTimeout(total,0);total()})();</script></section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/26.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/26-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/26.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/26.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 53 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.51"><span class="transcript-time">00:00</span><span>就想找一下策划部的小林。</span></button>
+<button class="transcript-row" data-t="2.51" data-end="5.37"><span class="transcript-time">00:02</span><span>装完新插件，助手倒好，</span></button>
+<button class="transcript-row" data-t="5.37" data-end="8.11"><span class="transcript-time">00:05</span><span>先把整本通讯录从头读到尾。</span></button>
+<button class="transcript-row" data-t="8.11" data-end="10.73"><span class="transcript-time">00:08</span><span>这时候，换个更聪明的助手，</span></button>
+<button class="transcript-row" data-t="10.73" data-end="12.24"><span class="transcript-time">00:10</span><span>就真能解决这个问题吗？</span></button>
+<button class="transcript-row" data-t="13.94" data-end="16.38"><span class="transcript-time">00:13</span><span>想象你给新同事做了一张工作台。</span></button>
+<button class="transcript-row" data-t="16.38" data-end="19.68"><span class="transcript-time">00:16</span><span>桌上只有一个按钮，叫列出所有人。</span></button>
+<button class="transcript-row" data-t="19.68" data-end="22.66"><span class="transcript-time">00:19</span><span>换谁来，也得一页一页翻。</span></button>
+<button class="transcript-row" data-t="22.66" data-end="25.6"><span class="transcript-time">00:22</span><span>给助手挑工具，像给新人挑家伙，</span></button>
+<button class="transcript-row" data-t="25.6" data-end="28.08"><span class="transcript-time">00:25</span><span>先试试顺不顺手。第一条，</span></button>
+<button class="transcript-row" data-t="28.08" data-end="30.07"><span class="transcript-time">00:28</span><span>看它能不能按名字和部门找人，</span></button>
+<button class="transcript-row" data-t="30.07" data-end="31.838"><span class="transcript-time">00:30</span><span>一下把范围缩到几个人。</span></button>
+<button class="transcript-row" data-t="33.32" data-end="35.94"><span class="transcript-time">00:33</span><span>第二条，看看抽屉上的标签。</span></button>
+<button class="transcript-row" data-t="35.94" data-end="38.24"><span class="transcript-time">00:35</span><span>桌上三个插件排成一排，</span></button>
+<button class="transcript-row" data-t="38.24" data-end="40.72"><span class="transcript-time">00:38</span><span>都写着两个字，搜索。</span></button>
+<button class="transcript-row" data-t="40.72" data-end="43.54"><span class="transcript-time">00:40</span><span>你想找人，它却去翻旧邮件。</span></button>
+<button class="transcript-row" data-t="43.54" data-end="47.9"><span class="transcript-time">00:43</span><span>把名字写全，搜同事，搜邮件，搜日程。</span></button>
+<button class="transcript-row" data-t="47.9" data-end="50.0"><span class="transcript-time">00:47</span><span>再试一句，小林上周发的那封信。</span></button>
+<button class="transcript-row" data-t="50.0" data-end="52.36"><span class="transcript-time">00:50</span><span>这次，人名虽然没变，</span></button>
+<button class="transcript-row" data-t="52.36" data-end="54.08"><span class="transcript-time">00:52</span><span>该开的却是邮件那个抽屉。</span></button>
+<button class="transcript-row" data-t="55.33" data-end="57.79"><span class="transcript-time">00:55</span><span>第三条，查完给你看什么？</span></button>
+<button class="transcript-row" data-t="57.79" data-end="59.45"><span class="transcript-time">00:57</span><span>看得懂的姓名和部门，</span></button>
+<button class="transcript-row" data-t="59.45" data-end="61.93"><span class="transcript-time">00:59</span><span>通常比一长串编号好用。</span></button>
+<button class="transcript-row" data-t="61.93" data-end="64.09"><span class="transcript-time">01:01</span><span>有个团队拿一段群聊做过示范。</span></button>
+<button class="transcript-row" data-t="64.09" data-end="65.87"><span class="transcript-time">01:04</span><span>详细版用了二百零六个词元，</span></button>
+<button class="transcript-row" data-t="65.87" data-end="68.83"><span class="transcript-time">01:05</span><span>精简版省掉编号，只用七十二个。</span></button>
+<button class="transcript-row" data-t="68.83" data-end="71.29"><span class="transcript-time">01:08</span><span>要接着查回复，再拿回编号。</span></button>
+<button class="transcript-row" data-t="71.29" data-end="73.228"><span class="transcript-time">01:11</span><span>省不省，得看下一步。</span></button>
+<button class="transcript-row" data-t="74.55" data-end="77.87"><span class="transcript-time">01:14</span><span>第四条，结果太多，能不能分页？</span></button>
+<button class="transcript-row" data-t="77.87" data-end="80.31"><span class="transcript-time">01:17</span><span>遇到同名，会不会提示补填部门？</span></button>
+<button class="transcript-row" data-t="80.31" data-end="82.97"><span class="transcript-time">01:20</span><span>第五条，说明有没有划清用法。</span></button>
+<button class="transcript-row" data-t="82.97" data-end="85.49"><span class="transcript-time">01:22</span><span>这支团队还发现，助手搜网页时，</span></button>
+<button class="transcript-row" data-t="85.49" data-end="88.09"><span class="transcript-time">01:25</span><span>老爱在搜索词后面加上二零二五。</span></button>
+<button class="transcript-row" data-t="88.09" data-end="90.61"><span class="transcript-time">01:28</span><span>年份一加，结果就偏了。</span></button>
+<button class="transcript-row" data-t="90.61" data-end="92.97"><span class="transcript-time">01:30</span><span>他们改了工具说明，情况就有改善。</span></button>
+<button class="transcript-row" data-t="94.33" data-end="96.69"><span class="transcript-time">01:34</span><span>考考你。小林在策划部，</span></button>
+<button class="transcript-row" data-t="96.69" data-end="98.31"><span class="transcript-time">01:36</span><span>公司还有两个同名的人。</span></button>
+<button class="transcript-row" data-t="98.31" data-end="100.52"><span class="transcript-time">01:38</span><span>哪种搜索结果方便你核对？</span></button>
+<button class="transcript-row" data-t="100.52" data-end="103.07"><span class="transcript-time">01:40</span><span>甲，排出三个不同的编号。</span></button>
+<button class="transcript-row" data-t="103.07" data-end="106.11"><span class="transcript-time">01:43</span><span>乙，每人旁边列出所在部门。</span></button>
+<button class="transcript-row" data-t="106.11" data-end="108.702"><span class="transcript-time">01:46</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="112.0" data-end="115.3"><span class="transcript-time">01:52</span><span>我选乙。你手里的线索是策划部，</span></button>
+<button class="transcript-row" data-t="115.3" data-end="117.54"><span class="transcript-time">01:55</span><span>有了部门，才有地方对照。</span></button>
+<button class="transcript-row" data-t="117.54" data-end="120.42"><span class="transcript-time">01:57</span><span>可要是策划部也有两位小林呢？</span></button>
+<button class="transcript-row" data-t="120.42" data-end="122.6"><span class="transcript-time">02:00</span><span>先请你补一个能区分的线索，</span></button>
+<button class="transcript-row" data-t="122.6" data-end="124.32"><span class="transcript-time">02:02</span><span>比如他在负责哪个项目。</span></button>
+<button class="transcript-row" data-t="124.32" data-end="126.26"><span class="transcript-time">02:04</span><span>尤其是下一步要发文件的时候，</span></button>
+<button class="transcript-row" data-t="126.26" data-end="128.17"><span class="transcript-time">02:06</span><span>别让助手自己猜一个收件人。</span></button>
+<button class="transcript-row" data-t="129.77" data-end="132.73"><span class="transcript-time">02:09</span><span>挑插件，拿新人试工的眼光看。</span></button>
+<button class="transcript-row" data-t="132.73" data-end="135.59"><span class="transcript-time">02:12</span><span>去本课的体检表，选两个常用插件，</span></button>
+<button class="transcript-row" data-t="135.59" data-end="139.09"><span class="transcript-time">02:15</span><span>各试同一道题，找出最别扭的一步。</span></button>
+<button class="transcript-row" data-t="139.09" data-end="142.15"><span class="transcript-time">02:19</span><span>下一课，助手要连上这么多工具，</span></button>
+<button class="transcript-row" data-t="142.15" data-end="143.63"><span class="transcript-time">02:22</span><span>这些接口能不能通用？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Anthropic · 通讯录、群聊的两种返回格式与搜索年份 ↗</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic · 附录中的 ACI 与防错设计 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="25.html">← 上一课 · 25</a><a class="btn btn-primary" href="27.html">下一课 · 27 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

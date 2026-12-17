@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 29 课 · 本地 MCP 和远程 MCP 差在哪？查日历要给哪些权限？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="自家打印机和冲印店，机器放在哪儿、照片交给谁？">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="29">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 04 · 工具搭建与 MCP / 第 29 课</div>
+ <h1 class="lesson-title">本地 MCP 和远程 MCP 差在哪？查日历要给哪些权限？</h1>
+ <p class="lesson-subtitle">先看程序在哪儿跑，再看它能碰什么。　·　60fps　·　02:21</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-29.png" playsinline>
+ <source src="../videos/29.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/29.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/29.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="88.3">⚡ 练习 01:28</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="107.2">💡 揭晓 01:47</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">我要查一个云端日历明早的忙闲。请用虚构服务做一张授权检查表，说明提供方、程序运行位置、资料去向、最少需要的读取范围和撤销方法。若读写权限被捆绑，请给出不用连接的备选做法。不要接入任何真实账户。</div>
+ <p class="progress-note">只在可信服务和必要范围内授权。实际产品能否单独关闭读写权限各不相同。要试用真实服务，请在你有权管理的测试账号内核实官方入口，检查能否只授权忙闲，完成后撤回。不满足就停止。</p>
+ </section>
+ <section id="lab" class="panel"><div class="panel-head"><div><h2>练习室 07 · 服务在哪里运行？</h2><p>切换日历运行位置，查看右侧示意图。再回来做下方的授权练习。</p></div></div>
+<a class="btn btn-forest" href="../labs/lab-07.html?from=29#wire">切换本地与远程 →</a><h3 style="margin-top:26px">模拟连接 · 只查明早忙闲</h3>
+<p>虚构服务商“纸上日历”的官方远程连接器申请了以下权限。先关掉多余项，再试用和撤回。全程不连接真实账户。</p>
+<form id="mock29"><style>#mock29 label{display:block;padding:13px 0;border-top:1px solid var(--line)}#mock29 input{accent-color:var(--forest);width:19px;height:19px;margin-right:8px;vertical-align:middle}#mock29 div{display:flex;gap:8px;flex-wrap:wrap}#state29{font-weight:700;color:var(--forest);margin-top:15px}</style>
+<label><input type="checkbox" id="busy" checked>看忙闲</label><label><input type="checkbox" id="subject29" checked>看会议标题和出席人</label><label><input type="checkbox" id="write29" checked>写入、删除会议</label>
+<div><button type="button" class="btn btn-forest" id="ask29">模拟授权并查询</button><button type="button" class="btn btn-ghost" id="revoke29" disabled>撤回授权</button><button type="reset" class="btn btn-ghost">重试</button></div><p role="status" id="state29">尚未授权</p></form>
+<script>(()=>{let f=document.getElementById('mock29'),[read,detail,write]=f.querySelectorAll('input'),state=f.querySelector('p'),a=f.querySelector('#ask29'),r=f.querySelector('#revoke29');
+function set(connected,text){a.disabled=connected;r.disabled=!connected;for(let b of [read,detail,write])b.disabled=connected;state.textContent=text}
+f.onchange=f.onreset=()=>set(false,'尚未授权');
+a.onclick=()=>{if(detail.checked||write.checked)return set(false,'还有多余权限。标题、出席人和写入都用不到。');if(!read.checked)return set(false,'未开放忙闲，无法查询。');set(true,'仅忙闲已授权。模拟结果为明早 9 至 10 点忙，其他时段空闲。请撤回授权。')};
+r.onclick=()=>{read.checked=false;set(false,'已撤回授权，不能再读取。')};})();</script></section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/29.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/29-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/29.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/29.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 52 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.89"><span class="transcript-time">00:00</span><span>你就想查查明天上午有没有空。</span></button>
+<button class="transcript-row" data-t="2.89" data-end="5.13"><span class="transcript-time">00:02</span><span>一个助手请你去日历网站授权，</span></button>
+<button class="transcript-row" data-t="5.13" data-end="7.09"><span class="transcript-time">00:05</span><span>另一个要你往电脑上装个程序。</span></button>
+<button class="transcript-row" data-t="7.09" data-end="9.54"><span class="transcript-time">00:07</span><span>干的是同一件事，区别在哪儿？</span></button>
+<button class="transcript-row" data-t="11.24" data-end="13.36"><span class="transcript-time">00:11</span><span>想象家里需要打几张照片。</span></button>
+<button class="transcript-row" data-t="13.36" data-end="15.8"><span class="transcript-time">00:13</span><span>一种办法，买台打印机放在家里。</span></button>
+<button class="transcript-row" data-t="15.8" data-end="18.7"><span class="transcript-time">00:15</span><span>另一种，挑几张照片交给冲印店。</span></button>
+<button class="transcript-row" data-t="18.7" data-end="21.44"><span class="transcript-time">00:18</span><span>照片印出来，看上去没区别。</span></button>
+<button class="transcript-row" data-t="21.44" data-end="23.9"><span class="transcript-time">00:21</span><span>先问第一个问题，机器摆在哪儿？</span></button>
+<button class="transcript-row" data-t="23.9" data-end="26.98"><span class="transcript-time">00:23</span><span>再问第二个问题，为了这几张照片，</span></button>
+<button class="transcript-row" data-t="26.98" data-end="28.72"><span class="transcript-time">00:26</span><span>到底得把什么东西交给对方？</span></button>
+<button class="transcript-row" data-t="30.12" data-end="33.14"><span class="transcript-time">00:30</span><span>先说本地服务。它跑在你的电脑上。</span></button>
+<button class="transcript-row" data-t="33.14" data-end="35.54"><span class="transcript-time">00:33</span><span>比如整理一批存在硬盘上的照片。</span></button>
+<button class="transcript-row" data-t="35.54" data-end="37.6"><span class="transcript-time">00:35</span><span>如果没有设置额外的隔离措施，</span></button>
+<button class="transcript-row" data-t="37.6" data-end="40.18"><span class="transcript-time">00:37</span><span>这个程序可能和你用的是同一个账号，</span></button>
+<button class="transcript-row" data-t="40.18" data-end="42.74"><span class="transcript-time">00:40</span><span>你能打开的文件，它也可能打开。</span></button>
+<button class="transcript-row" data-t="42.74" data-end="44.62"><span class="transcript-time">00:42</span><span>你请它整理的是旅行照，</span></button>
+<button class="transcript-row" data-t="44.62" data-end="47.13"><span class="transcript-time">00:44</span><span>旁边那份私人日记也得保护好。</span></button>
+<button class="transcript-row" data-t="47.13" data-end="50.502"><span class="transcript-time">00:47</span><span>接口标准本身，没给它单独砌一道墙。</span></button>
+<button class="transcript-row" data-t="51.83" data-end="54.13"><span class="transcript-time">00:51</span><span>就算说明里填了只看相册，</span></button>
+<button class="transcript-row" data-t="54.13" data-end="56.49"><span class="transcript-time">00:54</span><span>也得问问，这条线谁在管？</span></button>
+<button class="transcript-row" data-t="56.49" data-end="58.25"><span class="transcript-time">00:56</span><span>程序自己答应不出门，</span></button>
+<button class="transcript-row" data-t="58.25" data-end="60.27"><span class="transcript-time">00:58</span><span>和操作系统真的把门锁上，</span></button>
+<button class="transcript-row" data-t="60.27" data-end="62.61"><span class="transcript-time">01:00</span><span>是两件事。确实需要本地工具，</span></button>
+<button class="transcript-row" data-t="62.61" data-end="64.43"><span class="transcript-time">01:02</span><span>先核实发布者和版本，</span></button>
+<button class="transcript-row" data-t="64.43" data-end="66.53"><span class="transcript-time">01:04</span><span>再请懂行的人限制能碰的目录。</span></button>
+<button class="transcript-row" data-t="66.53" data-end="68.35"><span class="transcript-time">01:06</span><span>拿几张无关紧要的副本试一试。</span></button>
+<button class="transcript-row" data-t="69.65" data-end="72.95"><span class="transcript-time">01:09</span><span>再看远程。程序在服务商那边运行，</span></button>
+<button class="transcript-row" data-t="72.95" data-end="74.95"><span class="transcript-time">01:12</span><span>通常不用把它装在你电脑里。</span></button>
+<button class="transcript-row" data-t="74.95" data-end="78.11"><span class="transcript-time">01:14</span><span>查云端日历，先找官方的远程服务。</span></button>
+<button class="transcript-row" data-t="78.11" data-end="79.91"><span class="transcript-time">01:18</span><span>可别忘了冲印店的例子。</span></button>
+<button class="transcript-row" data-t="79.91" data-end="82.77"><span class="transcript-time">01:19</span><span>你传出去的资料，开放的账号权限，</span></button>
+<button class="transcript-row" data-t="82.77" data-end="85.09"><span class="transcript-time">01:22</span><span>对方可能接触到。授权前，</span></button>
+<button class="transcript-row" data-t="85.09" data-end="87.43"><span class="transcript-time">01:25</span><span>看清提供方和它要读写的范围。</span></button>
+<button class="transcript-row" data-t="88.73" data-end="90.83"><span class="transcript-time">01:28</span><span>假设日历提供两个选项。</span></button>
+<button class="transcript-row" data-t="90.83" data-end="92.78"><span class="transcript-time">01:30</span><span>你只想知道明天上午有没有空。</span></button>
+<button class="transcript-row" data-t="92.78" data-end="96.03"><span class="transcript-time">01:32</span><span>甲，允许查看忙闲状态，</span></button>
+<button class="transcript-row" data-t="96.03" data-end="97.963"><span class="transcript-time">01:36</span><span>还允许创建和删除会议。</span></button>
+<button class="transcript-row" data-t="97.963" data-end="101.39"><span class="transcript-time">01:37</span><span>乙，只允许看忙闲状态。</span></button>
+<button class="transcript-row" data-t="101.39" data-end="103.961"><span class="transcript-time">01:41</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="107.2" data-end="109.56"><span class="transcript-time">01:47</span><span>我选乙。问有没有空，</span></button>
+<button class="transcript-row" data-t="109.56" data-end="111.1"><span class="transcript-time">01:49</span><span>连会议标题都用不着。</span></button>
+<button class="transcript-row" data-t="111.1" data-end="113.8"><span class="transcript-time">01:51</span><span>能单独关掉写入，就把它关掉。</span></button>
+<button class="transcript-row" data-t="113.8" data-end="115.96"><span class="transcript-time">01:53</span><span>如果读和写非得绑在一起，</span></button>
+<button class="transcript-row" data-t="115.96" data-end="118.46"><span class="transcript-time">01:55</span><span>这次就先不连，自己看一眼。</span></button>
+<button class="transcript-row" data-t="118.46" data-end="120.42"><span class="transcript-time">01:58</span><span>用完以后，去账号里看看，</span></button>
+<button class="transcript-row" data-t="120.42" data-end="122.08"><span class="transcript-time">02:00</span><span>不用的授权，记得撤回。</span></button>
+<button class="transcript-row" data-t="123.57" data-end="126.65"><span class="transcript-time">02:03</span><span>先看程序在哪儿跑，再看它能碰什么。</span></button>
+<button class="transcript-row" data-t="126.65" data-end="129.41"><span class="transcript-time">02:06</span><span>去练习室，切换本地和远程。</span></button>
+<button class="transcript-row" data-t="129.41" data-end="132.01"><span class="transcript-time">02:09</span><span>再到本课的模拟日历，关掉写入。</span></button>
+<button class="transcript-row" data-t="132.01" data-end="134.61"><span class="transcript-time">02:12</span><span>下一课，什么时候按固定步骤走，</span></button>
+<button class="transcript-row" data-t="134.61" data-end="136.665"><span class="transcript-time">02:14</span><span>什么时候让助手自己拿主意？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security" target="_blank" rel="noopener noreferrer">MCP · 本地服务的账户权限与隔离边界 ↗</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers" target="_blank" rel="noopener noreferrer">MCP · 连接本地服务 ↗</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-remote-servers" target="_blank" rel="noopener noreferrer">MCP · 远程连接与权限检查 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="28.html">← 上一课 · 28</a><a class="btn btn-primary" href="30.html">下一课 · 30 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

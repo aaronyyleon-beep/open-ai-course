@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第 01 课：ChatGPT 真的在“思考”吗？｜AI通识课 · Produced by Aaron</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+    <header id="site-header" class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="brand">
+          <span class="brand-dot"></span>
+          <span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="../index.html">← 返回路线</a>
+          <a href="#lab">练习室 01</a>
+          <a href="#hands-on">动手试一次</a>
+          <a href="#transcript">讲稿与溯源</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lesson-wrap">
+      <div class="breadcrumb">
+        <a href="../index.html">学习路线</a>
+        <span>/</span>
+        <span>阶段 01 · 看懂大模型</span>
+        <span>/</span>
+        <strong>第 01 课</strong>
+      </div>
+
+      <h1 class="lesson-title">ChatGPT 真的在“思考”吗？用大白话看懂大模型到底是什么</h1>
+      <p class="lesson-subtitle">核心底牌：大模型不是全知百科全书，它是开了涡轮增压的超级文字接龙机（60fps · 2 分 58 秒）</p>
+
+      <div class="player-shell">
+        <video id="lesson-video" controls preload="metadata" poster="../assets/poster-01.png" playsinline>
+          <source src="../videos/01.mp4" type="video/mp4" />
+          <track kind="subtitles" src="../assets/01.vtt" srclang="zh" label="简体中文" />
+          你的浏览器暂不支持 HTML5 视频播放，可直接打开本地 videos/01.mp4。
+        </video>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-group">
+          <select id="speed-select" class="speed-select" aria-label="播放速度">
+            <option value="0.75">0.75× 慢速</option>
+            <option value="1" selected>1.0× 自然</option>
+            <option value="1.25">1.25× 紧凑</option>
+            <option value="1.5">1.5× 速览</option>
+            <option value="2">2.0× 极速</option>
+          </select>
+          <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+          <button id="btn-jump-practice" class="btn btn-ghost btn-sm">⚡ 练习 02:03</button>
+          <button id="btn-jump-reveal" class="btn btn-ghost btn-sm">💡 揭晓 02:22</button>
+        </div>
+        <div class="controls-group">
+          <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 01 (100% Pure Frontend, Zero API Key) -->
+      <section id="lab" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>🧪 练习室 01：概率抽卡机 × 毒蘑菇红绿灯</h2>
+            <p>无需账号、免配 API，直接在浏览器亲手体验本集讲透的两个核心机制。</p>
+          </div>
+          <span class="tag-live">纯前端本地运行</span>
+        </div>
+
+        <div class="lab-tabs">
+          <button class="lab-tab active" data-tab="prob">实验 A · 概率抽卡机（复读机 vs 魔法百科）</button>
+          <button class="lab-tab" data-tab="quiz">实验 B · 毒蘑菇 vs 狗狗护照红绿灯</button>
+        </div>
+
+        <!-- Tab A: Probability Sampler -->
+        <div id="tab-prob">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="mode-greedy" class="btn btn-ghost btn-sm">🔒 永远选第 1 名（贪婪模式）</button>
+              <button id="mode-sample" class="btn btn-accent btn-sm">🎲 按概率随机抽签（真实大模型）</button>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="btn-draw-once" class="btn btn-primary btn-sm">抽下一个词</button>
+              <button id="btn-draw-5" class="btn btn-ghost btn-sm">连抽 5 次对照</button>
+              <button id="btn-reset-draw" class="btn btn-ghost btn-sm">清空</button>
+            </div>
+          </div>
+
+          <div class="prob-sentence">
+            清晨，农夫把拖拉机开进了 <span id="prob-slot" class="slot">____</span>
+          </div>
+
+          <div id="prob-bars" class="prob-bar-list"></div>
+
+          <div id="prob-insight" class="quiz-feedback show ok" style="margin-top:12px;">
+            点击上方「抽下一个词」或「连抽 5 次对照」：看看两种模式下，同一个句子会吐出怎样的结果！
+          </div>
+
+          <div class="draw-history">
+            <strong style="margin-right:8px;">历史抽签记录：</strong>
+            <span id="draw-history-items" style="color:var(--ink-muted);">还没有抽签记录</span>
+          </div>
+        </div>
+
+        <!-- Tab B: Traffic Light Mini-Quiz -->
+        <div id="tab-quiz" style="display:none;">
+          <p style="font-size:14.5px;color:var(--ink-muted);margin-bottom:16px;">
+            记住华盛顿大学课里的红绿灯口诀：<strong>错一次代价大不大？你自己能不能轻松核验？</strong> 点击判断下面 6 件日常小事：
+          </p>
+          <div id="quiz-grid" class="quiz-grid"></div>
+        </div>
+      </section>
+
+      <!-- Hands-on Task Card -->
+      <section id="hands-on" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>✋ 动手试一次（2 分钟实测）</h2>
+            <p>打开你常用的任意 AI（ChatGPT / 豆包 / Claude / DeepSeek），新开两个干净对话框，输入完全相同的一句话，亲眼验证“魔法百科全书”的随机性：</p>
+          </div>
+          <button id="btn-copy-prompt" class="btn btn-ghost btn-sm">📋 复制测试提示词</button>
+        </div>
+        <div id="prompt-sample" class="prompt-box">请用 3 句话写一个关于“清晨农夫开拖拉机”的微故事，并顺手起一个书名。</div>
+        <p style="font-size:14px;color:var(--ink-muted);margin-top:12px;">
+          <strong>观察要点</strong>：两次生成的书名和情节细节几乎一定不同——因为它不是在查固定词条，而是每次都在高概率词里重新摇号。记住这一点，你就再也不会把大模型当成精准词典盲信了。
+        </p>
+      </section>
+
+      <!-- Transcript + Authoritative Sources -->
+      <section id="transcript" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>📖 逐句讲稿与一手名校溯源</h2>
+            <p>点击任意一句时间轴，视频会精准跳到该句开头播放。</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-ghost btn-sm" href="../assets/01-script.md" download>⬇ 下载讲稿 (.md)</a>
+            <a class="btn btn-ghost btn-sm" href="../assets/01.srt" download>⬇ 下载字幕 (.srt)</a>
+          </div>
+        </div>
+
+        <details class="accordion" open>
+          <summary>展开 / 收起逐句时间轴讲稿（53 句）</summary>
+          <div id="transcript-list" class="transcript-list"></div>
+        </details>
+
+        <details class="accordion">
+          <summary>本集一手参考课程与来源索引（4 大名校公开资料）</summary>
+          <div class="sources-list">
+            <div>1. <strong>University of Washington（华盛顿大学）</strong> · Carl T. Bergstrom &amp; Jevin D. West，《Modern-Day Oracles or Bullshit Machines?》Lesson 1（Autocomplete in Overdrive）、Lesson 5、Lesson 8（毒蘑菇与狗狗护照）、Lesson 9（魔法百科全书）— <a href="https://thebullshitmachines.com" target="_blank" rel="noopener">thebullshitmachines.com</a></div>
+            <div>2. <strong>Harvard metaLAB（哈佛大学）</strong> · 《The AI Pedagogy Project》— AI“交通工具”伞状比喻、分清 Chatbot 与 LLM、同题问两遍教程 — <a href="https://aipedagogy.org/guide/" target="_blank" rel="noopener">aipedagogy.org/guide/</a></div>
+            <div>3. <strong>MIT OpenCourseWare（麻省理工学院）</strong> · 6.S087《Foundation Models and Generative AI》— 自监督学习与基础模型演进 — <a href="https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/" target="_blank" rel="noopener">ocw.mit.edu/courses/6-s087</a></div>
+            <div>4. <strong>Stanford University（斯坦福大学）</strong> · CS193T（2026 秋）《Thinking with AI》Lecture 1 — 大模型协作第一课 — <a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/" target="_blank" rel="noopener">web.stanford.edu/.../cs193t</a></div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      AI通识课 · Produced by Aaron · 第 01 课完 · 下一集《为什么 AI 说话这么像真人，还总爱夸你“问得好”？》敬请期待
+    </footer>
+
+    <script>
+      // Scroll-dependent frosted header
+      const header = document.getElementById("site-header");
+      window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 18));
+
+      // Calibrated captions data (synced with 01.mp4 & data.json)
+      const CUES = [
+        { s: 0.15, t: "先玩个两秒钟的小游戏" },
+        { s: 1.83, t: "我说前半句" },
+        { s: 2.87, t: "你心里补最后一个词" },
+        { s: 4.75, t: "清晨，农夫把拖拉机开进了……" },
+        { s: 8.90, t: "你脑子里蹦出来的，是不是“农田”或“谷仓”？" },
+        { s: 12.75, t: "恭喜你，你刚才干的，就是 ChatGPT 每天在干的全部事情" },
+        { s: 19.27, t: "大模型不是像人一样想明白再说话" },
+        { s: 22.03, t: "它本质上是开了涡轮增压的超级文字接龙机" },
+        { s: 26.25, t: "很多人一上来就糊涂，把 AI、大模型和聊天软件混成一件事" },
+        { s: 31.49, t: "哈佛通识课打过一个很绝的比方：AI 就像交通工具，单车到飞船都算" },
+        { s: 37.73, t: "而真正干活的大模型，只是文字接龙引擎" },
+        { s: 41.61, t: "你每天打开的 ChatGPT、豆包或 Claude，其实是套在引擎外面的“聊天框外壳”" },
+        { s: 49.17, t: "把文字补全器装进聊天框，像在跟你对话" },
+        { s: 53.53, t: "这是科技史上最绝的产品魔术" },
+        { s: 56.25, t: "这台文字接龙机怎么突然能写报告做策划？看三代变化就懂了" },
+        { s: 62.45, t: "传统软件像死菜谱，程序员把每步写死" },
+        { s: 66.17, t: "前几年的机器学习，要人给猫狗照片贴标签" },
+        { s: 71.49, t: "而今天的大模型，连贴标签都省了" },
+        { s: 74.37, t: "它直接吞下互联网上几万亿字" },
+        { s: 77.21, t: "反复玩“遮住下个词、猜、对答案”的游戏" },
+        { s: 82.17, t: "每猜错一次，就微调一万亿个参数旋钮" },
+        { s: 85.73, t: "练了无数遍，把人类语言规律记进了骨子里" },
+        { s: 90.75, t: "理解了这一点，也就懂了它最大的软肋" },
+        { s: 94.59, t: "为什么它有时聪明绝顶，有时却胡说八道？" },
+        { s: 98.99, t: "如果它每次都只选概率第一的词，说出来的话就会僵硬得像复读机" },
+        { s: 104.39, t: "所以工程师刻意给它加了“随机抽签”，每吐一个字，都在高概率候选词里摇号" },
+        { s: 111.55, t: "这就像一本施了魔法的百科全书，每次翻开同一页，写的内容都不太一样" },
+        { s: 116.35, t: "更重要的是，它猜词只看“哪个词最顺口”" },
+        { s: 120.27, t: "脑子里压根没有“哪句话是真的”这根弦" },
+        { s: 123.75, t: "【练习】来，当场练一题：按今天学的原理，下面两件事哪件放心交给它，哪件千万别？" },
+        { s: 130.71, t: "A：让它帮你想五个生日祝福开头" },
+        { s: 134.15, t: "B：问它野外采的红白斑点蘑菇能不能吃。停三秒，选一下。" },
+        { s: 142.70, t: "【揭晓】揭晓答案：选 A 放心用，选 B 会出人命" },
+        { s: 147.34, t: "祝福语靠语言规律，好不好你一眼能验" },
+        { s: 151.22, t: "野外蘑菇有没有毒，是真实世界的生死大事，文字接龙机根本分不清真假" },
+        { s: 158.25, t: "记住第一课的底牌：大模型不是百科全书，它是开了涡轮增压的文字接龙机" },
+        { s: 165.77, t: "看完视频，别忘了点下方“练习室”，亲手摇一摇概率抽卡机" },
+        { s: 170.57, t: "下一集聊个更好玩的：为什么 AI 这么像真人，还总爱夸你“问得好”？" }
+      ];
+
+      const video = document.getElementById("lesson-video");
+      const speedSelect = document.getElementById("speed-select");
+      speedSelect.onchange = () => { video.playbackRate = parseFloat(speedSelect.value); };
+
+      document.getElementById("btn-jump-practice").onclick = () => { video.currentTime = 123.5; video.play(); };
+      document.getElementById("btn-jump-reveal").onclick = () => { video.currentTime = 142.7; video.play(); };
+      document.getElementById("btn-replay-line").onclick = () => {
+        const cur = video.currentTime;
+        let target = 0;
+        for (const c of CUES) { if (c.s <= cur + 0.15) target = c.s; else break; }
+        video.currentTime = target;
+        video.play();
+      };
+
+      // Mark complete persistence
+      const btnDone = document.getElementById("btn-mark-done");
+      function refreshDoneUI() {
+        const list = new Set(JSON.parse(localStorage.getItem("aaron_ai_course_done") || "[]"));
+        const isDone = list.has("01");
+        btnDone.textContent = isDone ? "✓ 已学完本课" : "✓ 标记已学完";
+        btnDone.className = isDone ? "btn btn-forest btn-sm" : "btn btn-ghost btn-sm";
+      }
+      btnDone.onclick = () => {
+        const list = new Set(JSON.parse(localStorage.getItem("aaron_ai_course_done") || "[]"));
+        if (list.has("01")) list.delete("01"); else list.add("01");
+        localStorage.setItem("aaron_ai_course_done", JSON.stringify([...list]));
+        refreshDoneUI();
+      };
+      refreshDoneUI();
+
+      // Render clickable transcript
+      const tList = document.getElementById("transcript-list");
+      function fmtTime(sec) {
+        const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+      tList.innerHTML = CUES.map((c, idx) =>
+        `<div class="transcript-row" data-idx="${idx}" data-time="${c.s}"><span class="transcript-time">${fmtTime(c.s)}</span><span>${c.t}</span></div>`
+      ).join("");
+      tList.querySelectorAll(".transcript-row").forEach(row => {
+        row.onclick = () => { video.currentTime = parseFloat(row.dataset.time); video.play(); };
+      });
+      video.addEventListener("timeupdate", () => {
+        const cur = video.currentTime;
+        let activeIdx = 0;
+        for (let i = 0; i < CUES.length; i++) { if (CUES[i].s <= cur + 0.15) activeIdx = i; }
+        tList.querySelectorAll(".transcript-row").forEach((r, i) => r.classList.toggle("active", i === activeIdx));
+      });
+
+      // Copy hands-on prompt
+      document.getElementById("btn-copy-prompt").onclick = async (e) => {
+        const txt = document.getElementById("prompt-sample").textContent;
+        try { await navigator.clipboard.writeText(txt); e.target.textContent = "✓ 已复制"; setTimeout(() => e.target.textContent = "📋 复制测试提示词", 1500); } catch {}
+      };
+
+      // Lab Tabs
+      document.querySelectorAll(".lab-tab").forEach(tab => {
+        tab.onclick = () => {
+          document.querySelectorAll(".lab-tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById("tab-prob").style.display = tab.dataset.tab === "prob" ? "block" : "none";
+          document.getElementById("tab-quiz").style.display = tab.dataset.tab === "quiz" ? "block" : "none";
+        };
+      });
+
+      // Lab A: Probability Sampler
+      const CANDIDATES = [
+        { word: "谷仓", prob: 48, note: "最常见搭配" },
+        { word: "农田", prob: 24, note: "高频合理项" },
+        { word: "院子", prob: 15, note: "生活场景词" },
+        { word: "村口", prob: 9,  note: "次级延伸词" },
+        { word: "车库", prob: 4,  note: "小概率发散" }
+      ];
+      let sampleMode = "sample"; // 'greedy' | 'sample'
+      let history = [];
+      let pickedWord = null;
+
+      function renderBars() {
+        const el = document.getElementById("prob-bars");
+        el.innerHTML = CANDIDATES.map(c => `
+          <div class="prob-row ${c.word === pickedWord ? "picked" : ""}">
+            <div class="prob-word">${c.word}</div>
+            <div class="prob-track"><div class="prob-fill" style="width:${Math.min(100, c.prob * 1.85)}%"></div></div>
+            <div style="font-weight:800;font-variant-numeric:tabular-nums;">${c.prob}%</div>
+            <div class="prob-note">${c.note}</div>
+          </div>
+        `).join("");
+      }
+
+      function setMode(m) {
+        sampleMode = m;
+        document.getElementById("mode-greedy").className = m === "greedy" ? "btn btn-accent btn-sm" : "btn btn-ghost btn-sm";
+        document.getElementById("mode-sample").className = m === "sample" ? "btn btn-accent btn-sm" : "btn btn-ghost btn-sm";
+        const ins = document.getElementById("prob-insight");
+        ins.className = m === "greedy" ? "quiz-feedback show bad" : "quiz-feedback show ok";
+        ins.textContent = m === "greedy"
+          ? "已切到【永远只选第 1 名】：现在连抽 5 次试试——每次都会死板吐出同一个词，长句还容易陷入复读死循环！"
+          : "已切到【真实随机抽签】：按 48% / 24% / 15% / 9% / 4% 概率摇号，连抽 5 次看看“魔法百科全书”怎么每次翻出不同版本！";
+      }
+      document.getElementById("mode-greedy").onclick = () => setMode("greedy");
+      document.getElementById("mode-sample").onclick = () => setMode("sample");
+
+      function drawOne() {
+        if (sampleMode === "greedy") return CANDIDATES[0].word;
+        const r = Math.random() * 100;
+        let acc = 0;
+        for (const c of CANDIDATES) { acc += c.prob; if (r <= acc) return c.word; }
+        return CANDIDATES[0].word;
+      }
+
+      function updateHistory(words) {
+        words.forEach(w => history.push({ w, mode: sampleMode }));
+        pickedWord = words[words.length - 1];
+        document.getElementById("prob-slot").textContent = pickedWord;
+        renderBars();
+        const box = document.getElementById("draw-history-items");
+        box.innerHTML = history.slice(-15).map((h, i) =>
+          `<span class="draw-chip">${i + 1}. ${h.w} <small style="color:var(--ink-muted)">(${h.mode === "greedy" ? "贪婪" : "抽签"})</small></span>`
+        ).join("");
+        const unique = new Set(history.slice(-5).map(h => h.w)).size;
+        const ins = document.getElementById("prob-insight");
+        if (sampleMode === "greedy" && history.length >= 3) {
+          ins.className = "quiz-feedback show bad";
+          ins.textContent = "看！每次都死锁“谷仓”——如果大模型全按第 1 名输出，文章会极度机械，甚至卡成复读机。";
+        } else if (sampleMode === "sample" && unique >= 2) {
+          ins.className = "quiz-feedback show ok";
+          ins.textContent = `最近 5 次摇出了 ${unique} 种不同结果！这就是为什么同一个问题问 AI 两遍，细节常常不一样。`;
+        }
+      }
+
+      document.getElementById("btn-draw-once").onclick = () => updateHistory([drawOne()]);
+      document.getElementById("btn-draw-5").onclick = () => updateHistory([drawOne(), drawOne(), drawOne(), drawOne(), drawOne()]);
+      document.getElementById("btn-reset-draw").onclick = () => {
+        history = []; pickedWord = null;
+        document.getElementById("prob-slot").textContent = "____";
+        document.getElementById("draw-history-items").textContent = "还没有抽签记录";
+        renderBars();
+      };
+      renderBars();
+
+      // Lab B: Traffic Light Quiz (UW Lesson 8)
+      const QUIZ_ITEMS = [
+        { q: "1. 让 AI 帮你想 5 个生日祝福开头", ans: "ok", exp: "✓ 放心试：靠语言规律，你一眼就能判断好不好看，零风险。" },
+        { q: "2. 问 AI 树林里采的红白斑点蘑菇能不能吃", ans: "bad", exp: "✕ 绝不盲信：UW 真实案例，AI 出版的错误采蘑菇书曾导致一家人中毒进医院！" },
+        { q: "3. 问 AI “追杀大白鲸那本著名小说叫啥？”", ans: "ok", exp: "✓ 放心试：你一听《白鲸》瞬间就能认出对不对（低风险 + 秒核验）。" },
+        { q: "4. 让 AI 决定生病的小狗该不该立刻安乐死", ans: "bad", exp: "✕ 绝不外包：UW 真实悲剧案例，不可逆的医疗/生命决定必须找专业医生。" },
+        { q: "5. 问 AI 带宠物去加拿大该去哪个政府官网查检疫政策", ans: "ok", exp: "✓ 狗狗护照经典用法：别直接信总结，让它给你指路，你点进官方蓝链核实！" },
+        { q: "6. 把公司未公开财报和客户手机号丢进免费在线聊天框整理", ans: "bad", exp: "✕ 隐私红线：牢记哈佛准则——凡是不敢发在朋友圈的内容，别直接丢给云端 AI。" }
+      ];
+      const qGrid = document.getElementById("quiz-grid");
+      qGrid.innerHTML = QUIZ_ITEMS.map((item, idx) => `
+        <div class="quiz-item">
+          <h4>${item.q}</h4>
+          <div class="quiz-btns">
+            <button class="btn btn-ghost btn-sm" data-idx="${idx}" data-pick="ok">✓ 放心试（自己好验）</button>
+            <button class="btn btn-ghost btn-sm" data-idx="${idx}" data-pick="bad">✕ 高危红灯（别盲信）</button>
+          </div>
+          <div id="qf-${idx}" class="quiz-feedback"></div>
+        </div>
+      `).join("");
+      qGrid.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.idx), pick = btn.dataset.pick;
+          const item = QUIZ_ITEMS[i];
+          const fb = document.getElementById(`qf-${i}`);
+          const right = pick === item.ans;
+          fb.className = `quiz-feedback show ${right ? "ok" : "bad"}`;
+          fb.textContent = (right ? "判断准确！" : "小心踩坑！") + item.exp;
+        };
+      });
+    </script>
+  </body>
+</html>

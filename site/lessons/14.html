@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 14 课 · 做大项目聊到一半就失忆烂尾、提前开香槟怎么办？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="展厅还没订，海报已做好。用十项清单和一页日志，让下一班知道从哪里接手。">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="14">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 02 · 看懂 Harness / 第 14 课</div>
+ <h1 class="lesson-title">做大项目聊到一半就失忆烂尾、提前开香槟怎么办？</h1>
+ <p class="lesson-subtitle">换班前，给明天留一页交接。　·　60fps　·　02:31</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-14.png" playsinline>
+ <source src="../videos/14.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/14.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/14.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="94.8">⚡ 练习 01:34</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="113.8">💡 揭晓 01:53</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">我的项目是【名称】，目标是【最终成果】，期限是【日期】。第一轮只做立项。请列出 10 个能分别验收的事项，写明每项怎样算通过，一律先标未完成。再建一份交接日志，包含已定事项、待解问题、关键数字、证据位置和下一步。以后每轮先读日志，抽查旧成果，只选一项处理。我核验证据并确认通过后，才更新这一项并记录下一步。</div>
+ <p class="progress-note">把方括号里的内容换成你自己的项目资料。对话要换窗时，先保存清单和日志，用不含隐私的副本交接。</p>
+ </section>
+ <section class="panel" id="lab">
+<div class="panel-head"><div><h2>写给下一班的交接单</h2><p>用照片展试一次，或把十项改成你的项目。把任务写成能验证的结果。页面只在本次打开时保留输入，离开前请下载。</p></div></div>
+<form id="handoff">
+<label>项目名<input id="project" value="老街照片展" maxlength="100" required></label>
+<div id="jobs"></div>
+<p id="count" role="status"></p>
+<fieldset><legend>本轮只处理一项</legend>
+<label>选择事项<select id="pick"></select></label>
+<label>已经确认了什么，证据在哪里？<textarea id="proof" rows="3" placeholder="例如，回信只说周六下午可用，见场馆邮件第 2 封。"></textarea></label>
+<label>下一步做什么？<textarea id="nextstep" rows="2" placeholder="例如，追问厅号并索取预订确认函。"></textarea></label>
+<label><input id="checked" type="checkbox">我已核验证据，确认这一项通过</label>
+<button class="btn btn-forest btn-sm">记入日志</button>
+</fieldset>
+<p id="result" role="status"></p>
+<ol id="records"></ol>
+<div class="tools"><button type="button" id="export" class="btn btn-ghost">下载清单和日志 TXT</button></div>
+</form>
+<a class="btn btn-ghost lab-link" href="../labs/lab-04.html?from=14#desk">练习室 04 · 给接班人留哪些资料？ →</a>
+</section>
+<style>
+#handoff :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;max-width:100%;min-width:0;font:inherit;border:1px solid var(--ink-muted);padding:8px;border-radius:6px;margin:5px 0 12px;background:#FFFDF9;color:var(--ink)}
+#handoff fieldset{border:0;border-top:1px solid var(--line);min-width:0;padding:15px 0 0}
+#handoff legend{font-weight:700;padding-right:10px}
+#handoff label{display:block;margin-bottom:8px}
+#jobs label{margin:0;display:grid;align-items:center;grid-template-columns:6.5em minmax(0,1fr);gap:8px;font-size:15px}
+#jobs label input{margin:4px 0}#jobs span{font-variant-numeric:tabular-nums}#jobs .ok{color:var(--forest);font-weight:bold}
+#records{margin:15px 0;padding-left:22px;overflow-wrap:anywhere}
+#handoff p{margin:12px 0;color:var(--forest)}
+</style>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id), fields=[],history=[],passed=new Set(),sel=el('pick')
+ const sample=['确认展厅','核实照片授权','确定选片','核对图注','定稿海报','排好展墙','打印装裱','确认布展人员','测试灯光','走一遍观展路线']
+ const tag=i=>String(i+1).padStart(2,'0')
+ function status(i){return tag(i)+(passed.has(i)?'　已通过':'　未完成')}
+ function refresh(){
+  fields.forEach(({badge,input,option},i)=>{
+   badge.textContent=status(i);badge.className=passed.has(i)?'ok':''
+   option.textContent=tag(i)+' · '+input.value
+  })
+  el('count').textContent='已通过 '+passed.size+' / 10 项'
+ }
+ sample.forEach((text,i)=>{
+  const label=document.createElement('label'),badge=document.createElement('span'),input=document.createElement('input'),option=document.createElement('option')
+  input.value=text;input.required=true;input.maxLength=100;option.value=String(i)
+  input.oninput=()=>{
+   const was=passed.delete(i)
+   if(was)msg.textContent='事项已修改，需要重新核验。原验收记录保留在日志中。'
+   else if(!msg.textContent.includes('重新核验'))msg.textContent=''
+   checked.checked=false;refresh()
+  }
+  label.append(badge,input);el('jobs').append(label);sel.append(option);fields.push({badge,input,option})
+ })
+ const note=el('proof'),next=el('nextstep'),checked=el('checked'),msg=el('result')
+ sel.onchange=()=>{checked.checked=false;msg.textContent=(note.value||next.value)?'已切换事项，请核对草稿是否对应新事项。':''}
+ el('handoff').onsubmit=e=>{
+  e.preventDefault()
+  const i=Number(sel.value)
+  if(!note.value.trim()||!next.value.trim()||fields.some(v=>!v.input.value.trim())||!el('project').value.trim()){
+   msg.textContent='先填好项目、十个事项、核对记录和下一步。';return
+  }
+  if(checked.checked)passed.add(i);else passed.delete(i)
+  const entry=status(i)+'　'+fields[i].input.value+' ｜ '+note.value.trim()+' ｜ 下一步：'+next.value.trim()
+  history.push(entry);const row=document.createElement('li');row.textContent=entry;el('records').append(row)
+  msg.textContent='已保存第 '+history.length+' 轮记录。'+(checked.checked?'本轮通过一项。':'这一项继续保留为未完成。')
+  note.value='';next.value='';checked.checked=false;refresh()
+ }
+ el('export').onclick=()=>{
+  if(!el('handoff').reportValidity())return
+  const lines=[el('project').value,'',...fields.map((o,i)=>status(i)+'　'+o.input.value),'','交接日志',...history.map((s,i)=>'第 '+(i+1)+' 轮　'+s)]
+  if(note.value||next.value)lines.push('','未提交的草稿　'+sel.selectedOptions[0].textContent,note.value,next.value)
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));link.download='项目交接单.txt'
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+ }
+ refresh()
+})()
+</script>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/14.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/14-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/14.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/14.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 54 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="3.57"><span class="transcript-time">00:00</span><span>花一个月，给老街办一场照片展。</span></button>
+<button class="transcript-row" data-t="3.57" data-end="5.817"><span class="transcript-time">00:03</span><span>才写完海报，助手就说，</span></button>
+<button class="transcript-row" data-t="5.817" data-end="8.07"><span class="transcript-time">00:05</span><span>筹备工作全部完成了。</span></button>
+<button class="transcript-row" data-t="8.07" data-end="11.017"><span class="transcript-time">00:08</span><span>可展厅还没订呢，它怎么就开香槟了？</span></button>
+<button class="transcript-row" data-t="12.74" data-end="14.42"><span class="transcript-time">00:12</span><span>想想医院里三班倒的交接。</span></button>
+<button class="transcript-row" data-t="14.42" data-end="17.3"><span class="transcript-time">00:14</span><span>接班的人到了，总得先看记录，</span></button>
+<button class="transcript-row" data-t="17.3" data-end="20.66"><span class="transcript-time">00:17</span><span>上一班做了什么，哪件事还得跟进。</span></button>
+<button class="transcript-row" data-t="20.66" data-end="23.0"><span class="transcript-time">00:20</span><span>长项目换个对话窗口也像换班。</span></button>
+<button class="transcript-row" data-t="23.0" data-end="25.1"><span class="transcript-time">00:23</span><span>上一班聊了两个钟头，</span></button>
+<button class="transcript-row" data-t="25.1" data-end="26.9"><span class="transcript-time">00:25</span><span>接班的可能只看到一张海报。</span></button>
+<button class="transcript-row" data-t="26.9" data-end="29.64"><span class="transcript-time">00:26</span><span>光看海报，猜不出还差多少活儿。</span></button>
+<button class="transcript-row" data-t="31.12" data-end="33.56"><span class="transcript-time">00:31</span><span>有个团队试过让助手跨好几轮，</span></button>
+<button class="transcript-row" data-t="33.56" data-end="35.74"><span class="transcript-time">00:33</span><span>做一个完整的聊天应用。</span></button>
+<button class="transcript-row" data-t="35.74" data-end="38.74"><span class="transcript-time">00:35</span><span>他们发现，有时助手想一口气做完，</span></button>
+<button class="transcript-row" data-t="38.74" data-end="41.65"><span class="transcript-time">00:38</span><span>半路就干不下去了。有时只做了一截，</span></button>
+<button class="transcript-row" data-t="41.65" data-end="43.42"><span class="transcript-time">00:41</span><span>它就以为可以收工了。</span></button>
+<button class="transcript-row" data-t="43.42" data-end="45.547"><span class="transcript-time">00:43</span><span>后来，他们让第一班先列清单，</span></button>
+<button class="transcript-row" data-t="45.547" data-end="48.91"><span class="transcript-time">00:45</span><span>两百多项功能，起初全标未通过。</span></button>
+<button class="transcript-row" data-t="50.23" data-end="52.41"><span class="transcript-time">00:50</span><span>咱们把照片展缩成十项。</span></button>
+<button class="transcript-row" data-t="52.41" data-end="55.35"><span class="transcript-time">00:52</span><span>第一轮，只建清单和交接日志。</span></button>
+<button class="transcript-row" data-t="55.35" data-end="58.77"><span class="transcript-time">00:55</span><span>第二轮，先读日志，抽查旧成果，</span></button>
+<button class="transcript-row" data-t="58.77" data-end="61.27"><span class="transcript-time">00:58</span><span>再挑一件事，确认展厅。</span></button>
+<button class="transcript-row" data-t="61.27" data-end="62.63"><span class="transcript-time">01:01</span><span>收到场馆的预订确认函，</span></button>
+<button class="transcript-row" data-t="62.63" data-end="64.69"><span class="transcript-time">01:02</span><span>逐一核对日期和厅号，</span></button>
+<button class="transcript-row" data-t="64.69" data-end="67.17"><span class="transcript-time">01:04</span><span>两样都对，才给这一项打勾。</span></button>
+<button class="transcript-row" data-t="67.17" data-end="69.35"><span class="transcript-time">01:07</span><span>收工前写下回信存在哪儿，</span></button>
+<button class="transcript-row" data-t="69.35" data-end="70.864"><span class="transcript-time">01:09</span><span>还有明天该接着做什么。</span></button>
+<button class="transcript-row" data-t="72.15" data-end="75.43"><span class="transcript-time">01:12</span><span>笔记留在聊天框外，有多管用？</span></button>
+<button class="transcript-row" data-t="75.43" data-end="78.67"><span class="transcript-time">01:15</span><span>克劳德玩宝可梦时，就会记笔记。</span></button>
+<button class="transcript-row" data-t="78.67" data-end="80.49"><span class="transcript-time">01:18</span><span>研究团队举过一个例子，</span></button>
+<button class="transcript-row" data-t="80.49" data-end="83.47"><span class="transcript-time">01:20</span><span>过去一千二百三十四步都在练级，</span></button>
+<button class="transcript-row" data-t="83.47" data-end="86.39"><span class="transcript-time">01:23</span><span>目标升十级，已经升了八级。</span></button>
+<button class="transcript-row" data-t="86.39" data-end="88.31"><span class="transcript-time">01:26</span><span>换个窗口再把笔记读回来，</span></button>
+<button class="transcript-row" data-t="88.31" data-end="91.51"><span class="transcript-time">01:28</span><span>就知道还差两级。查资料也能分工，</span></button>
+<button class="transcript-row" data-t="91.51" data-end="93.864"><span class="transcript-time">01:31</span><span>另开窗口，只带回结论和出处。</span></button>
+<button class="transcript-row" data-t="95.23" data-end="97.91"><span class="transcript-time">01:35</span><span>轮到你接班。展厅发来回信，</span></button>
+<button class="transcript-row" data-t="97.91" data-end="99.37"><span class="transcript-time">01:37</span><span>写着周六下午可以用，</span></button>
+<button class="transcript-row" data-t="99.37" data-end="102.457"><span class="transcript-time">01:39</span><span>没说是哪间厅。怎样记这一项？</span></button>
+<button class="transcript-row" data-t="102.457" data-end="105.17"><span class="transcript-time">01:42</span><span>甲，场地已经确认，打勾。</span></button>
+<button class="transcript-row" data-t="105.17" data-end="108.01"><span class="transcript-time">01:45</span><span>乙，时段可用，厅号待问，</span></button>
+<button class="transcript-row" data-t="108.01" data-end="110.508"><span class="transcript-time">01:48</span><span>先不打勾。停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="113.8" data-end="116.66"><span class="transcript-time">01:53</span><span>选乙。假如你只写还没搞定，</span></button>
+<button class="transcript-row" data-t="116.66" data-end="118.98"><span class="transcript-time">01:56</span><span>明天的人可能又去问一遍日期。</span></button>
+<button class="transcript-row" data-t="118.98" data-end="120.8"><span class="transcript-time">01:58</span><span>写清已经确认到哪一步，</span></button>
+<button class="transcript-row" data-t="120.8" data-end="122.9"><span class="transcript-time">02:00</span><span>下次就能直接追问厅号。</span></button>
+<button class="transcript-row" data-t="122.9" data-end="124.98"><span class="transcript-time">02:02</span><span>记住，还得拿到确认函。</span></button>
+<button class="transcript-row" data-t="124.98" data-end="127.5"><span class="transcript-time">02:04</span><span>对话太长，还可以把已定的事，</span></button>
+<button class="transcript-row" data-t="127.5" data-end="129.82"><span class="transcript-time">02:07</span><span>没解的问题和关键数字，</span></button>
+<button class="transcript-row" data-t="129.82" data-end="132.48"><span class="transcript-time">02:09</span><span>压成一页，留好原件方便复查。</span></button>
+<button class="transcript-row" data-t="133.97" data-end="136.15"><span class="transcript-time">02:13</span><span>换班前，给明天留一页交接。</span></button>
+<button class="transcript-row" data-t="136.15" data-end="138.71"><span class="transcript-time">02:16</span><span>挑个手头的项目，先列十项，</span></button>
+<button class="transcript-row" data-t="138.71" data-end="141.57"><span class="transcript-time">02:18</span><span>都标未完成。今天只验一项。</span></button>
+<button class="transcript-row" data-t="141.57" data-end="145.23"><span class="transcript-time">02:21</span><span>下一集，用五道题，看看你改的办法，</span></button>
+<button class="transcript-row" data-t="145.23" data-end="147.146"><span class="transcript-time">02:25</span><span>到底有没有让助手做得更好。</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Anthropic · 长程任务的启动清单和逐项验收 ↗</a></li>
+<li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic · 压缩、外部笔记和分工，含游戏记录示例 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="13.html">← 上一课 · 13</a><a class="btn btn-primary" href="15.html">下一课 · 15 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

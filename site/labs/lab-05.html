@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习室 05 · 给技能包分抽屉、写简介｜AI通识课 · Produced by Aaron</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/workshop.css">
+<style>
+nav{display:flex;gap:23px;border-block:1px solid var(--rule);margin:18px 0 27px;flex-wrap:wrap}
+nav a{padding:12px 0;border-bottom:4px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+button{color:var(--ink);background:transparent}
+#deck,#bins{display:grid;gap:10px;margin-block:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#deck button,#bins button{position:relative;text-align:left;border:1px solid var(--rule);padding:15px;border-radius:8px;line-height:1.55;overflow-wrap:anywhere}
+#deck button{background:var(--surface-elevated);cursor:grab}
+#deck button[aria-pressed=true],#bins button.over{border:2px solid var(--forest);padding:14px;background:var(--forest-soft)}
+#deck button:hover,#bins button:hover{border-color:var(--forest)}
+#deck button:before{content:attr(data-num);font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink-muted);margin-right:9px}
+#bins{grid-template-columns:repeat(5,minmax(0,1fr))}
+#bins button{background:var(--surface);text-align:center;border-top:4px double var(--ink-muted)}
+#bins button.over{outline:2px solid var(--forest)}
+#bins button b{display:block;color:var(--forest)}
+#bins button strong{font:700 16px monospace}
+#compare .rail{height:26px;margin-block:20px}
+#scenes button[aria-pressed=true]{background:var(--forest);color:var(--canvas)}
+#files span{display:inline-block;color:var(--ink-muted);padding:7px 12px;margin:0 4px 7px 0;background:var(--surface)}
+#files span.active{color:var(--canvas);background:var(--forest)}
+textarea{display:block;resize:vertical;width:100%;padding:14px;line-height:1.6;background:var(--surface-elevated);border:1px solid var(--ink-muted);border-radius:6px}
+h2,h3{overflow-wrap:anywhere}
+#hints{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#hints span:before{content:'○ ';font-weight:700}
+#hints span.good:before{content:'✓ '}
+#example blockquote{border-left:3px solid var(--forest);padding-left:14px;margin:18px 0}
+#compare,#trigger,#sort{scroll-margin-top:200px}
+@media(max-width:800px){#deck{grid-template-columns:repeat(2,minmax(0,1fr))}#bins{grid-template-columns:repeat(2,minmax(0,1fr))}#deck button,#bins button{padding:10px;font-size:15px}#deck button[aria-pressed=true]{padding:9px}
+#dock{position:sticky;bottom:0;background:var(--canvas);padding:5px 0}#bins{margin:0}#tip{padding:6px 9px;font-size:14px;margin:4px 0}#deck button{scroll-margin-bottom:260px}#deck{margin-bottom:6px}#bins button:last-child{grid-column:1/-1}
+#bins button b{display:inline;margin-left:6px}#bins button strong{font-size:14px}#bins button{padding:6px}
+nav{font-size:15px;gap:10px}#hints{grid-template-columns:1fr}}
+</style>
+<script defer src="lab-05.js"></script></head>
+<body>
+<header class="room-nav"><a class="brand" href="../index.html"><i class="brand-dot"></i><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a><a href="../lessons/18.html" id="return">← 返回第 18 课</a></header>
+<main>
+<div class="intro"><div class="kicker">练习室 05　/　读懂 Skill</div><h1>手册怎么装，助手才会用？</h1></div>
+<nav aria-label="选择实验"><a href="#sort">四抽屉分拣机</a><a href="#trigger">封面触发词调教台</a></nav>
+<section id="sort">
+<div id="sorter"><div class="pair-head"><h2>给周报助手收拾书桌</h2><output id="count"></output></div>
+<p>每张纸都要放进手册吗？拖到对应抽屉，或点选一张纸，再选去处。用键盘时，可用回车键选择。</p>
+<div id="deck"></div>
+<div id="dock"><div id="bins"></div><p class="alert" role="status" id="tip"></p></div></div>
+<div hidden id="compare" tabindex="-1">
+<div class="kicker">12 张已分好　/　上下文显微镜</div>
+<h2>正在用的内容占了多少位置？</h2>
+<p>先看启动时的桌面，再依次点开其他任务。两边使用同一套周报资料。</p>
+<div class="toolbar" id="scenes"></div>
+<div class="rule-grid">
+<section><h3>全放进系统提示词</h3><div class="metric">6,400</div><div class="rail"><span class="over" style="width:100%"></span></div><p>封面、正文、附录、样板和工具说明一直都在。</p></section>
+<section><h3>按需打开技能包</h3><div class="metric" id="sum"></div><div class="rail"><span id="fill"></span></div><div id="files"></div><p id="reason" role="status"></p></section></div>
+<p class="note">单位为 token，只计这一套技能提供的内容。这里用示意值演算，不含对话本身。绿色标出这次用到的资料。工具项只算说明或返回结果，执行工具还要有相应权限。</p>
+<details><summary>回看刚才的分拣清单</summary><div id="recap"></div></details>
+<a href="#trigger">试试写封面简介 →</a></div>
+<div class="toolbar"><button class="btn" id="reset">重新分拣</button></div></section>
+<section id="trigger" hidden>
+<h2>销售与业务表格分析助手</h2>
+<p>销售表里找趋势、出图、做复盘，都可以交给它。修公式、导入客户名单和数列数留给别的工具。</p>
+<div class="rule-grid">
+<section><div class="pair-head"><label for="desc"><b>改写封面简介</b></label><span id="chars"></span></div>
+<textarea id="desc" rows="6" spellcheck="false">帮助处理表格文件。</textarea>
+<div class="rail"><span id="progress"></span></div>
+<small>sales-table-analyzer　/　description</small>
+<h3>这四件事写清了吗？</h3><div id="hints"></div>
+<div class="toolbar"><button class="btn btn-primary" id="exam">提交终极验证</button><button class="btn" id="again">恢复初稿</button></div>
+<p class="alert" role="status" id="result"></p>
+<div hidden id="example"><h3>通关范例</h3><p>按官方写作建议改写的课程示例</p><blockquote></blockquote></div>
+<p class="note">这是离线规则模拟。提示和分数依靠词组匹配，换个说法可能判错。实际触发还要在助手里用真实问题检验。</p>
+<details><summary>查看本机判题依据</summary><p>逐项匹配业务范围、分析动作、口语说法、多步任务与排除条件。写明「当……时使用」，说明即使没提表格也适用，列举客户营收、销售和订单，写清不处理哪些近似请求。把公开题独有的说法凑在一起，会触发背题演示。</p></details></section>
+<section><div class="pair-head"><h2>公开练习</h2><output id="score"></output></div><div id="public"></div>
+<h3 id="locked">闭卷 4 题 · 提交后解锁</h3>
+<div hidden id="final"><div class="pair-head"><h2>换种说法再试一次</h2><output id="blind"></output></div><div id="answers"></div></div></section>
+</div></section></main>
+<footer>AI通识课 · Produced by Aaron　/　依据 <a href="https://agentskills.io/specification">Agent Skills 规范</a> 与 <a href="https://agentskills.io/skill-creation/optimizing-descriptions">触发测试指南</a>。本页在浏览器内运行，不上传文字。</footer>
+</body></html>

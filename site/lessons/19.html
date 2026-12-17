@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 19 课 · 辛辛苦苦写好的 Skill，AI 为什么死活不调用或乱抢活？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="像在书店挑书，封底写「处理表格」能分清找趋势和修公式吗？">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="19">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 03 · 读懂 Skill / 第 19 课</div>
+ <h1 class="lesson-title">辛辛苦苦写好的 Skill，AI 为什么死活不调用或乱抢活？</h1>
+ <p class="lesson-subtitle">封底要说清，哪种活儿才翻这本书。　·　60fps　·　02:33</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-19.png" playsinline>
+ <source src="../videos/19.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/19.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/19.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="95.4">⚡ 练习 01:35</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="117.1">💡 揭晓 01:57</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">帮我改写一个技能包的简介。任务是【应该做什么】，只需要基础工具的活有【举一例】，听起来很像却不属于本技能的是【举一例】。请写明何时使用、预期结果、日常说法和排除条件，控制在几句话内。再各拟三条该接和不该接的真实请求，保留其中两条只给测试者，避免把具体题目塞回简介。</div>
+ <p class="progress-note">把测试题和简介分开。真实测试时用新对话重复几次，直接观察助手有没有打开手册。简介最多 1,024 字符。</p>
+ </section>
+ <section id="lab" class="panel"><div class="panel-head"><div><h2>练习室 05 · 封面触发词调教台</h2><p>先改「帮助处理表格文件」这句简介。看哪些请求漏接，哪些接错，再用四道新题复测。这里用本地规则模拟，真实技能还需用实际助手验证。</p></div></div>
+<a class="btn btn-forest" href="../labs/lab-05.html?from=19#trigger">改写封面，挑战闭卷题 →</a></section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/19.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/19-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/19.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/19.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 54 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.87"><span class="transcript-time">00:00</span><span>你花了一下午，给助手写了份</span></button>
+<button class="transcript-row" data-t="2.87" data-end="5.57"><span class="transcript-time">00:02</span><span>销售分析手册。让它找业绩下滑的</span></button>
+<button class="transcript-row" data-t="5.57" data-end="9.03"><span class="transcript-time">00:05</span><span>原因，它没翻。让它修个加法公式，</span></button>
+<button class="transcript-row" data-t="9.03" data-end="12.596"><span class="transcript-time">00:09</span><span>它倒把手册拿出来了。怎么回事？</span></button>
+<button class="transcript-row" data-t="14.24" data-end="16.88"><span class="transcript-time">00:14</span><span>到书店挑书，你会每本都读完，</span></button>
+<button class="transcript-row" data-t="16.88" data-end="18.78"><span class="transcript-time">00:16</span><span>再决定要买哪一本吗？</span></button>
+<button class="transcript-row" data-t="18.78" data-end="21.36"><span class="transcript-time">00:18</span><span>多半看看书名，再扫一眼封底。</span></button>
+<button class="transcript-row" data-t="21.36" data-end="23.7"><span class="transcript-time">00:21</span><span>助手也先看技能包的名字和简介。</span></button>
+<button class="transcript-row" data-t="23.7" data-end="25.84"><span class="transcript-time">00:23</span><span>手册里哪怕有四百行好经验，</span></button>
+<button class="transcript-row" data-t="25.84" data-end="29.34"><span class="transcript-time">00:25</span><span>封底只写一句，帮助处理表格文件，</span></button>
+<button class="transcript-row" data-t="29.34" data-end="30.94"><span class="transcript-time">00:29</span><span>你猜它会选中哪种活儿？</span></button>
+<button class="transcript-row" data-t="32.42" data-end="35.12"><span class="transcript-time">00:32</span><span>试试给这句简介动四刀。</span></button>
+<button class="transcript-row" data-t="35.12" data-end="37.34"><span class="transcript-time">00:35</span><span>第一刀，直接告诉它，</span></button>
+<button class="transcript-row" data-t="37.34" data-end="39.16"><span class="transcript-time">00:37</span><span>当用户有这样的要求时，</span></button>
+<button class="transcript-row" data-t="39.16" data-end="41.66"><span class="transcript-time">00:39</span><span>请使用本技能。第二刀，</span></button>
+<button class="transcript-row" data-t="41.66" data-end="43.48"><span class="transcript-time">00:41</span><span>写清人家想要的结果。</span></button>
+<button class="transcript-row" data-t="43.48" data-end="45.86"><span class="transcript-time">00:43</span><span>比如，从门店的销售表里，</span></button>
+<button class="transcript-row" data-t="45.86" data-end="48.4"><span class="transcript-time">00:45</span><span>找出哪几家店的营业额连跌三周，</span></button>
+<button class="transcript-row" data-t="48.4" data-end="50.138"><span class="transcript-time">00:48</span><span>把变化画成一张趋势图。</span></button>
+<button class="transcript-row" data-t="51.43" data-end="54.03"><span class="transcript-time">00:51</span><span>第三刀，照顾平时说话的习惯。</span></button>
+<button class="transcript-row" data-t="54.03" data-end="56.79"><span class="transcript-time">00:54</span><span>我说，最近哪几家店生意淡了，</span></button>
+<button class="transcript-row" data-t="56.79" data-end="59.53"><span class="transcript-time">00:56</span><span>给我画张图看看。我没说分析，</span></button>
+<button class="transcript-row" data-t="59.53" data-end="61.89"><span class="transcript-time">00:59</span><span>照样是在找趋势。这种说法也得管。</span></button>
+<button class="transcript-row" data-t="61.89" data-end="64.63"><span class="transcript-time">01:01</span><span>第四刀，删掉多余的话，</span></button>
+<button class="transcript-row" data-t="64.63" data-end="66.05"><span class="transcript-time">01:04</span><span>几句话把边界写清楚。</span></button>
+<button class="transcript-row" data-t="66.05" data-end="69.07"><span class="transcript-time">01:06</span><span>简介最多一千零二十四个字符，</span></button>
+<button class="transcript-row" data-t="69.07" data-end="70.948"><span class="transcript-time">01:09</span><span>别把正文也搬到封底来。</span></button>
+<button class="transcript-row" data-t="72.25" data-end="75.15"><span class="transcript-time">01:12</span><span>写完怎么考？问今天天气好吗，</span></button>
+<button class="transcript-row" data-t="75.15" data-end="77.87"><span class="transcript-time">01:15</span><span>它不拿销售手册，你能放心吗？</span></button>
+<button class="transcript-row" data-t="77.87" data-end="80.53"><span class="transcript-time">01:17</span><span>换个难点的。帮我修一下，</span></button>
+<button class="transcript-row" data-t="80.53" data-end="82.27"><span class="transcript-time">01:20</span><span>销售表第五行的求和公式。</span></button>
+<button class="transcript-row" data-t="82.27" data-end="86.25"><span class="transcript-time">01:22</span><span>还是销售表，这回只要改公式。</span></button>
+<button class="transcript-row" data-t="86.25" data-end="88.87"><span class="transcript-time">01:26</span><span>这种长得很像，偏偏不该接的题，</span></button>
+<button class="transcript-row" data-t="88.87" data-end="92.39"><span class="transcript-time">01:28</span><span>叫近亲干扰题。它能帮你找出，</span></button>
+<button class="transcript-row" data-t="92.39" data-end="94.432"><span class="transcript-time">01:32</span><span>简介里哪句话说得太宽。</span></button>
+<button class="transcript-row" data-t="95.83" data-end="98.07"><span class="transcript-time">01:35</span><span>再试一题。这回我只问，</span></button>
+<button class="transcript-row" data-t="98.07" data-end="99.97"><span class="transcript-time">01:38</span><span>这份销售表一共有几列？</span></button>
+<button class="transcript-row" data-t="99.97" data-end="102.09"><span class="transcript-time">01:39</span><span>助手直接给了正确的数字，</span></button>
+<button class="transcript-row" data-t="102.09" data-end="105.44"><span class="transcript-time">01:42</span><span>没有打开技能包。能断定哪里坏了吗？</span></button>
+<button class="transcript-row" data-t="105.44" data-end="107.79"><span class="transcript-time">01:45</span><span>甲，肯定是简介写错了。</span></button>
+<button class="transcript-row" data-t="107.79" data-end="111.05"><span class="transcript-time">01:47</span><span>乙，光凭这一题还看不出。</span></button>
+<button class="transcript-row" data-t="111.05" data-end="113.843"><span class="transcript-time">01:51</span><span>来，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="117.1" data-end="119.84"><span class="transcript-time">01:57</span><span>选乙。数一数有几列，</span></button>
+<button class="transcript-row" data-t="119.84" data-end="122.5"><span class="transcript-time">01:59</span><span>助手用手边的工具可能就能完成。</span></button>
+<button class="transcript-row" data-t="122.5" data-end="124.12"><span class="transcript-time">02:02</span><span>想知道简介有没有用，</span></button>
+<button class="transcript-row" data-t="124.12" data-end="126.32"><span class="transcript-time">02:04</span><span>拿一条真要分析的请求来试，</span></button>
+<button class="transcript-row" data-t="126.32" data-end="128.62"><span class="transcript-time">02:06</span><span>再配一条只改公式的近亲题。</span></button>
+<button class="transcript-row" data-t="128.62" data-end="131.22"><span class="transcript-time">02:08</span><span>最后换份新表，换种说法再考。</span></button>
+<button class="transcript-row" data-t="131.22" data-end="133.66"><span class="transcript-time">02:11</span><span>只背文件名，换张卷子就露馅了。</span></button>
+<button class="transcript-row" data-t="135.17" data-end="137.99"><span class="transcript-time">02:15</span><span>封底要说清，哪种活儿才翻这本书。</span></button>
+<button class="transcript-row" data-t="137.99" data-end="140.89"><span class="transcript-time">02:17</span><span>去练习室五，改改那句表格简介。</span></button>
+<button class="transcript-row" data-t="140.89" data-end="143.71"><span class="transcript-time">02:20</span><span>先试六道公开题，再揭开四道闭卷题。</span></button>
+<button class="transcript-row" data-t="143.71" data-end="146.93"><span class="transcript-time">02:23</span><span>下一集，从一段满意的聊天里，</span></button>
+<button class="transcript-row" data-t="146.93" data-end="148.439"><span class="transcript-time">02:26</span><span>做出你的第一本手册。</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://agentskills.io/skill-creation/optimizing-descriptions" target="_blank" rel="noopener noreferrer">Agent Skills · 触发、近似干扰题与保留测试集 ↗</a></li>
+<li><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills · 名称、简介与长度限制 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="18.html">← 上一课 · 18</a><a class="btn btn-primary" href="20.html">下一课 · 20 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

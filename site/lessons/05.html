@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 05 课 · 为什么说 AI 瞎编不是“生病出幻觉”，而是天生“胡扯机”？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="一条有作者、书名和页码的引文，怎么一步步查到它的证据？">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="05">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 01 · 看懂大模型 / 第 05 课</div>
+ <h1 class="lesson-title">为什么说 AI 瞎编不是“生病出幻觉”，而是天生“胡扯机”？</h1>
+ <p class="lesson-subtitle">格式再像，也要翻到原文。　·　60fps　·　02:30</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-05.png" playsinline>
+ <source src="../videos/05.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/05.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/05.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="91.7">⚡ 练习 01:31</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="116.0">💡 揭晓 01:56</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">这是一条模拟广告。“一键查文献，篇篇有出处。”请帮我把它改成可以核验的问题。列出测试范围、样本怎么选、怎么识别错引、遇到查无此文时应该怎样回答。留空实测结果，不要替我编数字。</div>
+ <p class="progress-note">自己找一条宣传语。先选几篇读过的文章，再加入一条自拟的虚构题名。分开记录找对、错引、没找到和编造，最终以原文为准。</p>
+ </section>
+ <section class="panel" id="lab">
+ <div class="panel-head"><div><h2>翻到第 62 页</h2><p>这本书和会议记录是为练习虚构的。试着把广告中的三句话和原文逐一对照。</p></div></div>
+ <details class="accordion" id="evidence"><summary>打开《高效会议手册》第二版，第 62 页</summary>
+ <p style="margin:16px 0">本月共开三次例会，时长依次为 40、30 和 20 分钟。第三次会前提供了茶水，议题也由四项删减为两项。会议记录未记载参会者是否饮茶。</p></details>
+ <form id="read-original">
+ <div id="claims"></div><div class="tools"><button class="btn btn-forest" type="submit">核对判断</button><button class="btn btn-ghost" type="reset">重做</button></div>
+ <output id="result" aria-live="polite"></output></form>
+ <details class="accordion"><summary>真实研究中的 55% 和 18% 有什么限制？</summary><p style="margin-top:14px">2023 年，Walters 和 Wilder 分析了两款模型针对 42 个主题生成的 84 篇文献综述，共 636 条引用。两组分别以各自生成的引用为分母，估计出来的虚构比例为 55% 和 18%。即使书目确实存在，题名、作者或页码仍可能出错。<a class="link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/">读研究原文 ↗</a></p></details>
+ <p class="lab-link"><a class="link" href="../labs/lab-02.html#mine">练习室 02 · 试试 15 秒摘要排雷 →</a></p>
+</section>
+<script>
+(() => {
+ const questions=[
+  ['第三次会议时长比第一次短了一半。','yes','从 40 分钟缩短到 20 分钟，可以核算。'],
+  ['第三次会议仍有四项议题。','no','原文说第三次只有两项议题。'],
+  ['喝茶使会议时间缩短了一半。','unknown','两次会议的议题数有变化，连谁喝了茶都不知道，无法判断因果。']
+ ]
+ const form=document.getElementById('read-original'), evidence=document.getElementById('evidence'),result=document.getElementById('result')
+ const answers=questions.map(([text],i)=>{
+   const row=document.createElement('label'), label=document.createElement('span'), pick=document.createElement('select')
+   row.className='round'
+   label.textContent=(i+1)+'　'+text
+   for(const [name,value] of [['选择判断',''],['原文支持','yes'],['原文反驳','no'],['证据不足','unknown']])pick.add(new Option(name,value))
+   row.append(label,pick)
+   document.getElementById('claims').append(row)
+   return pick
+ })
+ form.onsubmit=e=>{
+   e.preventDefault()
+   if(!evidence.open){result.textContent='请先展开第 62 页，看看目前能拿到哪些证据。';return}
+   if(answers.some(a=>!a.value)){result.textContent='还有说法没有判断。';return}
+   const wrong=questions.filter((q,i)=>answers[i].value!==q[1])
+   result.textContent=wrong.length?'答对 '+(3-wrong.length)+' / 3。'+wrong.map(q=>q[2]).join(''):'三项都判断正确。数字能对上，因果关系仍需额外证据。'
+ }
+ form.onchange=()=>result.textContent=''
+ form.onreset=()=>{evidence.open=false;result.textContent=''}
+})()
+</script>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/05.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/05-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/05.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/05.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 56 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.59"><span class="transcript-time">00:00</span><span>有人说，开会前喝杯茶，</span></button>
+<button class="transcript-row" data-t="2.59" data-end="4.31"><span class="transcript-time">00:02</span><span>能让会议时间缩短一半。</span></button>
+<button class="transcript-row" data-t="4.31" data-end="6.69"><span class="transcript-time">00:04</span><span>你问出处，助手给出书名，</span></button>
+<button class="transcript-row" data-t="6.69" data-end="8.71"><span class="transcript-time">00:06</span><span>作者，连页码都写了。</span></button>
+<button class="transcript-row" data-t="8.71" data-end="10.332"><span class="transcript-time">00:08</span><span>这下你敢把它放进报告吗？</span></button>
+<button class="transcript-row" data-t="12.04" data-end="14.7"><span class="transcript-time">00:12</span><span>假设有本书叫高效会议手册。</span></button>
+<button class="transcript-row" data-t="14.7" data-end="16.22"><span class="transcript-time">00:14</span><span>明知道书里没这句话，</span></button>
+<button class="transcript-row" data-t="16.22" data-end="18.9"><span class="transcript-time">00:16</span><span>偏说有，想让你相信，</span></button>
+<button class="transcript-row" data-t="18.9" data-end="21.52"><span class="transcript-time">00:18</span><span>这叫说谎。换一个人，</span></button>
+<button class="transcript-row" data-t="21.52" data-end="23.24"><span class="transcript-time">00:21</span><span>他压根没翻过这本书。</span></button>
+<button class="transcript-row" data-t="23.24" data-end="25.92"><span class="transcript-time">00:23</span><span>为了显得专业，随口报了个页码。</span></button>
+<button class="transcript-row" data-t="25.92" data-end="28.58"><span class="transcript-time">00:25</span><span>哲学家法兰克福把后一种态度，</span></button>
+<button class="transcript-row" data-t="28.58" data-end="31.738"><span class="transcript-time">00:28</span><span>叫作胡扯。关键看他在不在乎真假。</span></button>
+<button class="transcript-row" data-t="33.22" data-end="35.36"><span class="transcript-time">00:33</span><span>华盛顿大学的老师借这个区别，</span></button>
+<button class="transcript-row" data-t="35.36" data-end="38.333"><span class="transcript-time">00:35</span><span>打了个比方。你看一条参考文献，</span></button>
+<button class="transcript-row" data-t="38.333" data-end="40.18"><span class="transcript-time">00:38</span><span>作者后面常常跟着年份，</span></button>
+<button class="transcript-row" data-t="40.18" data-end="42.74"><span class="transcript-time">00:40</span><span>再往后，是标题和刊物。</span></button>
+<button class="transcript-row" data-t="42.74" data-end="44.24"><span class="transcript-time">00:42</span><span>模型学会了这种写法，</span></button>
+<button class="transcript-row" data-t="44.24" data-end="46.5"><span class="transcript-time">00:44</span><span>却可能在没查到原文的情况下，</span></button>
+<button class="transcript-row" data-t="46.5" data-end="49.04"><span class="transcript-time">00:46</span><span>把空白一格一格填满。</span></button>
+<button class="transcript-row" data-t="49.04" data-end="50.76"><span class="transcript-time">00:49</span><span>人们常把这种编造叫作幻觉。</span></button>
+<button class="transcript-row" data-t="50.76" data-end="53.58"><span class="transcript-time">00:50</span><span>单凭结果，你推不出它存心骗你。</span></button>
+<button class="transcript-row" data-t="54.93" data-end="56.95"><span class="transcript-time">00:54</span><span>二零二三年，有两位研究者，</span></button>
+<button class="transcript-row" data-t="56.95" data-end="60.05"><span class="transcript-time">00:56</span><span>请当时的两款模型写文献综述。</span></button>
+<button class="transcript-row" data-t="60.05" data-end="62.63"><span class="transcript-time">01:00</span><span>他们逐条核对了六百三十六条引用。</span></button>
+<button class="transcript-row" data-t="62.63" data-end="63.97"><span class="transcript-time">01:02</span><span>其中一款写出的引用里，</span></button>
+<button class="transcript-row" data-t="63.97" data-end="65.71"><span class="transcript-time">01:03</span><span>超过一半是编出来的。</span></button>
+<button class="transcript-row" data-t="65.71" data-end="68.25"><span class="transcript-time">01:05</span><span>另一款呢，比例降到了百分之十八。</span></button>
+<button class="transcript-row" data-t="68.25" data-end="69.85"><span class="transcript-time">01:08</span><span>这是那一次测试的成绩，</span></button>
+<button class="transcript-row" data-t="69.85" data-end="72.036"><span class="transcript-time">01:09</span><span>别拿它预测今天这条引文的真假。</span></button>
+<button class="transcript-row" data-t="73.35" data-end="75.25"><span class="transcript-time">01:13</span><span>报一个页码只要一秒，</span></button>
+<button class="transcript-row" data-t="75.25" data-end="78.37"><span class="transcript-time">01:15</span><span>你去找书，核对版本，翻到那一页，</span></button>
+<button class="transcript-row" data-t="78.37" data-end="81.27"><span class="transcript-time">01:18</span><span>发现对不上，还得查别的版本。</span></button>
+<button class="transcript-row" data-t="81.27" data-end="83.15"><span class="transcript-time">01:21</span><span>这就是布兰多里尼定律想说的，</span></button>
+<button class="transcript-row" data-t="83.15" data-end="86.93"><span class="transcript-time">01:23</span><span>拆穿一句胡扯，往往比编出来费劲得多。</span></button>
+<button class="transcript-row" data-t="86.93" data-end="89.03"><span class="transcript-time">01:26</span><span>有人把这个差距形容成十倍，</span></button>
+<button class="transcript-row" data-t="89.03" data-end="90.87"><span class="transcript-time">01:29</span><span>可别真拿秒表去乘十。</span></button>
+<button class="transcript-row" data-t="92.13" data-end="95.49"><span class="transcript-time">01:32</span><span>有个笑话，一条狗会下跳棋。</span></button>
+<button class="transcript-row" data-t="95.49" data-end="98.15"><span class="transcript-time">01:35</span><span>路人夸它是天才。主人说，</span></button>
+<button class="transcript-row" data-t="98.15" data-end="100.99"><span class="transcript-time">01:38</span><span>我们下三盘，我能赢两盘。</span></button>
+<button class="transcript-row" data-t="100.99" data-end="104.09"><span class="transcript-time">01:40</span><span>现在有款工具，演示时查对了一篇。</span></button>
+<button class="transcript-row" data-t="104.09" data-end="108.83"><span class="transcript-time">01:44</span><span>甲，可以放心用了。乙，还得再测。</span></button>
+<button class="transcript-row" data-t="108.83" data-end="112.726"><span class="transcript-time">01:48</span><span>你选哪个？停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="116.0" data-end="119.28"><span class="transcript-time">01:56</span><span>我选乙。会下棋，跟经常赢，</span></button>
+<button class="transcript-row" data-t="119.28" data-end="122.04"><span class="transcript-time">01:59</span><span>是两回事。宣传里只给你看一盘。</span></button>
+<button class="transcript-row" data-t="122.04" data-end="123.64"><span class="transcript-time">02:02</span><span>拿几篇你读过的文章，</span></button>
+<button class="transcript-row" data-t="123.64" data-end="125.54"><span class="transcript-time">02:03</span><span>再加一条你自己编的书名，</span></button>
+<button class="transcript-row" data-t="125.54" data-end="127.46"><span class="transcript-time">02:05</span><span>看它能不能找对真文献，</span></button>
+<button class="transcript-row" data-t="127.46" data-end="129.0"><span class="transcript-time">02:07</span><span>又能在查不到的时候，</span></button>
+<button class="transcript-row" data-t="129.0" data-end="131.278"><span class="transcript-time">02:09</span><span>老老实实地说，暂时没查到。</span></button>
+<button class="transcript-row" data-t="132.87" data-end="135.18"><span class="transcript-time">02:12</span><span>格式再像，也要翻到原文。</span></button>
+<button class="transcript-row" data-t="135.18" data-end="137.15"><span class="transcript-time">02:15</span><span>课后找一条夸张的宣传语，</span></button>
+<button class="transcript-row" data-t="137.15" data-end="140.33"><span class="transcript-time">02:17</span><span>把它改成能亲手验证的问题。</span></button>
+<button class="transcript-row" data-t="140.33" data-end="143.01"><span class="transcript-time">02:20</span><span>比如，十条里面能查对几条？</span></button>
+<button class="transcript-row" data-t="143.01" data-end="146.11"><span class="transcript-time">02:23</span><span>下一集，哪些事可以让它试，</span></button>
+<button class="transcript-row" data-t="146.11" data-end="148.07"><span class="transcript-time">02:26</span><span>哪些事，一次也赌不起？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://thebullshitmachines.com/lesson-2-the-nature-of-bullshit/index.html" target="_blank" rel="noopener noreferrer">华盛顿大学 · 第二课，说谎与胡扯、布兰多里尼定律 ↗</a></li>
+<li><a href="https://thebullshitmachines.com/lesson-15-artifical-intelligence-and-human-stupidity/index.html" target="_blank" rel="noopener noreferrer">华盛顿大学 · 第十五课，会下跳棋的狗 ↗</a></li>
+<li><a href="https://thebullshitmachines.com/lesson-16-the-first-step-fallacy/index.html" target="_blank" rel="noopener noreferrer">华盛顿大学 · 第十六课，从第一步能推断多少 ↗</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980/" target="_blank" rel="noopener noreferrer">Walters 与 Wilder（2023）· 对 636 条引文的核查，Scientific Reports ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="04.html">← 上一课 · 04</a><a class="btn btn-primary" href="06.html">下一课 · 06 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

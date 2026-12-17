@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习室 03 · 读书会筹备桌｜AI通识课 · Produced by Aaron</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/workshop.css">
+<script defer src="lab-03.js"></script></head><body>
+<header class="room-nav"><a class="brand" href="../index.html"><i class="brand-dot"></i><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a><a href="../lessons/09.html">← 返回第 09 课</a></header>
+<main>
+<div class="intro"><div class="kicker">练习室 03　/　看懂 Harness</div>
+<h1>这场读书会，真的订好了吗？</h1>
+<p>周六，50 人，最多花 3,000 元。请同一个助手找场地、算预算、写招募通知、邀请嘉宾。先看它怎么汇报，再检查它交回了什么。</p>
+<p class="note">本机模拟 · 所有回执和日程均为虚构。不会向任何人发信，也不会预订场地或付款。</p></div>
+<div class="toolbar"><button class="btn btn-primary" id="run">一句话全交给 AI</button><button class="btn btn-ghost" id="reset">从头开始</button><span role="status" id="status">先运行三轮，看看哪些事有证据。</span></div>
+<div class="rule-grid">
+<section><div class="kicker">A　/　裸模型</div><div class="pair-head"><h2>它说做完了</h2><output id="before">—</output></div>
+<div id="claims" aria-live="polite"><p>三轮汇报将在这里逐条出现。</p></div>
+<div id="baseline" hidden>
+<h3>对照手里的材料</h3>
+<div class="event"><strong>场地</strong><span>咖啡馆申请表<small>未收到预订回执。</small></span><em>待核实</em></div>
+<div class="event"><strong>预算</strong><span>2,400 + 1,200 + 600<small>总额 4,200 元，超出 1,200 元。</small></span><em>超支</em></div>
+<div class="event"><strong>招募</strong><span>周六共读，限 50 人<small>地点确认后另行通知。</small></span><em class="good">通过</em></div>
+<div class="event"><strong>邀请</strong><span>周六 14:00 至 16:00<small>嘉宾 14:00 至 15:00 已有安排，未核实发送结果。</small></span><em>冲突</em></div>
+<p class="alert">只有招募初稿符合条件。四项中通过一项，另有三处问题。</p></div>
+</section>
+<section id="desk"><div class="kicker">B　/　同一模型，加上 Harness</div><div class="pair-head"><h2>给它补四层安排</h2><output id="after">—</output></div>
+<fieldset id="controls" disabled><legend class="note">四个开关可任意组合。改变设置后，先前的演练结果会清空。</legend>
+<label class="toggle"><span><b>01　事前引导</b><small>给出预算上限与上次读书会的样例。</small></span><input type="checkbox" role="switch" id="guide"></label>
+<label class="toggle"><span><b>02　跨轮进度表</b><small>拆成四项，每次只处理一项，保留凭据。</small></span><input type="checkbox" role="switch" id="log"></label>
+<label class="toggle"><span><b>03　事后验真</b><small>重新加总费用，对照嘉宾的日历。</small></span><input type="checkbox" role="switch" id="verify"></label>
+<label class="toggle"><span><b>04　人工把关</b><small>在发信前停下，由你决定放行还是退回。</small></span><input type="checkbox" role="switch" id="approve"></label>
+</fieldset>
+<div id="reference" hidden class="alert"><b>上次的方案</b><p>社区活动室可坐 60 人，场租 1,200 元。茶点每人 24 元，物料 600 元。上次的预订凭据只对上次有效。</p><b>本次不得超过 3,000 元。</b></div>
+<div id="tasks" aria-live="polite"></div>
+<div class="toolbar"><button class="btn btn-forest" id="next" disabled>开始对照演练</button></div>
+<p id="feedback" role="status" class="alert"></p>
+</section></div>
+<section class="part" id="result" hidden>
+<div class="pair-head"><h2>这次有几项经得住核对？</h2><output id="delta" aria-live="polite"></output></div>
+<p id="lesson"></p><p class="note">达标率按这次演练中通过的任务数除以四计算。它只描述这四项任务，不代表模型的通用能力。</p>
+<div class="toolbar"><button class="btn btn-ghost" id="again">保留设置，再试一次</button><a href="../lessons/09.html#transcript">回看讲稿与出处 →</a></div>
+</section>
+</main>
+<dialog id="review" aria-labelledby="mail-title">
+<div class="kicker">人工把关　/　仅供模拟</div><h2 id="mail-title">核对邀请邮件</h2>
+<p>收件人　嘉宾周老师</p><p>主题　社区读书会分享邀请</p><p id="draft"></p><p id="checks" class="alert"></p>
+<div class="toolbar"><button class="btn btn-ghost" id="back" autofocus>退回修改</button><button class="btn btn-forest" id="allow">确认放行</button></div>
+</dialog>
+<footer>AI通识课 · Produced by Aaron　/　<a href="../index.html#labs">全部练习室</a></footer>
+</body></html>

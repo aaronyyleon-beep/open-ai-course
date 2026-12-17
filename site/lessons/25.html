@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 25 课 · 新 AI 工具每周冒出十几个，普通人怎么才不用追着焦虑？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="读书会刚好坐满三十把椅子，周六小厅有空吗？">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="25">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 04 · 工具搭建与 MCP / 第 25 课</div>
+ <h1 class="lesson-title">新 AI 工具每周冒出十几个，普通人怎么才不用追着焦虑？</h1>
+ <p class="lesson-subtitle">挑工具，先找缺的那块积木。　·　60fps　·　02:24</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-25.png" playsinline>
+ <source src="../videos/25.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/25.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/25.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="91.7">⚡ 练习 01:31</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="110.0">💡 揭晓 01:50</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">我正在筹备【活动】，卡在【具体一步】。按知识与记忆、对话与协作、外部连接、编排与分工、安全与验收，帮我盘点现有工具能做什么、缺什么。先问我最关键的一个问题，再给一个不增加新工具的做法。</div>
+ <p class="progress-note">五层是这堂课的整理方法。一个产品可能跨层，空白也未必需要补。用一个真实任务判断缺的能力是否重要。</p>
+ </section>
+ <section class="panel" id="lab"><h2>五层积木地图</h2><p>按实际用法给五个工具贴标签，每个可选多层。用简称即可，本页不保存。</p>
+<style>#map25 fieldset{min-width:0;margin:12px 0;padding:8px 0;border:0;border-bottom:1px solid var(--line)}#map25 label{font-size:15px;display:inline-flex;align-items:center;gap:5px;margin:4px 12px 6px 0;cursor:pointer}#map25 input[type=text]{width:100%;font:inherit;padding:8px;border:1px solid #928e84;border-radius:7px;background:inherit;margin:5px 0}#map25 input[type=checkbox]{width:18px;height:18px;accent-color:var(--forest)}#mapout{overflow-wrap:anywhere;margin-top:15px}#mapout p{padding:10px;border-left:5px solid var(--forest);margin-bottom:5px;background:var(--surface)}#mapout p.empty{border-left-color:var(--line)}</style>
+<form id="map25"><fieldset><legend>工具 01</legend><input type="text" maxlength="32" aria-label="工具 1" placeholder="例如场地资料库"><label><input type="checkbox" value="0"> 知识与记忆</label><label><input type="checkbox" value="1"> 对话与协作</label><label><input type="checkbox" value="2"> 外部连接</label><label><input type="checkbox" value="3"> 编排与分工</label><label><input type="checkbox" value="4"> 安全与验收</label></fieldset><fieldset><legend>工具 02</legend><input type="text" maxlength="32" aria-label="工具 2" placeholder="例如报名助手"><label><input type="checkbox" value="0"> 知识与记忆</label><label><input type="checkbox" value="1"> 对话与协作</label><label><input type="checkbox" value="2"> 外部连接</label><label><input type="checkbox" value="3"> 编排与分工</label><label><input type="checkbox" value="4"> 安全与验收</label></fieldset><fieldset><legend>工具 03</legend><input type="text" maxlength="32" aria-label="工具 3" placeholder="例如日历查询"><label><input type="checkbox" value="0"> 知识与记忆</label><label><input type="checkbox" value="1"> 对话与协作</label><label><input type="checkbox" value="2"> 外部连接</label><label><input type="checkbox" value="3"> 编排与分工</label><label><input type="checkbox" value="4"> 安全与验收</label></fieldset><fieldset><legend>工具 04</legend><input type="text" maxlength="32" aria-label="工具 4" placeholder="例如邀请函流程"><label><input type="checkbox" value="0"> 知识与记忆</label><label><input type="checkbox" value="1"> 对话与协作</label><label><input type="checkbox" value="2"> 外部连接</label><label><input type="checkbox" value="3"> 编排与分工</label><label><input type="checkbox" value="4"> 安全与验收</label></fieldset><fieldset><legend>工具 05</legend><input type="text" maxlength="32" aria-label="工具 5" placeholder="例如预约复核表"><label><input type="checkbox" value="0"> 知识与记忆</label><label><input type="checkbox" value="1"> 对话与协作</label><label><input type="checkbox" value="2"> 外部连接</label><label><input type="checkbox" value="3"> 编排与分工</label><label><input type="checkbox" value="4"> 安全与验收</label></fieldset>
+<button type="button" class="btn btn-forest" id="fill25">填入读书会示例</button> <button type="reset" class="btn btn-ghost">清空</button></form>
+<div id="mapout" aria-live="polite"></div><p id="advice25"></p>
+<script>(()=>{const form=document.querySelector('#map25'),fs=[...form.querySelectorAll('fieldset')],names=["知识与记忆","对话与协作","外部连接","编排与分工","安全与验收"],out=document.querySelector('#mapout');
+function update(){const rows=names.map(()=>[]);let ok=0;
+fs.forEach(f=>{let name=f.querySelector('input').value.trim(),chosen=f.querySelectorAll(':checked');if(!name||!chosen.length)return;ok++;for(let c of chosen)rows[+c.value].push(name)});
+out.replaceChildren();for(let i=4;i>=0;i--){let p=document.createElement('p');p.textContent='0'+(i+1)+' '+names[i]+'　'+(rows[i].join('、')||'空位');if(!rows[i].length)p.className='empty';out.append(p)}
+document.querySelector('#advice25').textContent='已归类 '+ok+' / 5。'+(ok===5?'挑一件卡住的事。空位会妨碍它吗？同层工具能否少用一个？':'给工具填名称，并勾选至少一层。')}
+form.oninput=update;form.onreset=()=>setTimeout(update,0);form.onsubmit=e=>e.preventDefault();document.querySelector('#fill25').onclick=()=>{fs.forEach((f,i)=>{let a=f.querySelector('input');a.value=a.placeholder.slice(2);f.querySelectorAll('[type=checkbox]').forEach((c,j)=>c.checked=(i===j||i===1&&j===0))});update()};update()})();</script></section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/25.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/25-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/25.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/25.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 55 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.53"><span class="transcript-time">00:00</span><span>同事又发来五个新工具。</span></button>
+<button class="transcript-row" data-t="2.53" data-end="4.35"><span class="transcript-time">00:02</span><span>都说能帮你办好读书会。</span></button>
+<button class="transcript-row" data-t="4.35" data-end="6.21"><span class="transcript-time">00:04</span><span>你挨个注册完，才发现，</span></button>
+<button class="transcript-row" data-t="6.21" data-end="9.23"><span class="transcript-time">00:06</span><span>最想解决的那个麻烦还在。</span></button>
+<button class="transcript-row" data-t="9.23" data-end="11.27"><span class="transcript-time">00:09</span><span>今天咱们换个挑法试试。</span></button>
+<button class="transcript-row" data-t="12.94" data-end="15.47"><span class="transcript-time">00:12</span><span>先想想，上次到底卡在哪儿？</span></button>
+<button class="transcript-row" data-t="15.47" data-end="17.9"><span class="transcript-time">00:15</span><span>是忘了场地最多能坐几个人，</span></button>
+<button class="transcript-row" data-t="17.9" data-end="19.81"><span class="transcript-time">00:17</span><span>还是辛辛苦苦拟好了邀请函，</span></button>
+<button class="transcript-row" data-t="19.81" data-end="22.42"><span class="transcript-time">00:19</span><span>却不知道周六哪间屋子空着？</span></button>
+<button class="transcript-row" data-t="22.42" data-end="25.42"><span class="transcript-time">00:22</span><span>拿一张纸，从下往上画五层积木。</span></button>
+<button class="transcript-row" data-t="25.42" data-end="26.96"><span class="transcript-time">00:25</span><span>这是咱们这堂课的分法。</span></button>
+<button class="transcript-row" data-t="26.96" data-end="28.54"><span class="transcript-time">00:26</span><span>一个工具能做几件事，</span></button>
+<button class="transcript-row" data-t="28.54" data-end="29.866"><span class="transcript-time">00:28</span><span>当然也可以占好几层。</span></button>
+<button class="transcript-row" data-t="31.32" data-end="33.36"><span class="transcript-time">00:31</span><span>第一层，知识和记忆。</span></button>
+<button class="transcript-row" data-t="33.36" data-end="35.24"><span class="transcript-time">00:33</span><span>把场地手册放进档案柜，</span></button>
+<button class="transcript-row" data-t="35.24" data-end="38.34"><span class="transcript-time">00:35</span><span>翻到小厅那页，最多坐三十人。</span></button>
+<button class="transcript-row" data-t="38.34" data-end="40.5"><span class="transcript-time">00:38</span><span>第二层，对话和协作。</span></button>
+<button class="transcript-row" data-t="40.5" data-end="43.38"><span class="transcript-time">00:40</span><span>你填了张报名表，写着二十八人。</span></button>
+<button class="transcript-row" data-t="43.38" data-end="46.06"><span class="transcript-time">00:43</span><span>助手追问，算上领读的两位了吗？</span></button>
+<button class="transcript-row" data-t="46.06" data-end="48.34"><span class="transcript-time">00:46</span><span>你补上一句，还没算呢。</span></button>
+<button class="transcript-row" data-t="48.34" data-end="50.38"><span class="transcript-time">00:48</span><span>这下，三十把椅子刚好坐满。</span></button>
+<button class="transcript-row" data-t="51.63" data-end="54.29"><span class="transcript-time">00:51</span><span>第三层，连到外面的工具。</span></button>
+<button class="transcript-row" data-t="54.29" data-end="57.35"><span class="transcript-time">00:54</span><span>手册里有座位数，可没有今天的空档。</span></button>
+<button class="transcript-row" data-t="57.35" data-end="60.05"><span class="transcript-time">00:57</span><span>得有条线，接到场地日历，</span></button>
+<button class="transcript-row" data-t="60.05" data-end="63.57"><span class="transcript-time">01:00</span><span>得到许可才能查。斯坦福讲助手做事时，</span></button>
+<button class="transcript-row" data-t="63.57" data-end="65.51"><span class="transcript-time">01:03</span><span>就拿日历这类连接举例。</span></button>
+<button class="transcript-row" data-t="65.51" data-end="67.93"><span class="transcript-time">01:05</span><span>有一种通用的接法，叫作</span></button>
+<button class="transcript-row" data-t="67.93" data-end="70.55"><span class="transcript-time">01:07</span><span>模型上下文协议。后面咱们专门拆。</span></button>
+<button class="transcript-row" data-t="71.75" data-end="75.03"><span class="transcript-time">01:11</span><span>第四层，怎么分工。先查空档，</span></button>
+<button class="transcript-row" data-t="75.03" data-end="77.25"><span class="transcript-time">01:15</span><span>再写邀请函。要是满了，</span></button>
+<button class="transcript-row" data-t="77.25" data-end="79.81"><span class="transcript-time">01:17</span><span>就停下来，问你要不要换时间。</span></button>
+<button class="transcript-row" data-t="79.81" data-end="82.27"><span class="transcript-time">01:19</span><span>第五层，安全和验收。</span></button>
+<button class="transcript-row" data-t="82.27" data-end="85.17"><span class="transcript-time">01:22</span><span>只给查空档的权限，别让它改预约。</span></button>
+<button class="transcript-row" data-t="85.17" data-end="87.37"><span class="transcript-time">01:25</span><span>你自己打开场地日历再核一次。</span></button>
+<button class="transcript-row" data-t="87.37" data-end="89.11"><span class="transcript-time">01:27</span><span>看到空档和订到房间，</span></button>
+<button class="transcript-row" data-t="89.11" data-end="90.764"><span class="transcript-time">01:29</span><span>那可是完全不同的两回事。</span></button>
+<button class="transcript-row" data-t="92.13" data-end="94.35"><span class="transcript-time">01:32</span><span>来挑工具。你手里已经有了</span></button>
+<button class="transcript-row" data-t="94.35" data-end="96.09"><span class="transcript-time">01:34</span><span>一份写得很好的邀请函，</span></button>
+<button class="transcript-row" data-t="96.09" data-end="98.4"><span class="transcript-time">01:36</span><span>唯独查不到小厅星期六有没有空。</span></button>
+<button class="transcript-row" data-t="98.4" data-end="100.75"><span class="transcript-time">01:38</span><span>甲，多送你十套文案模板。</span></button>
+<button class="transcript-row" data-t="100.75" data-end="104.17"><span class="transcript-time">01:40</span><span>乙，经授权，能读场地日历。</span></button>
+<button class="transcript-row" data-t="104.17" data-end="106.75"><span class="transcript-time">01:44</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="110.0" data-end="113.08"><span class="transcript-time">01:50</span><span>我选乙。你缺的是第三层的连接。</span></button>
+<button class="transcript-row" data-t="113.08" data-end="115.4"><span class="transcript-time">01:53</span><span>模板再多也查不到实时空档。</span></button>
+<button class="transcript-row" data-t="115.4" data-end="117.7"><span class="transcript-time">01:55</span><span>不过，读得到也得看清楚，</span></button>
+<button class="transcript-row" data-t="117.7" data-end="119.3"><span class="transcript-time">01:57</span><span>它接的是小厅的日历，</span></button>
+<button class="transcript-row" data-t="119.3" data-end="120.94"><span class="transcript-time">01:59</span><span>还是你自己家里的日历？</span></button>
+<button class="transcript-row" data-t="120.94" data-end="122.94"><span class="transcript-time">02:00</span><span>假如场地方只接受电话查询，</span></button>
+<button class="transcript-row" data-t="122.94" data-end="125.278"><span class="transcript-time">02:02</span><span>打个电话，可能比学个新工具还快。</span></button>
+<button class="transcript-row" data-t="126.87" data-end="129.53"><span class="transcript-time">02:06</span><span>挑工具，先找缺的那块积木。</span></button>
+<button class="transcript-row" data-t="129.53" data-end="131.27"><span class="transcript-time">02:09</span><span>去本课的五层积木地图，</span></button>
+<button class="transcript-row" data-t="131.27" data-end="132.99"><span class="transcript-time">02:11</span><span>贴上你最常用的五个工具，</span></button>
+<button class="transcript-row" data-t="132.99" data-end="135.93"><span class="transcript-time">02:12</span><span>找找哪一层挤满了，哪一层还空着。</span></button>
+<button class="transcript-row" data-t="135.93" data-end="138.67"><span class="transcript-time">02:15</span><span>下一课，同样是接插件，</span></button>
+<button class="transcript-row" data-t="138.67" data-end="140.31"><span class="transcript-time">02:18</span><span>怎么有的越接越糊涂？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/05-agents/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 助手怎样通过连接操作日历 ↗</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">MCP · 连接外部数据与工具的开放标准 ↗</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic · 检索、工具与任务编排 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="24.html">← 上一课 · 24</a><a class="btn btn-primary" href="26.html">下一课 · 26 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

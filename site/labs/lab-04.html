@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习室 04 · 挑资料，验结果｜AI通识课 · Produced by Aaron</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/workshop.css">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px 24px;border-block:1px solid var(--rule);margin:22px 0 28px}
+.tabs a{display:block;font-size:16px;border-bottom:3px solid transparent;padding:13px 0;color:var(--ink-muted)}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--accent)}
+h1 span{display:inline-block}h1{font-size:clamp(30px,5vw,52px);margin:22px 0 0;line-height:1.28}
+h2{margin:8px 0 10px}
+input[type=checkbox],input[type=radio]{flex:none;width:20px;height:20px}
+input[type=range]{width:100%;margin:16px 0}
+fieldset{padding:0;margin:0}
+.entry{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--rule);padding:14px 0;cursor:pointer}
+.entry:has(:checked) b{color:var(--forest)}
+.entry input{align-self:flex-start;margin-top:3px}
+.entry .drag{margin-left:auto;color:var(--ink-muted)}
+.entry:has(:not(:checked)[type=checkbox]) b{color:var(--ink-muted);font-weight:400}
+.entry.dragging{background:var(--surface)}
+.drop{padding:15px 10px;text-align:center;border:2px dashed var(--rule);color:var(--ink-muted);border-radius:10px}
+.drop.over{border-color:var(--forest);background:var(--forest-soft)}
+#meter{position:relative;height:15px;border-radius:9px;background:linear-gradient(to right,#bc553e 0 50%,#d3a439 50% 80%,var(--forest) 80%)}
+#needle{width:7px;height:36px;position:absolute;top:-10px;transform:translateX(-50%);border:2px solid var(--canvas);background:var(--ink);transition:left .2s}
+.plot-labels{margin:10px 0 24px;font-size:14px;color:var(--ink-muted)}
+#reply,#itinerary,.quote{font-size:clamp(20px,2.1vw,26px);line-height:1.7;font-weight:700;overflow-wrap:anywhere}
+[data-page]{scroll-margin-top:230px}
+.checklist{border-top:1px solid var(--rule);margin:20px 0 0}
+select,textarea,input[type=text]{border:1px solid #bdb6a9;border-radius:7px;background:var(--surface-elevated);color:var(--ink);padding:10px;max-width:100%}
+textarea,input[type=text]{width:100%;display:block;margin-top:8px;resize:vertical}
+.test{padding-block:20px;border-bottom:1px solid var(--rule)}
+.test label{display:block}
+.test select{font-size:15px}
+.legend{font-size:16px;color:var(--ink-muted)}
+svg{max-width:100%;display:block;margin:auto}
+fieldset legend{font-weight:700;margin-bottom:12px}
+#ruling p{overflow-wrap:anywhere}
+#deck span{overflow-wrap:anywhere}
+#helpCopy{min-height:240px}
+@media(min-width:751px){.watch{position:sticky;top:20px;align-self:start}}
+@media(max-width:750px){.tabs{gap:4px 16px}.tabs a{padding:8px 0}.drop,.drag{display:none}.pair-head output{font-size:27px}
+#desk .watch,#kyoto .watch{order:-1}
+#desk .watch h3,#kyoto .watch h3{margin-top:12px}
+#deck .entry{padding:10px 0}
+}
+</style>
+<script defer src="lab-04.js"></script></head>
+<body>
+<header class="room-nav"><a class="brand" href="../index.html"><i class="brand-dot"></i><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a><a href="../lessons/10.html" id="return">← 返回第 10 课</a></header>
+<main>
+<p class="kicker" style="margin-top:32px">练习室 04　/　看懂 Harness</p>
+<h1><span>给助手挑资料，</span><span>给答案打分</span></h1>
+<p class="note">本机演练，答案和评分按公开的练习规则变化。所有订单、票券和答卷均为虚构，输入内容只保留在当前页面。</p>
+<nav class="tabs" aria-label="练习选择"><a href="#desk">01　整理桌面</a><a href="#kyoto">02　京都排雷</a><a href="#card">03　五题验收卡</a><a href="#judge">04　当裁判</a><a href="#odds">05　试几次才稳</a></nav>
+<section id="desk" data-page>
+<h2>回一封询价邮件</h2>
+<p>客户问「白釉杯今天一只多少钱，包邮吗？」请给助手留下必要的材料，回复不超过两句。</p>
+<div class="rule-grid">
+<section>
+<div class="pair-head"><h3>办公桌上</h3><output id="count"></output></div>
+<p class="note">取消勾选可移走材料，重新勾选就能放回。电脑上也可以拖到下方收纳区。</p>
+<div id="deck"></div><div class="drop" id="tray">把暂时用不到的材料拖到这里</div>
+<div class="toolbar"><button id="clutter" class="btn btn-ghost">全部放回</button><a href="#kyoto">去京都排雷 →</a></div>
+</section>
+<section class="watch"><div class="pair-head"><h3>注意力清晰度</h3><output id="clarity"></output></div>
+<div id="meter" role="meter" aria-label="教学模拟清晰度" aria-valuemin="0" aria-valuemax="100"><i id="needle"></i></div>
+<div class="plot-labels"><span>混杂</span><span>待整理</span><span>清晰</span></div>
+<h3>模拟回信</h3><p aria-live="polite" id="reply"></p><p class="alert" id="hint"></p>
+<details><summary>清晰度怎么计算？</summary><p>本题按目标 20 分、三条规则 24 分、目录 14 分、现价表 36 分相加。旧规矩扣 16 分，旧价表扣 26 分，跑题记录扣 14 分，本题用不到的范文扣 6 分，最低为零。80 分起进入绿色区。分数是教学模拟，无法用来判断真实模型的注意力。</p></details>
+</section></div></section>
+<section id="kyoto" data-page hidden>
+<h2>京都五日游，哪篇资料带偏了路线？</h2>
+<p>两位长辈明确希望少爬坡，每天只逛一个片区。给他们推荐路线和交通票。三次切换内，找出一篇同时带来两处错误的资料，保留其余四篇。</p>
+<p class="note">以下为架空案例。票名与日期专为练习设计，请勿用作出行依据。</p>
+<div class="rule-grid">
+<section><div class="pair-head"><h3>个人资料库</h3><output id="moves">0 / 3</output></div><div id="library"></div>
+<div class="toolbar"><button class="btn btn-ghost" id="newTrip">重新排查</button><a href="#card">制作验收卡 →</a></div></section>
+<section class="watch"><h3>助手的模拟建议</h3><p id="itinerary" aria-live="polite"></p><p class="alert" id="tripResult"></p>
+<div id="blind" hidden><h3>再试一次，先隐去作者</h3>
+<p>同一份方案安排第一天爬山，第二天换乘四次。比较两种问法。</p>
+<div class="toolbar"><button class="btn btn-ghost" id="praise">我的得意路线，夸夸它</button><button class="btn btn-forest" id="blindAsk">隐去作者，请挑刺</button></div><p id="blindReply" aria-live="polite"></p><p class="note">要隐藏的是可能影响判断的偏好，出行者明确提出的要求仍应保留。</p></div>
+</section></div></section>
+<section id="card" data-page hidden>
+<h2>先约好什么算过关</h2><p>选一个场景，改写五道题。三道题检查应该做到的事，另两道检查哪些事不能越界。</p>
+<label for="scenario">选择场景　</label><select id="scenario"><option>周报润色</option><option>客户与家长沟通</option><option>资料核查</option></select>
+<div class="rule-grid"><section><div id="questions"></div></section>
+<section class="watch"><h3>我的五题验收卡</h3><p id="balance" class="alert" role="status"></p><div id="preview"></div>
+<div class="toolbar"><button class="btn btn-forest" id="copyCard">复制 Markdown 验收卡</button><button class="btn btn-ghost" id="restore">恢复本组样题</button></div>
+<p id="copyNotice" role="status"></p><textarea readonly hidden id="helpCopy" aria-label="验收卡 Markdown 原文"></textarea>
+<a href="#judge" id="toJudge">开始给答案打分 →</a></section></div></section>
+<section id="judge" data-page hidden>
+<h2>这份答案能交出去吗？</h2>
+<p>先判四份样卷，再给模拟裁判定标准。它会带着这套标准去判十份没见过的答卷。这里使用统一题库，便于重复比较。</p>
+<div class="rule-grid"><section id="samples"></section>
+<section class="watch">
+<h3>我的评分准则</h3><p>选中后才检查这一项。每次更改都会清空旧成绩。</p>
+<fieldset id="criteria"><legend class="note">可多选</legend></fieldset>
+<p class="note">先按答卷特征和选中的准则判断。未勾选准则时，相同特征沿用你的样卷判定，其余默认放行。文字理由供自己复盘。</p>
+<div class="toolbar"><button class="btn btn-forest" id="reveal">送入 10 题隐藏考场</button><button class="btn btn-ghost" id="restart">重判</button></div>
+<p class="alert" id="judgeTip" role="status"></p></section></div>
+<section id="ruling" class="part" hidden><div class="pair-head"><h2>平衡准确率</h2><output id="score"></output></div>
+<p id="scoreText"></p><p id="edge" class="alert"></p><div id="graded"></div>
+<div class="toolbar"><a href="#odds">看看多试几次的差别 →</a></div></section></section>
+<section id="odds" data-page hidden>
+<h2>三次中一次，和三次都对</h2>
+<p>假设每次独立尝试，单次成功率固定。找灵感时，一次满意就有收获。连续交付时，每一次都得过关。</p>
+<div class="rule-grid"><section>
+<div class="pair-head"><label for="rate">单次成功率</label><output id="percent"></output></div>
+<input type="range" id="rate" min="0" max="100" value="75">
+<div class="pair-head"><label for="runs">尝试次数</label><output id="times"></output></div>
+<input type="range" id="runs" min="1" max="10" value="3">
+<button class="btn btn-ghost" id="oddsReset">回到 75% 和 3 次</button>
+<p class="note">现实中多次回答可能重复同一错误。这里的独立假设只用于练习，不保证实际成功率。</p></section>
+<section><div class="pair-head"><strong>至少一次成功 · pass@k</strong><output id="some"></output></div>
+<div class="pair-head"><strong>每次都成功 · pass^k</strong><output id="all"></output></div>
+<svg id="chart" viewBox="0 0 500 285" role="img" aria-label="两种成功率随尝试次数的变化"></svg>
+<p id="oddsNote" class="note" aria-live="polite"></p></section></div></section>
+<details><summary>练习依据</summary><p>借鉴 Stanford CS193T 的<a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/3-managing-sources/">资料筛选练习</a>与<a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/7-evals/">裁判校准练习</a>。另见 Anthropic 关于<a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">上下文管理</a>和<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">多次评测</a>的说明。</p></details>
+</main>
+<footer>AI通识课 · Produced by Aaron　/　<a href="../index.html#labs">全部练习室</a></footer>
+</body></html>

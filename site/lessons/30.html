@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 30 课 · 什么时候用固定工作流，什么时候才真需要“自主智能体”？｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="从帮忙写一段报名理由，到跨五个网站挑讲座，哪一步开始需要临场判断？">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="30">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 04 · 工具搭建与 MCP / 第 30 课</div>
+ <h1 class="lesson-title">什么时候用固定工作流，什么时候才真需要“自主智能体”？</h1>
+ <p class="lesson-subtitle">先看谁在决定下一步。　·　60fps　·　02:26</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-30.png" playsinline>
+ <source src="../videos/30.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/30.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/30.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="88.5">⚡ 练习 01:28</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="107.8">💡 揭晓 01:47</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">我有三件事【任务一、二、三】。按从简单到复杂的顺序判断。先试一次对话加资料，再判断能否提前画清所有步骤和条件分支。若要根据现场反馈选路，列出能看到的真实证据、预算上限、停止条件和哪些动作必须由我确认。无法满足就拆小任务。只做分析。</div>
+ <p class="progress-note">四个判断是本课根据实际案例整理的练习。自动执行的步数和界面复杂度不能用来判定自主程度。</p>
+ </section>
+ <section id="lab" class="panel"><div class="panel-head"><div><h2>练习室 07 · 选型台</h2><p>做完下面三道选择，去试试跨五站筛选讲座。比较有无停止条件时的结果。</p></div></div>
+<a class="btn btn-forest" href="../labs/lab-07.html?from=30#blocks">试跑任务 →</a><h3 style="margin-top:22px">给三件烦心事选做法</h3><p>每次回答一个问题。改变前面的判断会自动清空后续选择。任务不用填写真实姓名。</p>
+<style>#path30 fieldset{border:0;border-top:1px solid var(--line);padding:14px 0;min-width:0}#path30 label{display:block;margin:10px 0}#path30 input,#path30 select{width:100%;min-width:0;padding:10px;border:1px solid #99948b;border-radius:6px;background:var(--canvas);font:inherit;margin-top:6px}#path30 output{color:var(--forest);font-weight:700;display:block;overflow-wrap:anywhere}</style>
+<form id="path30"><fieldset><label>任务 01<input maxlength="42" value="润色报名理由"></label><div></div><output aria-live="polite"></output></fieldset><fieldset><label>任务 02<input maxlength="42" value="每周筛同格式通知"></label><div></div><output aria-live="polite"></output></fieldset><fieldset><label>任务 03<input maxlength="42" value="跨五个网站找讲座"></label><div></div><output aria-live="polite"></output></fieldset><button type="reset" class="btn btn-ghost">重新判断</button></form>
+<script>(()=>{const qs=['给够材料，一次对话够用吗？','步骤和分支都能提前画好吗？','能查看真实反馈并限制操作范围吗？','愿意承担额外成本，并能设下停止条件、保留人工审批吗？'],f=document.querySelector('#path30');
+for(const row of f.querySelectorAll('fieldset')){
+const box=row.querySelector('div'),name=row.querySelector('input'),out=row.querySelector('output');
+function step(i=0){
+while(box.children.length>i)box.lastChild.remove();
+let q=document.createElement('label'),s=document.createElement('select');q.textContent=qs[i];s.add(new Option('请选择',''));s.add(new Option('是','yes'));s.add(new Option('否','no'));q.append(s);box.append(q);out.textContent='';
+s.onchange=()=>{while(box.children.length>i+1)box.lastChild.remove();out.textContent='';if(!s.value)return;let y=s.value==='yes';
+if(i<2&&!y||i===2&&y){step(i+1);return}
+out.textContent=(name.value.trim()||'当前任务')+' → '+(!y?'先拆小，关键判断交给人。':['一次对话加资料。','按固定流程执行。','','小范围试用自主助手，检查反馈，提交前停下。'][i])}}
+name.oninput=()=>step();f.addEventListener('reset',()=>step());step()
+}f.onsubmit=e=>e.preventDefault()})();</script></section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/30.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/30-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/30.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/30.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 52 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.51"><span class="transcript-time">00:00</span><span>帮我报一场周末讲座。</span></button>
+<button class="transcript-row" data-t="2.51" data-end="5.45"><span class="transcript-time">00:02</span><span>这句话交给助手，你想让它做到哪儿？</span></button>
+<button class="transcript-row" data-t="5.45" data-end="8.33"><span class="transcript-time">00:05</span><span>改一段报名理由，还是翻遍五个网站，</span></button>
+<button class="transcript-row" data-t="8.33" data-end="9.99"><span class="transcript-time">00:08</span><span>找出一场你能赶上的活动？</span></button>
+<button class="transcript-row" data-t="11.54" data-end="13.4"><span class="transcript-time">00:11</span><span>咱们先试最省事的办法。</span></button>
+<button class="transcript-row" data-t="13.4" data-end="16.58"><span class="transcript-time">00:13</span><span>假如讲座选好了，报名页只差一段，</span></button>
+<button class="transcript-row" data-t="16.58" data-end="18.96"><span class="transcript-time">00:16</span><span>为什么想来？把活动介绍，</span></button>
+<button class="transcript-row" data-t="18.96" data-end="22.06"><span class="transcript-time">00:18</span><span>你自己的理由，还有字数限制给它。</span></button>
+<button class="transcript-row" data-t="22.06" data-end="24.06"><span class="transcript-time">00:22</span><span>让它在一百字里把话理顺。</span></button>
+<button class="transcript-row" data-t="24.06" data-end="26.38"><span class="transcript-time">00:24</span><span>你读一遍，能用就到此为止。</span></button>
+<button class="transcript-row" data-t="26.38" data-end="29.3"><span class="transcript-time">00:26</span><span>一次对话，足够解决眼前这一步。</span></button>
+<button class="transcript-row" data-t="30.72" data-end="32.98"><span class="transcript-time">00:30</span><span>可要是每周都得筛一遍活动呢？</span></button>
+<button class="transcript-row" data-t="32.98" data-end="35.14"><span class="transcript-time">00:32</span><span>五份通知，格式一样。</span></button>
+<button class="transcript-row" data-t="35.14" data-end="37.88"><span class="transcript-time">00:35</span><span>先摘出时间地点，再对照你的日历，</span></button>
+<button class="transcript-row" data-t="37.88" data-end="40.32"><span class="transcript-time">00:37</span><span>最后把没撞时间的排成一张表。</span></button>
+<button class="transcript-row" data-t="40.32" data-end="42.06"><span class="transcript-time">00:40</span><span>缺地点的单独列出来。</span></button>
+<button class="transcript-row" data-t="42.06" data-end="44.06"><span class="transcript-time">00:42</span><span>连这条岔路都能提前画好，</span></button>
+<button class="transcript-row" data-t="44.06" data-end="47.74"><span class="transcript-time">00:44</span><span>就适合用固定工作流。谁定的路线？你。</span></button>
+<button class="transcript-row" data-t="48.83" data-end="50.15"><span class="transcript-time">00:48</span><span>斯坦福有份作业提到，</span></button>
+<button class="transcript-row" data-t="50.15" data-end="52.65"><span class="transcript-time">00:50</span><span>可以请助手跨网站找活动。</span></button>
+<button class="transcript-row" data-t="52.65" data-end="55.13"><span class="transcript-time">00:52</span><span>这回，五个网站各长各的。</span></button>
+<button class="transcript-row" data-t="55.13" data-end="57.55"><span class="transcript-time">00:55</span><span>点进去才发现，第一场改期，</span></button>
+<button class="transcript-row" data-t="57.55" data-end="60.55"><span class="transcript-time">00:57</span><span>第二场只剩候补。要不要查分会场，</span></button>
+<button class="transcript-row" data-t="60.55" data-end="61.99"><span class="transcript-time">01:00</span><span>还是先找一场替代的？</span></button>
+<button class="transcript-row" data-t="61.99" data-end="63.89"><span class="transcript-time">01:01</span><span>如果得看网页实际回了什么，</span></button>
+<button class="transcript-row" data-t="63.89" data-end="65.95"><span class="transcript-time">01:03</span><span>再由助手决定下一步往哪走，</span></button>
+<button class="transcript-row" data-t="65.95" data-end="67.81"><span class="transcript-time">01:05</span><span>这才有理由考虑自主智能体。</span></button>
+<button class="transcript-row" data-t="69.05" data-end="71.51"><span class="transcript-time">01:09</span><span>挑之前，再问自己两个问题。</span></button>
+<button class="transcript-row" data-t="71.51" data-end="75.23"><span class="transcript-time">01:11</span><span>第一，能看见它每一步查到了什么吗？</span></button>
+<button class="transcript-row" data-t="75.23" data-end="77.61"><span class="transcript-time">01:15</span><span>有的平台把过程藏得很深，</span></button>
+<button class="transcript-row" data-t="77.61" data-end="79.59"><span class="transcript-time">01:17</span><span>连日期抄错在哪儿都找不到。</span></button>
+<button class="transcript-row" data-t="79.59" data-end="82.23"><span class="transcript-time">01:19</span><span>第二，能接受多花的时间和费用，</span></button>
+<button class="transcript-row" data-t="82.23" data-end="84.33"><span class="transcript-time">01:22</span><span>还能随时叫停吗？哪条做不到，</span></button>
+<button class="transcript-row" data-t="84.33" data-end="87.524"><span class="transcript-time">01:24</span><span>就把活拆小，难选的部分自己来。</span></button>
+<button class="transcript-row" data-t="88.93" data-end="91.95"><span class="transcript-time">01:28</span><span>来做个判断。助手能自动跑完十步，</span></button>
+<button class="transcript-row" data-t="91.95" data-end="94.83"><span class="transcript-time">01:31</span><span>遇到名额已满，就按你事先写好的规则，</span></button>
+<button class="transcript-row" data-t="94.83" data-end="96.79"><span class="transcript-time">01:34</span><span>把活动放进候补清单。</span></button>
+<button class="transcript-row" data-t="96.79" data-end="99.35"><span class="transcript-time">01:36</span><span>甲，这属于固定工作流。</span></button>
+<button class="transcript-row" data-t="99.35" data-end="102.13"><span class="transcript-time">01:39</span><span>乙，这属于自主智能体。</span></button>
+<button class="transcript-row" data-t="102.13" data-end="104.52"><span class="transcript-time">01:42</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="107.8" data-end="110.56"><span class="transcript-time">01:47</span><span>选甲。十步也是你排好的，</span></button>
+<button class="transcript-row" data-t="110.56" data-end="112.68"><span class="transcript-time">01:50</span><span>连满员以后怎么办都定了。</span></button>
+<button class="transcript-row" data-t="112.68" data-end="115.76"><span class="transcript-time">01:52</span><span>反过来，要让助手自己找路，</span></button>
+<button class="transcript-row" data-t="115.76" data-end="119.64"><span class="transcript-time">01:55</span><span>就把边界写清。只看指定的五个网站，</span></button>
+<button class="transcript-row" data-t="119.64" data-end="122.9"><span class="transcript-time">01:59</span><span>找满三场就停，查完五站也停。</span></button>
+<button class="transcript-row" data-t="122.9" data-end="125.66"><span class="transcript-time">02:02</span><span>只交草稿，提交报名之前，</span></button>
+<button class="transcript-row" data-t="125.66" data-end="127.174"><span class="transcript-time">02:05</span><span>一定要等你亲自确认。</span></button>
+<button class="transcript-row" data-t="128.77" data-end="130.73"><span class="transcript-time">02:08</span><span>先看谁在决定下一步。</span></button>
+<button class="transcript-row" data-t="130.73" data-end="134.13"><span class="transcript-time">02:10</span><span>拿三件烦心事，走一遍本课的选择题，</span></button>
+<button class="transcript-row" data-t="134.13" data-end="137.07"><span class="transcript-time">02:14</span><span>挑出一件用一次对话就能解决的。</span></button>
+<button class="transcript-row" data-t="137.07" data-end="139.73"><span class="transcript-time">02:17</span><span>下一课，任务得分给好几个人，</span></button>
+<button class="transcript-row" data-t="139.73" data-end="141.21"><span class="transcript-time">02:19</span><span>怎么把他们排成一支队伍？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic · 固定流程、自主执行、反馈与停止条件 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/assignments/5b-browser-agents/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 浏览器作业中的活动筛选与填表复核 ↗</a></li>
+<li><a href="https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/lectures/05-agents/" target="_blank" rel="noopener noreferrer">Stanford CS193T · 工具与行动 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="29.html">← 上一课 · 29</a><a class="btn btn-primary" href="31.html">下一课 · 31 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

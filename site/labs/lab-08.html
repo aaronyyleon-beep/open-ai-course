@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习室 08 · 安全与人机边界｜AI通识课 · Produced by Aaron</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/workshop.css">
+<style>[hidden]{display:none!important}
+nav{display:flex;flex-wrap:wrap;gap:16px;margin:26px 0;border-block:1px solid var(--rule)}
+nav a{padding:10px 0;border-bottom:4px solid transparent}nav a[aria-current]{border-color:var(--accent);color:var(--ink)}
+main{overflow-wrap:anywhere;padding-bottom:60px}label{display:block;margin:14px 0}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;margin-right:7px}
+select,input[type=text],input[type=range]{display:block;width:100%;max-width:100%;margin-top:6px;padding:9px;border-radius:5px;background:var(--canvas);border:1px solid #aaa291;color:var(--ink)}
+select{white-space:normal}input[type=range]{padding:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:24px 0}.split>*{min-width:0}
+.paper{padding:clamp(14px,3vw,32px);background:var(--surface);border-top:4px solid var(--forest);align-self:start}
+.paper h3{margin-top:0;font-size:22px}output{display:block;white-space:pre-line;font-weight:700;color:var(--forest)}
+#clue p{padding-top:10px;border-top:1px solid #cdc5b7}.warning{color:var(--rust);font-weight:700}
+#round{margin:16px 0 10px;font-variant-numeric:tabular-nums}progress{width:100%;accent-color:var(--forest);height:8px}
+fieldset{min-width:0;border:0;border-top:1px solid var(--rule);margin-top:22px}legend{font-weight:800;padding-right:16px}
+canvas{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--canvas)}
+#plan label{font-size:15px;font-weight:700}#plan input{font-weight:400}
+@media(min-width:801px){.preview{position:sticky;top:12px;align-self:start}}@media(max-width:800px){.split{grid-template-columns:1fr;gap:18px}.intro{margin-top:24px}.toolbar{gap:10px}}
+</style></head><body>
+<header class="room-nav"><a class="brand" href="../index.html"><i class="brand-dot"></i><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a><a id="return" href="../index.html#labs">← 返回练习室目录</a></header>
+<main><div class="intro"><div class="kicker">LAB 08　/　安全与人机边界</div><h1>什么交给助手，什么留给自己？</h1><p>先检查工具的权限，再划出自己的练习时间，最后把分工写进一页蓝图。所有操作都在当前页模拟。只用虚构资料，刷新前记得下载。</p></div>
+<nav><a href="#guard">01　抓内鬼</a><a href="#pact">02　边界公约</a><a href="#people">03　亲自开口</a><a href="#plan">04　工作台蓝图</a></nav>
+<section id="guard"><h2>五次安全判断</h2>
+<p>看模拟请求，决定下一步怎么做。每关首次答对得一分。答错或超时可订正，直到过关。计时从每次点「开始」起算，切换页签后仍计时。</p>
+<div class="toolbar"><button class="btn btn-forest" id="timed">开始 · 每关 45 秒</button><button class="btn btn-ghost" id="free">不限时练习</button><button class="btn btn-ghost" id="reset">重新开始</button></div>
+<div class="spread" id="round"><strong id="step">待开始</strong><b id="clock"></b></div><progress max="5" value="0" aria-label="通过关数"></progress>
+<div class="split" id="game" hidden><div class="paper" id="clue"></div><div><div id="choices"></div><output id="reason" aria-live="polite"></output><button id="next" hidden class="btn btn-forest">下一关</button></div></div>
+<output id="award" aria-live="polite"></output><button class="btn btn-ghost" id="score" hidden>下载护盾和易错点</button>
+<fieldset id="audit"><legend>60 秒 · 旧工具体检</legend></fieldset><output id="auditNote"></output><button class="btn btn-ghost" id="auditSave">下载待查清单</button></section>
+<section id="pact" hidden><h2>我的不可委托区</h2><p>选两项你想保留的能力，再给自己设一个能观察到的警报。每周回看一次。</p>
+<div class="split"><div><fieldset id="zones"><legend>保留两项</legend></fieldset><label>防钝化警报<select id="alarm"><option value="">选择一条约定</option><option>每周独写一篇复盘，写不下去就加练</option><option>每周自己查两份原文，讲不出差异就重读</option><option>每周独解一道旧题，卡住就复练</option><option>每次重要谈话前，先亲口说出自己的感受</option></select></label><output id="quota" aria-live="polite"></output></div>
+<div><canvas width="1280" height="820" id="card" aria-label="边界公约卡预览"></canvas><div class="toolbar"><button id="saveCard" class="btn btn-forest">保存公约卡 PNG</button><button id="clearCard" class="btn btn-ghost">重选</button></div></div></div></section>
+<section id="people" hidden><h2>回顾上周的三次沟通</h2><p>用事情的类别代替姓名与原话。每件事分成两步，看看哪些可以节省时间，哪些需要自己承担。</p><div id="talks"></div><div class="toolbar"><button id="saveTalk" class="btn btn-forest">导出分工单</button><button id="clearTalk" class="btn btn-ghost">清空重填</button></div><output id="talkNote"></output></section>
+<section id="plan" hidden><h2>一页纸个人 AI 工作台</h2><p>以读书会为例。每项最多 30 个字，改成自己的方案。先写预期，再在页外做五次测试，回来标记真实结果。「未测」也会保留在蓝图上。评分由自己填写。</p>
+<div class="split"><div id="inputs"></div><div class="preview"><canvas id="sheet" width="1800" height="2546" aria-label="工作台蓝图实时预览"></canvas><output id="planNote" aria-live="polite"></output><div class="toolbar"><button class="btn btn-forest" id="savePlan">导出一页 PNG</button><button class="btn btn-ghost" id="txtPlan">下载文本</button><button class="btn btn-ghost" id="empty">清空重填</button><button class="btn btn-ghost" id="example">恢复示例</button></div></div></div></section>
+</main><script src="lab-08.js"></script></body></html>

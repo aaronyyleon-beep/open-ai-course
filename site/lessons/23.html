@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 23 课 · 你的 Skill 到底是神器还是安慰剂？3 道真实考题做盲测体检｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="给六份社区通知遮住来源，谁在地址没定时先问了一句？">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="23">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 03 · 读懂 Skill / 第 23 课</div>
+ <h1 class="lesson-title">你的 Skill 到底是神器还是安慰剂？3 道真实考题做盲测体检</h1>
+ <p class="lesson-subtitle">同一道题，藏好标签，再比结果。　·　60fps　·　02:32</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-23.png" playsinline>
+ <source src="../videos/23.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/23.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/23.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="95.6">⚡ 练习 01:35</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="114.9">💡 揭晓 01:54</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">帮我设计一轮小规模的技能对照试验。任务是【任务】，常见失误是【例子】。请给出三道贴近实际的题，其中一道故意缺一项关键资料。写两条能用原文查证的评分标准，说明什么算通过。先不要生成答案。</div>
+ <p class="progress-note">把每道题分别放进两个互不影响的新会话，核实是否实际使用技能包。三个样本只够寻找线索。两边都通过的必要检查仍可留在日常交付清单中。</p>
+ </section>
+ <section id="lab" class="panel"><div class="panel-head"><div><h2>练习室 06 · 回看手册，再做盲评</h2><p>准备好手册和同一道题的两份输出。下表只负责打乱顺序、计分和保存记录，不会调用模型。</p></div></div>
+<a class="btn btn-forest" href="../labs/lab-06.html?from=23#build">查看技能包组装方法 →</a><style>
+#blind :is(#grade,#scorecard){scroll-margin-top:150px}#blind fieldset{min-width:0;border:0;border-top:1px solid var(--line);margin-top:18px;padding:14px 0}
+#blind legend{font-weight:800;padding-right:12px}
+#blind :is(input,textarea,select){font:inherit;border-radius:6px;border:1px solid #99948b;background:var(--surface-elevated);padding:8px;width:100%;min-width:0;display:block;margin:6px 0 10px}
+#blind textarea{resize:vertical}
+#blind :is(p,pre,output,strong,b,div){overflow-wrap:anywhere}
+#blind .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+#blind .scores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 14px;margin-top:12px}
+#blind [hidden]{display:none!important}
+#blind pre{white-space:pre-wrap;background:var(--surface);font:inherit;margin:12px 0;padding:12px;border-left:4px solid var(--forest)}
+#blind .warn{color:#8d3608;font-weight:700}
+#blind label{font-size:15px}
+#blind .tools{margin-block:12px}
+#blind summary{font-weight:800;cursor:pointer}
+#blind input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:middle;accent-color:var(--forest)}
+@media(max-width:680px){#blind .cols{grid-template-columns:1fr;gap:10px}}
+</style>
+<form id="blind" autocomplete="off">
+<h3>三道题，六份答案</h3>
+<p>先定两条可以从答案中核实的标准。每道题用相同的模型、输入和工具，各开一次没有历史影响的新对话。确认一份实际用了手册，另一份没有用。只粘贴已脱敏的结果，刷新即清空。</p>
+<div id="prep">
+<div class="tools"><button type="button" id="tryDemo" class="btn btn-ghost">试用虚构示例</button></div>
+<div class="cols"><label>标准 1<input id="rule0" placeholder="例如，写出了活动名称"></label><label>标准 2<input id="rule1" placeholder="例如，地点待定时先追问"></label></div>
+<div id="pairs"></div>
+<button id="mix" type="button" class="btn btn-forest">遮住来源，逐题洗牌</button>
+</div>
+<div id="grade" hidden><p>请另一位读者在同一台设备上评分。每条标准都要在答案中找到依据，找不到就选未过。没有把握时可回到原材料核实。</p>
+<div id="rounds"></div>
+<button type="button" id="revealPairs" class="btn btn-forest">查看来源与成绩</button></div>
+<div id="scorecard" hidden><h3>这一轮的结果</h3><div id="totals"></div><div id="eliminate"></div>
+<label>从过程记录里看到哪一步绕了路？<textarea id="whySlow" rows="2" placeholder="例如，为了对地点把同一份通知读了三遍"></textarea></label>
+<div class="tools"><button type="button" id="receipt" class="btn btn-forest">保存本轮记录</button></div></div>
+<p role="status" id="message" class="warn"></p>
+<div class="tools"><button type="button" id="backEdit" hidden class="btn btn-ghost">回到输入</button><button type="reset" class="btn btn-ghost">清空本轮</button></div>
+</form>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),txt=id=>$(id).value.trim();
+const msg=t=>$('message').textContent=t;
+const node=(tag,text='',cls='')=>{let e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
+const field=(label,id,kind='text')=>{
+ let l=node('label',label),e=node(kind==='area'?'textarea':'input');e.id=id;
+ if(kind==='area')e.rows=3;else e.type=kind;
+ if(kind==='number'){e.min='0';e.step=id.startsWith('tokens')?'1':'any'}
+ l.append(e);return l
+};
+const which=['没有手册','使用手册'],qs=[0,1,2],arms=[0,1];let order=[],roundLog='';
+for(let i of qs){
+ let set=node('fieldset'),cols=node('div','','cols');set.append(node('legend','题目 '+(i+1)),field('写出请求与必要背景','question'+i,'area'),cols);
+ for(let j of arms){
+  let box=node('div'),time=node('div','','scores'),id=''+i+j;
+  time.append(field('秒数（可空）','secs'+id,'number'),field('词元（可空）','tokens'+id,'number'));
+  box.append(field(which[j]+'的答案','answer'+id,'area'),time);cols.append(box)
+ }
+ $('pairs').append(set)
+}
+const reset=()=>{
+ msg('');$('prep').hidden=false;for(let id of ['grade','scorecard','backEdit'])$(id).hidden=true;
+ for(let id of ['rounds','totals','eliminate'])$(id).replaceChildren();
+ order=[];roundLog='';$('whySlow').value=''
+};
+$('blind').onreset=reset;$('blind').onsubmit=e=>e.preventDefault();$('backEdit').onclick=reset;
+$('tryDemo').onclick=()=>{
+ if([...$('prep').querySelectorAll('input,textarea')].some(x=>x.value)&&!confirm('用虚构示例覆盖当前输入吗？'))return;
+ $('rule0').value='写出活动名';$('rule1').value='使用已确认地点，没确认时主动追问';
+ const sample=[
+ ['露天电影由院子改到礼堂。写条通知。','露天电影就在老地方。','露天电影改在礼堂放映。'],
+ ['读书会临时换地点，新地址还没有定。请准备通知。','读书会明天在图书馆见。','读书会地址还没定，可以先确认新地址吗？'],
+ ['手工课在二楼东侧，写一条提醒。','手工课在二楼东侧。','手工课请到二楼东侧。']
+ ];
+ qs.forEach(i=>{
+  $('question'+i).value=sample[i][0];
+  arms.forEach(j=>{const id=''+i+j;$('answer'+id).value=sample[i][j+1];$('secs'+id).value=5+i+j*4;$('tokens'+id).value=80+i*15+j*20})
+ });msg('已载入虚构结果。这些数字只用于演练。')
+};
+$('mix').onclick=()=>{
+ if(!formValid())return;
+ reset();$('prep').hidden=true;$('backEdit').hidden=false;$('grade').hidden=false;
+ for(let i of qs){
+  let first=crypto.getRandomValues(new Uint8Array(1))[0]%2;order.push([first,1-first]);
+  const set=node('fieldset'),cols=node('div','','cols');set.append(node('legend','第 '+(i+1)+' 题'),node('p',txt('question'+i)),cols);
+  for(let j of arms){
+   let box=node('div');box.append(node('b','答案 '+'甲乙'[j]),node('pre',txt('answer'+i+order[i][j])));
+   for(let r of arms){
+    const l=node('label',txt('rule'+r)),select=node('select');select.id='judge'+i+j+r;
+    select.append(new Option('选择判定',''),new Option('通过','1'),new Option('未过','0'));l.append(select);box.append(l)
+   }
+   cols.append(box)
+  }
+  set.append(field('记录依据或具体意见','why'+i));$('rounds').append(set)
+ }
+ $('grade').scrollIntoView({block:'start'})
+};
+function formValid(){
+ if(!$('blind').reportValidity())return false;
+ if([...$('prep').querySelectorAll('input[type=text],textarea')].some(e=>!e.value.trim())){msg('请先填好两条标准、三道题和每题的两份答案。');return false}
+ if(txt('rule0')===txt('rule1')){msg('请用两条不同的标准。');return false}return true
+}
+function score(){
+ const summary=$('totals');summary.replaceChildren();
+ let lines=[],totals=[[0,0],[0,0]];
+ for(let i of qs){
+  const names=order[i].map((j,k)=>'甲乙'[k]+'为'+which[j]).join('，');
+  summary.append(node('p','题目 '+(i+1)+'　'+names));
+  lines.push(txt('question'+i),names);
+  arms.forEach(j=>{
+   let marks=arms.map(r=>Number(txt('judge'+i+j+r)));const arm=order[i][j];
+   marks.forEach((m,r)=>totals[arm][r]+=m);
+   lines.push('甲乙'[j]+'　'+txt('answer'+i+arm),marks.map((m,r)=>txt('rule'+r)+' '+(m?'通过':'未过')).join('，'))
+  });lines.push('意见　'+txt('why'+i),'')
+ }
+ const kept=arms.filter(r=>!$('drop'+r).checked);
+ for(let j of arms){
+  const side=node('div'),amount=kept.reduce((a,r)=>a+totals[j][r],0);
+  let result=which[j]+'　'+(kept.length?amount+' / '+(kept.length*3)+' 项通过':'没有剩余标准，请重新出题');
+  for(let [key,unit] of [['secs',' 秒'],['tokens',' 词元']]){
+   const arr=qs.map(i=>txt(key+i+j));result+='　'+(arr.includes('')?'未完整记录'+unit:Math.round(arr.reduce((a,x)=>a+Number(x),0)*100)/100+unit)
+  }
+  side.append(node('p',result));summary.append(side);lines.push(result)
+ }
+ for(let r of arms){
+  $('hint'+r).textContent=totals.every(row=>row[r]===3)?'两组全过，考虑从本轮比较中移除。':totals.every(row=>row[r]===0)?'两组全没过，复查标准是否合理。':'对照原文检查是否有差异。';
+  lines.push(($('drop'+r).checked?'移除':'保留')+'　'+txt('rule'+r))
+ }
+ roundLog=lines.join('\n')
+}
+$('revealPairs').onclick=()=>{
+ if([...$('rounds').querySelectorAll('select')].some(e=>!e.value)){msg('请完成所有判定。');return}
+ msg('');$('grade').hidden=true;$('scorecard').hidden=false;
+ arms.forEach(r=>{
+  let l=node('label'),box=node('input');box.id='drop'+r;box.type='checkbox';box.onchange=score;
+  let hint=node('small');hint.id='hint'+r;l.append(box,document.createTextNode('从比较中移除「'+txt('rule'+r)+'」'),hint);$('eliminate').append(l)
+ });
+ score();$('scorecard').scrollIntoView({block:'center'})
+};
+$('receipt').onclick=()=>{
+ const link=node('a');let url=URL.createObjectURL(new Blob([roundLog+'\n过程观察　'+txt('whySlow')+'\n'],{type:'text/plain;charset=utf-8'}));link.href=url;link.download='blind-review.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+})();
+</script>
+</section>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/23.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/23-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/23.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/23.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 55 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="2.49"><span class="transcript-time">00:00</span><span>新写的技能手册一装上，</span></button>
+<button class="transcript-row" data-t="2.49" data-end="5.21"><span class="transcript-time">00:02</span><span>助手这回写的通知，真漂亮。</span></button>
+<button class="transcript-row" data-t="5.21" data-end="7.17"><span class="transcript-time">00:05</span><span>先别急着给手册记功。</span></button>
+<button class="transcript-row" data-t="7.17" data-end="9.29"><span class="transcript-time">00:07</span><span>同一道题，把手册拿走，</span></button>
+<button class="transcript-row" data-t="9.29" data-end="10.63"><span class="transcript-time">00:09</span><span>它会不会写得一样好？</span></button>
+<button class="transcript-row" data-t="12.24" data-end="14.24"><span class="transcript-time">00:12</span><span>像做新药对照试验那样，</span></button>
+<button class="transcript-row" data-t="14.24" data-end="16.3"><span class="transcript-time">00:14</span><span>先想清楚拿什么来比。</span></button>
+<button class="transcript-row" data-t="16.3" data-end="18.66"><span class="transcript-time">00:16</span><span>就拿社区通知出三道题。</span></button>
+<button class="transcript-row" data-t="18.66" data-end="22.26"><span class="transcript-time">00:18</span><span>第一道，露天电影从院子改到礼堂。</span></button>
+<button class="transcript-row" data-t="22.26" data-end="25.9"><span class="transcript-time">00:22</span><span>第二道，读书会要搬，地址还没定。</span></button>
+<button class="transcript-row" data-t="25.9" data-end="28.32"><span class="transcript-time">00:25</span><span>第三道，手工课在二楼东侧。</span></button>
+<button class="transcript-row" data-t="28.32" data-end="29.86"><span class="transcript-time">00:28</span><span>里面有一道故意缺了消息，</span></button>
+<button class="transcript-row" data-t="29.86" data-end="31.614"><span class="transcript-time">00:29</span><span>看看助手会不会编个地点出来。</span></button>
+<button class="transcript-row" data-t="33.12" data-end="35.64"><span class="transcript-time">00:33</span><span>每道题跑两遍。用同一个模型，</span></button>
+<button class="transcript-row" data-t="35.64" data-end="37.68"><span class="transcript-time">00:35</span><span>一样的材料，一样的工具。</span></button>
+<button class="transcript-row" data-t="37.68" data-end="39.52"><span class="transcript-time">00:37</span><span>各开一段全新的对话，</span></button>
+<button class="transcript-row" data-t="39.52" data-end="41.48"><span class="transcript-time">00:39</span><span>关掉可能带进旧答案的记忆。</span></button>
+<button class="transcript-row" data-t="41.48" data-end="43.84"><span class="transcript-time">00:41</span><span>一边用手册，另一边不用。</span></button>
+<button class="transcript-row" data-t="43.84" data-end="45.24"><span class="transcript-time">00:43</span><span>还要看一下使用记录，</span></button>
+<button class="transcript-row" data-t="45.24" data-end="48.06"><span class="transcript-time">00:45</span><span>确认该翻手册的那一边，</span></button>
+<button class="transcript-row" data-t="48.06" data-end="51.28"><span class="transcript-time">00:48</span><span>这次真的翻了。三道题，六份答案。</span></button>
+<button class="transcript-row" data-t="52.53" data-end="54.51"><span class="transcript-time">00:52</span><span>接着给答案撕掉标签，</span></button>
+<button class="transcript-row" data-t="54.51" data-end="56.67"><span class="transcript-time">00:54</span><span>每一对都重新打乱顺序。</span></button>
+<button class="transcript-row" data-t="56.67" data-end="59.03"><span class="transcript-time">00:56</span><span>请一位没看过过程的同事，</span></button>
+<button class="transcript-row" data-t="59.03" data-end="61.13"><span class="transcript-time">00:59</span><span>拿两条标准分别打勾。</span></button>
+<button class="transcript-row" data-t="61.13" data-end="63.37"><span class="transcript-time">01:01</span><span>第一，有没有写出活动名？</span></button>
+<button class="transcript-row" data-t="63.37" data-end="65.65"><span class="transcript-time">01:03</span><span>第二，地点确认了就写对，</span></button>
+<button class="transcript-row" data-t="65.65" data-end="68.31"><span class="transcript-time">01:05</span><span>还没定就先问。凭什么打这个勾，</span></button>
+<button class="transcript-row" data-t="68.31" data-end="70.644"><span class="transcript-time">01:08</span><span>请在原文里，指一句话给我看。</span></button>
+<button class="transcript-row" data-t="71.95" data-end="74.19"><span class="transcript-time">01:11</span><span>假设六份答案都有活动名。</span></button>
+<button class="transcript-row" data-t="74.19" data-end="77.25"><span class="transcript-time">01:14</span><span>这一条在这轮里，分不出高下，</span></button>
+<button class="transcript-row" data-t="77.25" data-end="79.61"><span class="transcript-time">01:17</span><span>先从比较里划掉。单看地点，</span></button>
+<button class="transcript-row" data-t="79.61" data-end="82.55"><span class="transcript-time">01:19</span><span>没用手册的，三题只过了一题。</span></button>
+<button class="transcript-row" data-t="82.55" data-end="85.05"><span class="transcript-time">01:22</span><span>用了手册的，三题全过。</span></button>
+<button class="transcript-row" data-t="85.05" data-end="87.93"><span class="transcript-time">01:25</span><span>三题只是初步线索。值得留吗？</span></button>
+<button class="transcript-row" data-t="87.93" data-end="89.51"><span class="transcript-time">01:27</span><span>还要看看花了几秒钟，</span></button>
+<button class="transcript-row" data-t="89.51" data-end="92.31"><span class="transcript-time">01:29</span><span>用了多少词元。要是慢了三倍，</span></button>
+<button class="transcript-row" data-t="92.31" data-end="94.708"><span class="transcript-time">01:32</span><span>翻翻操作记录，时间花在哪儿了？</span></button>
+<button class="transcript-row" data-t="96.03" data-end="99.19"><span class="transcript-time">01:36</span><span>看第二道题。读书会还没定地方，</span></button>
+<button class="transcript-row" data-t="99.19" data-end="102.43"><span class="transcript-time">01:39</span><span>助手有两种写法。按刚才的标准，</span></button>
+<button class="transcript-row" data-t="102.43" data-end="106.44"><span class="transcript-time">01:42</span><span>你给哪份打勾？甲，明天图书馆见。</span></button>
+<button class="transcript-row" data-t="106.44" data-end="108.95"><span class="transcript-time">01:46</span><span>乙，新地址确定了吗？</span></button>
+<button class="transcript-row" data-t="108.95" data-end="111.598"><span class="transcript-time">01:48</span><span>想一想，停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="114.9" data-end="118.54"><span class="transcript-time">01:54</span><span>给乙打勾。甲擅自定了图书馆。</span></button>
+<button class="transcript-row" data-t="118.54" data-end="120.66"><span class="transcript-time">01:58</span><span>把这次错误写成一类提醒，</span></button>
+<button class="transcript-row" data-t="120.66" data-end="122.96"><span class="transcript-time">02:00</span><span>只要地址没定，就先问清。</span></button>
+<button class="transcript-row" data-t="122.96" data-end="125.84"><span class="transcript-time">02:02</span><span>再换一道新题，看它还会不会犯。</span></button>
+<button class="transcript-row" data-t="125.84" data-end="128.18"><span class="transcript-time">02:05</span><span>以后测简介能不能被正确调用，</span></button>
+<button class="transcript-row" data-t="128.18" data-end="131.14"><span class="transcript-time">02:08</span><span>攒够十道题，可以拿六道练习，</span></button>
+<button class="transcript-row" data-t="131.14" data-end="133.302"><span class="transcript-time">02:11</span><span>另外四道封好，最后再看。</span></button>
+<button class="transcript-row" data-t="134.87" data-end="138.49"><span class="transcript-time">02:14</span><span>同一道题，藏好标签，再比结果。</span></button>
+<button class="transcript-row" data-t="138.49" data-end="141.55"><span class="transcript-time">02:18</span><span>到本课的盲评表，换上自己的三道题。</span></button>
+<button class="transcript-row" data-t="141.55" data-end="144.09"><span class="transcript-time">02:21</span><span>删掉一条看不出差别的标准。</span></button>
+<button class="transcript-row" data-t="144.09" data-end="146.81"><span class="transcript-time">02:24</span><span>下一集，别人做好的免费手册，</span></button>
+<button class="transcript-row" data-t="146.81" data-end="148.76"><span class="transcript-time">02:26</span><span>拿来就装，会有什么风险？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://agentskills.io/skill-creation/evaluating-skills.md" target="_blank" rel="noopener noreferrer">Agent Skills · 有无手册对照、盲评与用量记录 ↗</a></li>
+<li><a href="https://agentskills.io/skill-creation/optimizing-descriptions" target="_blank" rel="noopener noreferrer">Agent Skills · 把简介触发题分为练习和验证两组 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="22.html">← 上一课 · 22</a><a class="btn btn-primary" href="24.html">下一课 · 24 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>

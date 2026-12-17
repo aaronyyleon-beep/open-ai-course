@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习室 07 · 接线与分工｜AI通识课 · Produced by Aaron</title>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/workshop.css">
+<style>
+nav{display:flex;flex-wrap:wrap;gap:16px;margin:26px 0;border-block:1px solid var(--rule)}
+nav a{padding:10px 0;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--accent);color:var(--ink)}
+h2,h3,button,output,legend,strong{overflow-wrap:anywhere}
+button,select,input{color:inherit}
+button.pick,select,input[type=text],input[type=number]{border:1px solid #aaa291;padding:10px 12px;background:var(--canvas);border-radius:6px;max-width:100%;white-space:normal}
+input[type=text],select,input[type=number]{display:block;width:100%;margin:6px 0 14px}
+button.pick[aria-pressed=true]{background:var(--forest);color:var(--canvas);border-color:var(--forest)}
+input[type=checkbox]:not([role=switch]){width:19px;height:19px;margin-right:6px;vertical-align:middle}
+fieldset label,dialog label{display:block;margin:12px 0}
+section{scroll-margin-top:20px}
+#rig{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:52px;margin-top:22px}
+.cable{display:grid;grid-template-columns:32% 26% 42%;align-items:center;margin:20px 0;font-size:clamp(14px,2vw,18px);font-weight:700}
+.cable b{background:var(--surface);padding:14px 6px;text-align:center}
+.cable.on b{background:var(--forest-soft);color:var(--forest)}
+.cable i{border-top:3px dashed #a6a092;position:relative}
+.cable.on i{border-top:4px solid var(--forest)}
+.cable.on i:after{content:'';width:13px;height:13px;border-radius:50%;background:var(--accent);position:absolute;top:-8px;left:92%;animation:pass .6s ease-out}
+@keyframes pass{from{left:0}}
+#radar{width:min(325px,100%);margin:auto;display:block}
+#notes,#log,#route{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+#log:empty,#notes:empty{display:none}
+#log,#notes{border-left:4px solid var(--forest);padding:14px 20px;background:var(--surface)}
+#switches{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+#drop{border:2px dashed #9f9584;min-height:65px;padding:14px;overflow-wrap:anywhere}
+#route{font-weight:700;min-height:58px;color:var(--forest)}
+#result{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+#result b{font-size:clamp(22px,3vw,29px);display:block}
+#loop{height:7px;background:var(--surface);margin:8px 0}
+#bar{display:block;height:7px;width:0;background:var(--forest);transition:width .3s}
+#bar.fail{background:var(--accent)}
+@media(max-width:740px){#rig{display:block}.cable button.pick{padding:10px 4px}nav{gap:12px}nav a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header class="room-nav"><a class="brand" href="../index.html"><i class="brand-dot"></i><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a><a id="return" href="../index.html#labs">← 返回练习室目录</a></header>
+<main>
+<div class="intro"><div class="kicker">LAB 07　/　工具搭建与 MCP</div><h1>先接好线，再分好工</h1><p>给助手接上服务，试做一次巴塞罗那旅行计划，最后挑一种合适的分工。全程离线模拟，没有账户连接、付款或真实预订。刷新页面会清空记录。</p></div>
+<nav><a href="#wire">01　接线台</a><a href="#trip">02　旅行演练</a><a href="#blocks">03　选型台</a></nav>
+<section id="wire">
+<h2>一台主机，几条专线？</h2><p>点右侧的三个服务。每接通一个，左侧的聊天主机就会点亮一位专属联络员。再点可断开。</p>
+<div id="rig"><div>
+<div class="pair-head"><b>聊天主机 Host</b><output id="count" aria-live="polite">0 / 3</output><b>服务端 Server</b></div>
+<div id="lines"></div>
+<p id="wireStatus" class="alert"></p>
+<details open><summary>画自己的三条线</summary><p>每条线写一个软件简称和一件事。只做纸面规划，请勿填入账户资料。</p><div id="custom"></div></details>
+<button id="map" class="btn btn-forest">生成我的接线图</button>
+<p id="mapmsg" role="status"></p></div>
+<div><h3>日历服务在哪里运行？</h3>
+<label class="toggle"><input id="local" type="checkbox" role="switch"><b id="mode">远程运行</b></label>
+<svg id="radar" viewBox="0 0 340 254" role="img" aria-label="日历服务可能接触的三类信息，文字解读在下方">
+<g fill="none" stroke="#c2bbaa" stroke-width="1.6"><path d="M170 36L303 210H37ZM170 94L236.5 181H103.5ZM170 36V152L303 210M170 152L37 210"/></g>
+<polygon id="reach" stroke="#1f6e5c" stroke-width="3" fill="#1f6e5c" fill-opacity=".17"/>
+<g text-anchor="middle" font-size="16" fill="#141413"><text x="170" y="23">本机文件</text><text x="69" y="238">环境变量</text><text x="271" y="238">日历数据</text></g></svg>
+<p id="scope" aria-live="polite"></p><small>图形只说明可能接触的范围。实际范围取决于权限、隔离方式和传出的资料。连上云端仍要核实提供方与授权。</small></div></div>
+<p id="notes"></p><button class="btn btn-ghost" id="getmap" disabled>保存接线图</button></section>
+<section id="trip" hidden><h2>巴塞罗那，两个人，七晚</h2>
+<p>以下均为虚构。为看清分工，这里改用航班、酒店、天气三项服务。金额以美元计。</p>
+<div class="rule-grid"><section>
+<h3>1　你选模板 · Prompts</h3>
+<button class="btn btn-forest" id="travel">/ 安排巴塞罗那之旅</button>
+<fieldset id="request" disabled>
+<label>行程<select id="date"><option>纽约 → 巴塞罗那 · 6 月 15–22 日</option><option>纽约 → 巴塞罗那 · 6 月 22–29 日</option></select></label>
+<label>两人机酒预算（美元）<input type="number" id="budget" min="1" max="99999" value="3000"></label>
+<h3>2　应用附上只读资料 · Resources</h3>
+<label><input id="dates" type="checkbox">六月日历，15–22 日有空</label>
+<label><input id="prefs" type="checkbox">旅行偏好，海边与建筑</label>
+<label><input id="old" type="checkbox">往年行程，已去过老城（可选）</label>
+<button id="search" class="btn btn-forest">请助手查方案</button></fieldset></section>
+<section><h3>3　模型选择工具 · Tools</h3><p id="log" role="status"></p>
+<h3>4　服务端中途征询 · Elicitation</h3>
+<button id="book" class="btn btn-ghost" disabled>核对模拟订单</button>
+<p id="receipt" role="status"></p><div id="pay" hidden><b>银行登录应该在哪里完成？</b><div class="toolbar"><button class="pick" id="chat">聊天框内直接填</button><button id="safe" class="pick">URL 模式，核实后去银行官网</button></div></div>
+<p id="red" role="alert"></p><div class="toolbar"><button id="diagram" class="btn btn-forest" disabled>保存动态图解笔记</button><button class="btn btn-ghost" id="restart">重来</button></div></section></div>
+<dialog id="form" aria-labelledby="question"><h2 id="question">确认偏好 · Form 模式</h2>
+<p>航班和酒店合计 3,000 美元。这里只填写普通偏好，确认后仍需另外授权。</p>
+<label>座位<select id="seat"><option>靠窗</option><option>靠走道</option></select></label>
+<label>房型<select id="bed"><option>双床</option><option>大床</option></select></label>
+<label><input id="insurance" type="checkbox">加保险（150 美元）</label>
+<p id="sum" aria-live="polite"></p><div class="toolbar"><button class="btn btn-forest" id="agree">确认模拟方案</button><button class="btn btn-ghost" id="cancel">取消</button></div></dialog></section>
+<section id="blocks" hidden><div class="pair-head"><h2>把任务交给谁？</h2><output id="wins">0 / 6</output></div>
+<p>先看一次对话加资料能否完成，再看步骤能否事先列清。需要临场决策时，先检查能否获得反馈、限定范围、接受成本并随时叫停。</p>
+<div class="rule-grid"><section>
+<div class="kicker" id="ticket"></div><h3 id="task"></h3><p id="detail"></p>
+<label for="path">选一种做法</label><select id="path"></select>
+<h3>把保护措施拖到下方，或直接点选</h3><div id="switches"></div><div id="drop">尚未添加</div>
+<div class="toolbar"><button id="run" class="btn btn-forest">模拟试跑</button><button id="next" class="btn btn-ghost">换一题</button></div></section>
+<section><h3>试跑记录</h3>
+<div id="route" role="status">选择做法，观察任务走过哪几步。</div><div id="loop"><i id="bar"></i></div><div id="result"></div>
+<p id="feedback" role="status"></p>
+<small>准确率、耗时、花费、风险都是教学设定，用来比较方案。它们不代表真实产品性能或报价。</small>
+<div class="toolbar"><button class="btn btn-forest" id="card" disabled>下载个人选型速查卡</button><button id="shuffle" class="btn btn-ghost">重新发牌</button></div></section></div>
+<details><summary>六种模式和两个常用变体</summary><p>串联按顺序加工。路由先分类再派单。并行可以让不同人分片检查，也能让多人独立答同一题后投票。总控分包根据发现随时拆出子任务。生成评审循环依照标准多轮修改。自主智能体根据环境反馈再决定下一步。简单任务还可以只做一次对话。</p></details>
+</section>
+<footer><a href="../index.html#labs">练习室目录</a>　·　参考 <a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP 架构</a>、<a href="https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation">中途征询</a>、<a href="https://www.anthropic.com/research/building-effective-agents">工作流</a></footer>
+</main><script src="lab-07.js"></script></body></html>

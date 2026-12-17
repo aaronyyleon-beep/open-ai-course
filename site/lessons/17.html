@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 17 课 · 每次新对话都要把规矩重说一遍？一集看懂 Skill 到底是什么｜AI通识课 · Produced by Aaron</title>
+  <meta name="description" content="蛋糕店的临时交代、墙上店规、岗位手册、读卡器和流水线，分别解决什么问题？">
+  <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/lesson.js" defer></script>
+</head>
+<body data-ep="17">
+<header id="site-header" class="site-header"><div class="header-inner">
+ <a href="../index.html" class="brand"><span class="brand-dot"></span><span>AI通识课 <span class="brand-credit">· Produced by Aaron</span></span></a>
+ <nav class="nav-links"><a href="../index.html#curriculum">← 学习路线</a><a href="#lab">练习室</a><a href="#hands-on">动手试试</a><a href="#transcript">讲稿与来源</a></nav>
+</div></header>
+<main class="lesson-wrap">
+ <div class="breadcrumb"><a href="../index.html#curriculum">学习路线</a> / 阶段 03 · 读懂 Skill / 第 17 课</div>
+ <h1 class="lesson-title">每次新对话都要把规矩重说一遍？一集看懂 Skill 到底是什么</h1>
+ <p class="lesson-subtitle">反复教的活儿，写成岗位手册。　·　60fps　·　02:37</p>
+ <div class="player-shell"><video id="lesson-video" controls preload="metadata" poster="../assets/poster-17.png" playsinline>
+ <source src="../videos/17.mp4" type="video/mp4">
+ <track kind="subtitles" src="../assets/17.vtt" srclang="zh" label="简体中文">
+ <a download href="../videos/17.mp4">下载视频</a></video></div>
+ <div class="controls-bar"><div class="controls-group">
+ <select id="speed-select" class="speed-select" aria-label="播放速度">
+ <option value="0.75" >0.75×</option><option value="1" selected>1×</option><option value="1.25" >1.25×</option><option value="1.5" >1.5×</option><option value="2" >2×</option>
+ </select>
+ <button id="btn-replay-line" class="btn btn-ghost btn-sm">↺ 重听这句</button>
+ <button id="btn-jump-practice" class="btn btn-ghost btn-sm" data-t="100.7">⚡ 练习 01:40</button> <button id="btn-jump-reveal" class="btn btn-ghost btn-sm" data-t="121.5">💡 揭晓 02:01</button></div>
+ <button id="btn-mark-done" class="btn btn-forest btn-sm">✓ 标记已学完</button></div>
+ <p id="notice" role="status" class="progress-note"></p>
+ <section id="hands-on" class="panel">
+ <div class="panel-head"><h2>动手试试</h2><button class="btn btn-ghost btn-sm" id="copy">复制提示词</button></div>
+ <div id="prompt" class="prompt-box">我这周已经四次教助手做【同一类任务】。下面是两次真实交代和一份改过的结果。请区分一次性要求、通用规则、可复用的任务经验、需要连接的外部资料和固定流转步骤。哪部分适合整理成技能包？写出触发条件、操作步骤、容易漏掉的事，以及完成后怎样验证。没有说清的权限和资料单列出来。</div>
+ <p class="progress-note">用删去人名和联系方式的示例试一遍。技能包描述做法，读取外部资料仍要在具体工具中确认连接和权限。</p>
+ </section>
+ <section class="panel" id="lab">
+<div class="panel-head"><div><h2>一件反复交代的事，缺的是什么？</h2><p>想一件本周已经教了四遍的事。按需要勾选，可以同时选几项。下面的对照表会帮你找到第一步。</p></div></div>
+<form id="match">
+<label for="job">这周我反复教助手做</label>
+<input id="job" maxlength="100" placeholder="例如，整理定制蛋糕订单" style="display:block;font:inherit;padding:10px;width:100%;margin:8px 0 20px;border:1px solid var(--ink-muted);border-radius:6px">
+<label class="round"><input type="checkbox"> <span><b>Prompt　单次提示词</b><small>微信语音　只把今天这封回信写短。</small></span></label>
+<label class="round"><input type="checkbox"> <span><b>System Prompt　系统提示词</b><small>墙上店规　不同任务都遵守的通用要求。</small></span></label>
+<label class="round"><input type="checkbox"> <span><b>Skill　技能包</b><small>岗位手册　接定制单才查的流程、范例和错单。</small></span></label>
+<label class="round"><input type="checkbox"> <span><b>MCP　模型上下文协议</b><small>读卡器　需要连接库存系统，权限另行确认。</small></span></label>
+<label class="round"><input type="checkbox"> <span><b>Workflow　工作流</b><small>流水线　按约定顺序收单、汇总、存档。</small></span></label>
+<div class="tools"><button type="reset" class="btn btn-ghost btn-sm">清空重选</button></div>
+</form>
+<div id="result" role="status" class="prompt-box" style="overflow-wrap:anywhere;margin-top:16px"></div>
+<p class="progress-note">这里只给整理建议，不会改动你的助手设置。支持开放格式的客户端仍可能有不同的工具和权限。</p>
+</section>
+<style>
+#match label.round{display:grid;grid-template-columns:22px minmax(0,1fr);gap:13px;cursor:pointer}
+#match input[type=checkbox]{width:20px;height:20px;accent-color:var(--forest)}
+#match label b{font-size:16px}#match label small{display:block;color:var(--ink-muted);font-size:15px;line-height:1.6;margin-top:4px}
+</style>
+<script>
+(()=>{
+ const task=document.getElementById('job'),form=document.getElementById('match'),boxes=Array.from(form.querySelectorAll('[type=checkbox]')),out=document.getElementById('result')
+ const next=[
+  '单次提示词　把只对这一次有效的要求写进本次消息。',
+  '系统提示词　把跨任务通用的要求提炼成一句。没有设置权限时，可把它放到每次任务的开头。',
+  '技能包　先写明何时用、按哪几步做、哪个错最常见。再附一个验收通过的样本，试一张旧单。',
+  '外部连接　列出所需系统、资料和最低权限。核实已有连接，必要时再考虑 MCP。',
+  '工作流　画出固定步骤，标明哪一步遇到意外需要停下。'
+ ]
+ function update(){
+  let advice=next.filter((_,i)=>boxes[i].checked)
+  if(!advice.length)advice=['勾选与你遇到的问题相符的情形。']
+  if(boxes[2].checked&&boxes[3].checked)advice.push('两项可以配合。手册告诉助手查什么，连接让它在获准后查到资料。')
+  out.textContent=[task.value.trim()||'我的任务',...advice].join('\n\n')
+ }
+ form.oninput=update;form.onsubmit=e=>e.preventDefault();form.onreset=()=>setTimeout(update);update()
+})()
+</script>
+
+ <section id="transcript" class="panel"><div class="panel-head"><div><h2>逐句讲稿</h2><p>点任意一句，从这句话开始播放。</p></div>
+ <div class="tools">
+ <a class="btn btn-ghost btn-sm" download href="../videos/17.mp4">视频 MP4</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/17-script.md">讲稿 MD</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/17.srt">字幕 SRT</a>
+ <a class="btn btn-ghost btn-sm" download href="../assets/17.vtt">字幕 VTT</a></div></div>
+ <details class="accordion" open><summary>展开或收起 · 56 句</summary>
+ <div class="transcript-list" id="transcript-list"><button class="transcript-row" data-t="0.65" data-end="3.43"><span class="transcript-time">00:00</span><span>你开了家蛋糕店。这星期第四次，</span></button>
+<button class="transcript-row" data-t="3.43" data-end="6.29"><span class="transcript-time">00:03</span><span>你又在教助手，收到生日蛋糕订单，</span></button>
+<button class="transcript-row" data-t="6.29" data-end="9.35"><span class="transcript-time">00:06</span><span>要核对哪几件事。换个聊天窗口，</span></button>
+<button class="transcript-row" data-t="9.35" data-end="11.04"><span class="transcript-time">00:09</span><span>难道还得从头再教一遍？</span></button>
+<button class="transcript-row" data-t="12.74" data-end="15.44"><span class="transcript-time">00:12</span><span>先分清三种交代。今天这封回信，</span></button>
+<button class="transcript-row" data-t="15.44" data-end="18.44"><span class="transcript-time">00:15</span><span>麻烦写短一点。就像你发给店员的，</span></button>
+<button class="transcript-row" data-t="18.44" data-end="21.3"><span class="transcript-time">00:18</span><span>一条微信语音。管这一次，</span></button>
+<button class="transcript-row" data-t="21.3" data-end="24.68"><span class="transcript-time">00:21</span><span>叫提示词。再看墙上的店规，</span></button>
+<button class="transcript-row" data-t="24.68" data-end="27.8"><span class="transcript-time">00:24</span><span>没核对库存，谁都不能答应有货。</span></button>
+<button class="transcript-row" data-t="27.8" data-end="30.96"><span class="transcript-time">00:27</span><span>这类通用要求，可以写进系统提示词，</span></button>
+<button class="transcript-row" data-t="30.96" data-end="33.05"><span class="transcript-time">00:30</span><span>让助手处理不同任务时都能看到。</span></button>
+<button class="transcript-row" data-t="34.52" data-end="37.56"><span class="transcript-time">00:34</span><span>第三种，写在岗位手册里。</span></button>
+<button class="transcript-row" data-t="37.56" data-end="40.78"><span class="transcript-time">00:37</span><span>接到定制蛋糕单，先查尺寸和日期，</span></button>
+<button class="transcript-row" data-t="40.78" data-end="43.72"><span class="transcript-time">00:40</span><span>再把祝福语逐字抄给客人确认。</span></button>
+<button class="transcript-row" data-t="43.72" data-end="45.76"><span class="transcript-time">00:43</span><span>名字少了一个字怎么办？</span></button>
+<button class="transcript-row" data-t="45.76" data-end="48.18"><span class="transcript-time">00:45</span><span>翻到错单那页，有个例子。</span></button>
+<button class="transcript-row" data-t="48.18" data-end="51.3"><span class="transcript-time">00:48</span><span>用到这门手艺，才把整本拿下来。</span></button>
+<button class="transcript-row" data-t="51.3" data-end="53.462"><span class="transcript-time">00:51</span><span>能反复用的技能包，叫 Skill。</span></button>
+<button class="transcript-row" data-t="54.83" data-end="57.1"><span class="transcript-time">00:54</span><span>Anthropic 团队发起的，</span></button>
+<button class="transcript-row" data-t="57.1" data-end="59.13"><span class="transcript-time">00:57</span><span>是一套开放的技能标准。</span></button>
+<button class="transcript-row" data-t="59.13" data-end="61.99"><span class="transcript-time">00:59</span><span>一本手册就是一个文件夹。</span></button>
+<button class="transcript-row" data-t="61.99" data-end="63.79"><span class="transcript-time">01:01</span><span>里面至少有一份说明书，</span></button>
+<button class="transcript-row" data-t="63.79" data-end="66.83"><span class="transcript-time">01:03</span><span>写明名称、用途和具体做法。</span></button>
+<button class="transcript-row" data-t="66.83" data-end="68.47"><span class="transcript-time">01:06</span><span>还可以放一张空白订单，</span></button>
+<button class="transcript-row" data-t="68.47" data-end="70.21"><span class="transcript-time">01:08</span><span>再加两份填好的样本。</span></button>
+<button class="transcript-row" data-t="70.21" data-end="72.33"><span class="transcript-time">01:10</span><span>换个同样支持这种格式的助手，</span></button>
+<button class="transcript-row" data-t="72.33" data-end="74.51"><span class="transcript-time">01:12</span><span>也能拿去用。记得试一单，</span></button>
+<button class="transcript-row" data-t="74.51" data-end="76.79"><span class="transcript-time">01:14</span><span>看样本和工具能不能用上。</span></button>
+<button class="transcript-row" data-t="77.95" data-end="80.35"><span class="transcript-time">01:17</span><span>现在，手册让你查库存，</span></button>
+<button class="transcript-row" data-t="80.35" data-end="82.33"><span class="transcript-time">01:20</span><span>可你打不开仓库的门。</span></button>
+<button class="transcript-row" data-t="82.33" data-end="84.83"><span class="transcript-time">01:22</span><span>有个连接标准，叫 MCP，</span></button>
+<button class="transcript-row" data-t="84.83" data-end="86.83"><span class="transcript-time">01:24</span><span>有点像门口的读卡器。</span></button>
+<button class="transcript-row" data-t="86.83" data-end="88.99"><span class="transcript-time">01:26</span><span>门禁卡要由店主发给你。</span></button>
+<button class="transcript-row" data-t="88.99" data-end="91.57"><span class="transcript-time">01:28</span><span>你还得有权限，才能读库存表。</span></button>
+<button class="transcript-row" data-t="91.57" data-end="94.81"><span class="transcript-time">01:31</span><span>至于每天打烊，先收单，再汇总，</span></button>
+<button class="transcript-row" data-t="94.81" data-end="97.31"><span class="transcript-time">01:34</span><span>最后存档。像流水线一样，</span></button>
+<button class="transcript-row" data-t="97.31" data-end="99.83"><span class="transcript-time">01:37</span><span>照预定次序往下走，叫工作流。</span></button>
+<button class="transcript-row" data-t="101.13" data-end="103.51"><span class="transcript-time">01:41</span><span>现在助手已经能读库存了。</span></button>
+<button class="transcript-row" data-t="103.51" data-end="105.27"><span class="transcript-time">01:43</span><span>可它接生日订单的时候，</span></button>
+<button class="transcript-row" data-t="105.27" data-end="107.37"><span class="transcript-time">01:45</span><span>老忘了让客人核对祝福语。</span></button>
+<button class="transcript-row" data-t="107.37" data-end="111.79"><span class="transcript-time">01:47</span><span>你先补哪一样？甲，再接一个库存表。</span></button>
+<button class="transcript-row" data-t="111.79" data-end="115.25"><span class="transcript-time">01:51</span><span>乙，给接单手册补上核对步骤。</span></button>
+<button class="transcript-row" data-t="115.25" data-end="118.21"><span class="transcript-time">01:55</span><span>轮到你了。停三秒，选一下。</span></button>
+<button class="transcript-row" data-t="121.5" data-end="123.98"><span class="transcript-time">02:01</span><span>选乙。它已经能查到库存，</span></button>
+<button class="transcript-row" data-t="123.98" data-end="125.96"><span class="transcript-time">02:03</span><span>缺的是接单这一步的经验。</span></button>
+<button class="transcript-row" data-t="125.96" data-end="128.76"><span class="transcript-time">02:05</span><span>在手册里加一条，出单之前，</span></button>
+<button class="transcript-row" data-t="128.76" data-end="131.0"><span class="transcript-time">02:08</span><span>原样展示蛋糕上的文字，</span></button>
+<button class="transcript-row" data-t="131.0" data-end="133.96"><span class="transcript-time">02:11</span><span>等客人确认，再交给师傅。</span></button>
+<button class="transcript-row" data-t="133.96" data-end="136.2"><span class="transcript-time">02:13</span><span>然后找一份名字特别长的旧单，</span></button>
+<button class="transcript-row" data-t="136.2" data-end="137.74"><span class="transcript-time">02:16</span><span>试试它有没有把字漏掉。</span></button>
+<button class="transcript-row" data-t="139.27" data-end="141.65"><span class="transcript-time">02:19</span><span>反复教的活儿，写成岗位手册。</span></button>
+<button class="transcript-row" data-t="141.65" data-end="143.67"><span class="transcript-time">02:21</span><span>找一件本周教了四遍的事，</span></button>
+<button class="transcript-row" data-t="143.67" data-end="145.53"><span class="transcript-time">02:23</span><span>用本课的对照表分一分，</span></button>
+<button class="transcript-row" data-t="145.53" data-end="147.41"><span class="transcript-time">02:25</span><span>哪些经验值得留下来。</span></button>
+<button class="transcript-row" data-t="147.41" data-end="149.95"><span class="transcript-time">02:27</span><span>下一集，装三十本手册，</span></button>
+<button class="transcript-row" data-t="149.95" data-end="151.63"><span class="transcript-time">02:29</span><span>会不会把助手的脑子塞满？</span></button></div></details>
+ <h2 style="margin-top:24px">一手资料</h2><ul class="sources-list"><li><a href="https://agentskills.io/home" target="_blank" rel="noopener noreferrer">Agent Skills · 技能包的开放格式和用途 ↗</a></li>
+<li><a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Anthropic · 新人手册的比喻与文档处理示例 ↗</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">MCP · 连接外部系统的协议 ↗</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic · 预定流程和任务决策的区别 ↗</a></li></ul></section>
+ <nav class="nav-course"><a class="btn btn-ghost" href="16.html">← 上一课 · 16</a><a class="btn btn-primary" href="18.html">下一课 · 18 →</a></nav>
+</main>
+<footer class="site-footer">AI通识课 · Produced by Aaron</footer>
+</body></html>
