@@ -5,7 +5,7 @@
 <a id="where-to-watch"></a>
 ## AI通识课 Produced by Aaron 在哪看？
 
-- **在线直接看（GitHub Pages）**：[https://aaronyyleon-beep.github.io/open-ai-course/](https://aaronyyleon-beep.github.io/open-ai-course/)（可直达[第 01 课](https://aaronyyleon-beep.github.io/open-ai-course/lessons/01.html)与[八个练习室](https://aaronyyleon-beep.github.io/open-ai-course/index.html#labs)）
+- **在线直接看**：[https://learn.go2marsops.com/](https://learn.go2marsops.com/)（可直达[第 01 课](https://learn.go2marsops.com/lessons/01.html)与[八个练习室](https://learn.go2marsops.com/index.html#labs)）
 - **离线本地看**：下载或克隆本仓库后，双击 [site/index.html](site/index.html) 即可离线学习。可以先看[第 01 课 · ChatGPT 真的在“思考”吗？](site/lessons/01.html)，再从首页进入[第 02 课](site/lessons/02.html)。第 01 课保留原始样板，片尾的预告文字未改。第 02 课起可以顺序跳到下一课。
 
 [全部课程](site/index.html#curriculum) · [八个练习室](site/index.html#labs) · [结业实战](site/lessons/36.html) · [导出工作台蓝图](site/labs/lab-08.html#plan)
@@ -32,10 +32,10 @@
 python3 tools/preview.py
 ```
 
-站点地图、robots.txt 与 llms.txt 已指向线上地址 `https://aaronyyleon-beep.github.io/open-ai-course/`。如复刻后需要更换网址，替换下面命令中的完整站点根地址再运行：
+站点地图、robots.txt 与 llms.txt 已指向正式线上地址 `https://learn.go2marsops.com/`。如复刻后需要更换网址，替换下面命令中的完整站点根地址再运行：
 
 ```sh
-python3 tools/release_index.py --base https://aaronyyleon-beep.github.io/open-ai-course/
+python3 tools/release_index.py --base https://learn.go2marsops.com/
 ```
 
 ## 包含的文件与许可
